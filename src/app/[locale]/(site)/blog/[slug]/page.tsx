@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
@@ -12,10 +13,16 @@ import GpxViewer from "@/components/GpxViewer";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+  const csPosts = getAllPosts("cs").map((post) => ({ locale: "cs", slug: post.slug }));
+  const enPosts = getAllPosts("en").map((post) => ({ locale: "en", slug: post.slug }));
+  return [...csPosts, ...enPosts];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
@@ -32,7 +39,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-// MDX components shared across all posts
 const mdxComponents = {
   GpxViewer,
   h2: ({ children }: { children: ReactNode }) => {
@@ -45,18 +51,20 @@ const mdxComponents = {
   },
 };
 
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function ArticlePage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  const t = await getTranslations("article");
+  const tBlog = await getTranslations("blog");
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
   const { content } = await compileMDX({
     source: post.content,
-    options: {
-      mdxOptions: {
-        remarkPlugins: [remarkGfm],
-      },
-    },
+    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
     components: mdxComponents,
   });
 
@@ -73,19 +81,37 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <nav
           className="font-mono flex items-center gap-2"
-          style={{
-            color: colors.textSecondary,
-            fontSize: mono.base,
-            marginBottom: "3rem",
-            letterSpacing: "0.05em",
-          }}
+          style={{ color: colors.textSecondary, fontSize: mono.base, marginBottom: "3rem", letterSpacing: "0.05em" }}
         >
-          <Link href="/" style={{ color: colors.blue, textDecoration: "none" }}>Úvod</Link>
+          <Link href="/" style={{ color: colors.blue, textDecoration: "none" }}>{t("breadcrumbHome")}</Link>
           <span style={{ color: colors.textMuted }}>/</span>
           <Link href="/blog" style={{ color: colors.blue, textDecoration: "none" }}>Blog</Link>
           <span style={{ color: colors.textMuted }}>/</span>
           <span>{post.slug}</span>
         </nav>
+
+        {/* Language switcher */}
+        {post.translationSlug && (
+          <div style={{ marginBottom: "1.5rem" }}>
+            <Link
+              href={`/blog/${post.translationSlug}`}
+              locale={locale === "cs" ? "en" : "cs"}
+              className="font-mono"
+              style={{
+                color: colors.blue,
+                border: `1px solid ${colors.blue}`,
+                fontSize: mono.base,
+                letterSpacing: "0.08em",
+                padding: "4px 12px",
+                textDecoration: "none",
+                display: "inline-block",
+                transition: "background-color 0.15s ease",
+              }}
+            >
+              {locale === "cs" ? t("switchToEn") : t("switchToCs")}
+            </Link>
+          </div>
+        )}
 
         <div style={{ marginBottom: "1.25rem" }}>
           <span
@@ -103,33 +129,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </span>
         </div>
 
-        <h1
-          style={{
-            fontSize: sans.h1,
-            fontWeight: 700,
-            color: colors.textPrimary,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.15,
-            marginBottom: "1.25rem",
-          }}
-        >
+        <h1 style={{ fontSize: sans.h1, fontWeight: 700, color: colors.textPrimary, letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "1.25rem" }}>
           {post.title}
         </h1>
 
         <div
           className="font-mono flex flex-wrap items-center gap-4"
-          style={{
-            color: colors.blue,
-            fontSize: mono.md,
-            letterSpacing: "0.05em",
-            marginBottom: "2.5rem",
-            paddingBottom: "2rem",
-            borderBottom: `1px solid ${colors.borderMedium}`,
-          }}
+          style={{ color: colors.blue, fontSize: mono.md, letterSpacing: "0.05em", marginBottom: "2.5rem", paddingBottom: "2rem", borderBottom: `1px solid ${colors.borderMedium}` }}
         >
           <span>{formatDate(post.date)}</span>
           <span style={{ color: colors.border }}>—</span>
-          <span>{post.readingTime} min čtení</span>
+          <span>{post.readingTime} {tBlog("minRead")}</span>
           {post.coordinates && (
             <>
               <span style={{ color: colors.border }}>—</span>
@@ -141,41 +151,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="article-layout">
           <div
             className="article-cover"
-            style={{
-              position: "relative",
-              aspectRatio: "3/2",
-              border: `1px solid ${colors.border}`,
-              overflow: "hidden",
-            }}
+            style={{ position: "relative", aspectRatio: "3/2", border: `1px solid ${colors.border}`, overflow: "hidden" }}
           >
             {post.coverImage ? (
-              <Image
-                src={post.coverImage}
-                alt={post.title}
-                fill
-                style={{ objectFit: "cover" }}
-                sizes="(max-width: 900px) 100vw, 740px"
-                priority
-              />
+              <Image src={post.coverImage} alt={post.title} fill style={{ objectFit: "cover" }} sizes="(max-width: 900px) 100vw, 740px" priority />
             ) : (
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: colors.surface,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <span
-                  className="font-mono"
-                  style={{
-                    color: colors.textMuted,
-                    fontSize: mono.base,
-                    letterSpacing: "0.1em",
-                  }}
-                >
+              <div style={{ width: "100%", height: "100%", backgroundColor: colors.surface, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span className="font-mono" style={{ color: colors.textMuted, fontSize: mono.base, letterSpacing: "0.1em" }}>
                   COVER_IMAGE // {post.slug.toUpperCase()}
                 </span>
               </div>
@@ -196,24 +178,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </article>
         </div>
 
-        <div
-          style={{
-            marginTop: "4rem",
-            paddingTop: "2rem",
-            borderTop: `1px solid rgba(30,58,95,0.4)`,
-          }}
-        >
+        <div style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: `1px solid rgba(30,58,95,0.4)` }}>
           <Link
             href="/blog"
             className="font-mono"
-            style={{
-              color: colors.textSecondary,
-              textDecoration: "none",
-              fontSize: mono.base,
-              letterSpacing: "0.08em",
-            }}
+            style={{ color: colors.textSecondary, textDecoration: "none", fontSize: mono.base, letterSpacing: "0.08em" }}
           >
-            ← Zpět na Blog
+            {tBlog("back")}
           </Link>
         </div>
       </div>

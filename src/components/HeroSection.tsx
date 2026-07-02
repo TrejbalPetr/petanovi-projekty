@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useRouter, Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
@@ -22,6 +22,7 @@ function useLiveClock() {
 }
 
 export default function HeroSection({ post, stats, settings }: { post: Post; stats: BlogStats; settings: HomepageSettings }) {
+  const t = useTranslations("hero");
   const [hovered, setHovered] = useState(false);
   const [focusIndex, setFocusIndex] = useState(0);
   const [focusVisible, setFocusVisible] = useState(true);
@@ -55,9 +56,9 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
   };
 
   const counters = [
-    { value: pad(stats.diy), label: "DIY BUILD" },
-    { value: pad(stats.expedice), label: "EXPEDICE" },
-    { value: pad(stats.documents), label: "DOCS" },
+    { value: pad(stats.diy), label: t("counterDiy") },
+    { value: pad(stats.expedice), label: t("counterExpedice") },
+    { value: pad(stats.documents), label: t("counterDocs") },
   ];
 
   return (
@@ -75,7 +76,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
         }}
       >
         <div className="font-mono" style={{ maxWidth: "1000px", margin: "0 auto", padding: "0.25rem 0", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: mono.xs, letterSpacing: "0.12em", color: colors.textSecondary }}>
-          <span className="hidden md:inline">FIELD_STATION // HOME</span>
+          <span className="hidden md:inline">{t("fieldStation")}</span>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
               {/* inline style ensures yellow regardless of CSS cache */}
@@ -111,7 +112,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
             </h1>
 
             <div className="font-mono" style={{ fontSize: mono.xs, letterSpacing: "0.15em", color: colors.textSecondary }}>
-              BODY ZÁJMU:{" "}
+              {t("bodyFocusLabel")}{" "}
               <span style={{ color: colors.yellow, opacity: focusVisible ? 1 : 0, transition: "opacity 0.25s ease", display: "inline-block" }}>
                 {settings.heroBodyFocusWords[focusIndex]}_
               </span>
@@ -146,11 +147,11 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               <div className="hidden md:block">
                 <Link href={`/blog/${post.slug}`} className="btn-primary">
-                  › NEJNOVĚJŠÍ LOG
+                  {settings.heroBtnLatest}
                 </Link>
               </div>
               <Link href="/blog" className="btn-secondary">
-                ARCHIV →
+                {settings.heroBtnArchive}
               </Link>
             </div>
 
@@ -171,7 +172,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
             <div className="flex items-center justify-between" style={{ position: "relative", zIndex: 2 }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                 <span className="font-mono" style={{ backgroundColor: colors.yellow, color: colors.bg, fontSize: mono.sm, fontWeight: 700, letterSpacing: "0.12em", padding: "3px 8px", textTransform: "uppercase" }}>
-                  LATEST POST
+                  {t("latestPost")}
                 </span>
                 <span className="font-mono" style={{ color: colors.blue, fontSize: mono.xs, letterSpacing: "0.1em" }}>
                   // {post.category.toUpperCase()}
@@ -233,7 +234,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
                 {post.readingTime} MIN
               </div>
               <span className="font-mono" style={{ color: colors.yellow, fontSize: mono.sm, letterSpacing: "0.1em" }}>
-                FULL_ARTICLE →
+                {t("fullArticle")}
               </span>
             </div>
           </div>

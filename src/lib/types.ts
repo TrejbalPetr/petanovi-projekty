@@ -17,4 +17,6 @@ export type Post = {
   downloads?: DownloadFile[];
   metaDescription?: string;
   ogImage?: string;
+  lang?: "cs" | "en";
+  translationSlug?: string;
 };

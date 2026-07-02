@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Úvod",
+    "blog": "Blog",
+    "about": "O projektu",
+    "contact": "Kontakty",
+    "search": "Hledat",
+    "closeMenu": "Zavřít menu",
+    "openMenu": "Otevřít menu"
+  },
+  "blog": {
+    "title": "Všechny články",
+    "sectionLabel": "SECTION: BLOG // STATUS: ACTIVE",
+    "allArticles": "Všechny články",
+    "readLog": "Read_log —>",
+    "back": "← Zpět na Blog",
+    "minRead": "min čtení",
+    "noArticles": "Žádné články k zobrazení.",
+    "sectionHeader": "— BLOG",
+    "records": "{count, plural, one {# záznam} few {# záznamy} other {# záznamů}}",
+    "noRecords": "// Žádné záznamy v kategorii {category}"
+  },
+  "hero": {
+    "latestPost": "LATEST POST",
+    "fullArticle": "FULL_ARTICLE →",
+    "fieldStation": "FIELD_STATION // HOME",
+    "bodyFocusLabel": "BODY ZÁJMU:",
+    "counterDiy": "DIY BUILD",
+    "counterExpedice": "EXPEDICE",
+    "counterDocs": "DOCS"
+  },
+  "article": {
+    "switchToEn": "Read in English →",
+    "breadcrumbHome": "Úvod",
+    "editPost": "Upravit v editoru"
+  },
+  "footer": {
+    "description": "Projekty zdokumentované, otestované a připravené k replikaci. DIY, 3D tisk a outdoorové výpravy.",
+    "links": "LINKS",
+    "connect": "CONNECT",
+    "copyright": "@2026 Made by Me 😁 | ALL RIGHTS RESERVED",
+    "systemStatus": "SYSTEM STATUS: OPERATIONAL",
+    "privacy": "Zásady ochrany osobních údajů"
+  },
+  "about": {
+    "tag": "DOCUMENTS // O PROJEKTU",
+    "title": "O projektu",
+    "subtitle": "Kdo za tím stojí, co tu najdeš, a proč to celé vzniklo.",
+    "specTitle": "— TECH_SPEC // UNIT_01",
+    "colParam": "Parametr",
+    "colValue": "Hodnota",
+    "colNote": "Poznámka"
+  },
+  "privacy": {
+    "tag": "DOCUMENTS // ZÁSADY",
+    "title": "Zásady ochrany osobních údajů",
+    "noContent": "Obsah není k dispozici."
+  },
+  "contact": {
+    "nameLabel": "Jméno / přezdívka",
+    "emailLabel": "Email (pokud chceš kontaktovat zpět ;)",
+    "emailPlaceholder": "nekdo@neco.cz",
+    "messageLabel": "Zpráva",
+    "messagePlaceholder": "...",
+    "consentLabel": "Tímto souhlasím se zpracováním poskytnutých údajů",
+    "requiredNote": "* Povinné údaje k vyplnění",
+    "btnSubmit": "Odeslat →",
+    "btnSending": "Odesílám...",
+    "successStatus": "STATUS: MESSAGE_SENT ✓",
+    "successMessage": "Zpráva dorazila — díky! Ozvu se, jakmile to půjde.",
+    "errorConsent": "Je třeba souhlasit se zpracováním údajů.",
+    "errorSend": "Nepodařilo se odeslat zprávu. Zkus to prosím znovu."
+  },
+  "meta": {
+    "siteName": "Peťanovi Projekty",
+    "siteDescription": "Technický blog o DIY projektech, expedících a dokumentech."
+  }
+}

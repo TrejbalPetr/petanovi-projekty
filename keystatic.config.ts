@@ -112,6 +112,19 @@ export default config({
             }),
           },
         }),
+        lang: fields.select({
+          label: "Jazyk článku",
+          description: "Jazyk, ve kterém je článek napsán.",
+          options: [
+            { label: "Čeština", value: "cs" },
+            { label: "English", value: "en" },
+          ],
+          defaultValue: "cs",
+        }),
+        translationSlug: fields.text({
+          label: "Slug překladu",
+          description: "Slug článku v druhém jazyce (propojí jazykové verze). Např. pro český článek 'diy-rack' zadejte slug anglické verze 'diy-rack-en'.",
+        }),
         downloads: fields.array(
           fields.object({
             label: fields.text({
@@ -202,6 +215,43 @@ export default config({
           multiline: true,
           defaultValue: "Máš dotaz, nápad, návrh nebo se chceš pochlubit?\nNašel si chybu na webu nebo v mých projektech?\nAni kritika není nežádoucí.\nNapiš a nějak to vyřešíme 😊",
         }),
+        heroBtnLatest: fields.text({
+          label: "Tlačítko — nejnovější příspěvek",
+          description: 'Text odkazu na nejnovější článek, např. "› NEJNOVĚJŠÍ LOG".',
+          defaultValue: "› NEJNOVĚJŠÍ LOG",
+        }),
+        heroBtnArchive: fields.text({
+          label: "Tlačítko — archiv",
+          description: 'Text odkazu na seznam všech článků, např. "ARCHIV →".',
+          defaultValue: "ARCHIV →",
+        }),
+        contactNameLabel: fields.text({
+          label: "Formulář — label pole Jméno",
+          defaultValue: "Jméno / přezdívka",
+        }),
+        contactEmailLabel: fields.text({
+          label: "Formulář — label pole Email",
+          defaultValue: "Email (pokud chceš kontaktovat zpět ;)",
+        }),
+        contactMessageLabel: fields.text({
+          label: "Formulář — label pole Zpráva",
+          defaultValue: "Zpráva",
+        }),
+        contactConsentLabel: fields.text({
+          label: "Formulář — text souhlasu se zpracováním údajů",
+          defaultValue: "Tímto souhlasím se zpracováním poskytnutých údajů",
+          multiline: true,
+        }),
+        contactBtnSubmit: fields.text({
+          label: "Formulář — text tlačítka Odeslat",
+          defaultValue: "Odeslat →",
+        }),
+        contactSuccessMessage: fields.text({
+          label: "Formulář — zpráva po úspěšném odeslání",
+          description: "Text zobrazený po úspěšném odeslání formuláře.",
+          defaultValue: "Zpráva dorazila — díky! Ozvu se, jakmile to půjde.",
+          multiline: true,
+        }),
         body: fields.mdx({ label: "Doplňkový obsah (volitelné)" }),
       },
     }),
@@ -225,7 +275,40 @@ export default config({
           directory: "public/images/og",
           publicPath: "/images/og/",
         }),
-        body: fields.mdx({ label: "Obsah stránky" }),
+        pageTitle: fields.text({
+          label: "Název stránky",
+          defaultValue: "O projektu",
+        }),
+        pageSubtitle: fields.text({
+          label: "Podtitul stránky",
+          defaultValue: "Kdo za tím stojí, co tu najdeš, a proč to celé vzniklo.",
+          multiline: true,
+        }),
+        specRows: fields.array(
+          fields.object({
+            param: fields.text({ label: "Parametr" }),
+            value: fields.text({ label: "Hodnota" }),
+            note: fields.text({ label: "Poznámka" }),
+          }),
+          {
+            label: "Tech Spec tabulka",
+            description: "Řádky v tabulce pod nadpisem. Pokud je prázdné, použije se výchozí obsah z kódu.",
+            itemLabel: (props) => props.fields.param.value || "Řádek",
+          }
+        ),
+        skills: fields.array(
+          fields.object({
+            label: fields.text({ label: "Název dovednosti" }),
+            value: fields.number({ label: "Hodnota (0–100)", defaultValue: 80 }),
+            tag: fields.text({ label: "Technický tag (monospace, např. ADDITIVE_MFG)" }),
+          }),
+          {
+            label: "Skill Matrix",
+            description: "Sloupcový seznam dovedností s procentuální hodnotou.",
+            itemLabel: (props) => props.fields.label.value || "Skill",
+          }
+        ),
+        body: fields.mdx({ label: "Obsah stránky (volitelný dodatek)" }),
       },
     }),
     zasady: singleton({
@@ -249,6 +332,115 @@ export default config({
           publicPath: "/images/og/",
         }),
         body: fields.mdx({ label: "Obsah stránky" }),
+      },
+    }),
+
+    // ── English versions ──────────────────────────────────────────────────────
+
+    homepageEn: singleton({
+      label: "🇬🇧 Homepage (English)",
+      path: "content/pages/homepage-en",
+      format: { contentField: "body" },
+      schema: {
+        metaTitle: fields.text({ label: "Meta Title" }),
+        metaDescription: fields.text({ label: "Meta Description (SEO)", multiline: true }),
+        heroLabel: fields.text({ label: "Label above headline", defaultValue: "DIGITAL DIARY" }),
+        heroHeadline: fields.text({ label: "Headline — first part", defaultValue: "A diary of attempts, failures and" }),
+        heroHeadlineAccent: fields.text({ label: "Headline — accented word (yellow)", defaultValue: "adventures." }),
+        heroBodyFocusWords: fields.array(
+          fields.text({ label: "Word" }),
+          { label: "FOCUS WORDS — cycling list", itemLabel: (props) => props.value || "Word" }
+        ),
+        heroDescription: fields.text({ label: "Short site description", multiline: true, defaultValue: "DIY projects, 3D printing and outdoor adventures.\nDocumented, tested and ready to replicate." }),
+        gpsCoordinates: fields.text({ label: "GPS coordinates (status bar)", defaultValue: "N 50°05′ E 14°28′" }),
+        contactHeading: fields.text({ label: "Contact — heading", defaultValue: "Want to share something?" }),
+        contactDescription: fields.text({ label: "Contact — description", multiline: true, defaultValue: "Have a question, idea or suggestion?\nFound a bug on the site or in my projects?\nEven criticism is welcome.\nWrite and we'll figure it out 😊" }),
+        heroBtnLatest: fields.text({
+          label: "Button — latest post",
+          defaultValue: "› LATEST LOG",
+        }),
+        heroBtnArchive: fields.text({
+          label: "Button — archive",
+          defaultValue: "ARCHIVE →",
+        }),
+        contactNameLabel: fields.text({
+          label: "Form — Name field label",
+          defaultValue: "Name / nickname",
+        }),
+        contactEmailLabel: fields.text({
+          label: "Form — Email field label",
+          defaultValue: "Email (if you want a reply ;)",
+        }),
+        contactMessageLabel: fields.text({
+          label: "Form — Message field label",
+          defaultValue: "Message",
+        }),
+        contactConsentLabel: fields.text({
+          label: "Form — Consent checkbox text",
+          defaultValue: "I consent to the processing of my personal data",
+          multiline: true,
+        }),
+        contactBtnSubmit: fields.text({
+          label: "Form — Submit button text",
+          defaultValue: "Send →",
+        }),
+        contactSuccessMessage: fields.text({
+          label: "Form — Success message after sending",
+          description: "Text shown after the form is successfully submitted.",
+          defaultValue: "Message received — thanks! I'll get back to you as soon as I can.",
+          multiline: true,
+        }),
+        body: fields.mdx({ label: "Additional content (optional)" }),
+      },
+    }),
+
+    oProjektuEn: singleton({
+      label: "🇬🇧 About page (English)",
+      path: "content/pages/o-projektu-en",
+      format: { contentField: "body" },
+      schema: {
+        metaTitle: fields.text({ label: "Meta Title" }),
+        metaDescription: fields.text({ label: "Meta Description (SEO)", multiline: true }),
+        ogImage: fields.image({ label: "OG Image", directory: "public/images/og", publicPath: "/images/og/" }),
+        pageTitle: fields.text({ label: "Page title", defaultValue: "About" }),
+        pageSubtitle: fields.text({ label: "Page subtitle", defaultValue: "Who's behind it, what you'll find here, and why it all started.", multiline: true }),
+        specRows: fields.array(
+          fields.object({
+            param: fields.text({ label: "Parameter" }),
+            value: fields.text({ label: "Value" }),
+            note: fields.text({ label: "Note" }),
+          }),
+          {
+            label: "Tech Spec table",
+            description: "Rows in the spec table. Leave empty to use the default content from code.",
+            itemLabel: (props) => props.fields.param.value || "Row",
+          }
+        ),
+        skills: fields.array(
+          fields.object({
+            label: fields.text({ label: "Skill name" }),
+            value: fields.number({ label: "Value (0–100)", defaultValue: 80 }),
+            tag: fields.text({ label: "Technical tag (monospace, e.g. ADDITIVE_MFG)" }),
+          }),
+          {
+            label: "Skill Matrix",
+            description: "Bar chart of skills with percentage values.",
+            itemLabel: (props) => props.fields.label.value || "Skill",
+          }
+        ),
+        body: fields.mdx({ label: "Page content (optional addition)" }),
+      },
+    }),
+
+    zasadyEn: singleton({
+      label: "🇬🇧 Privacy Policy (English)",
+      path: "content/pages/zasady-en",
+      format: { contentField: "body" },
+      schema: {
+        metaTitle: fields.text({ label: "Meta Title" }),
+        metaDescription: fields.text({ label: "Meta Description (SEO)", multiline: true }),
+        ogImage: fields.image({ label: "OG Image", directory: "public/images/og", publicPath: "/images/og/" }),
+        body: fields.mdx({ label: "Page content" }),
       },
     }),
   },

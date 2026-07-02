@@ -1,7 +1,17 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { colors, mono, sans } from "@/lib/typography";
+
+interface ContactFormProps {
+  nameLabel?: string;
+  emailLabel?: string;
+  messageLabel?: string;
+  consentLabel?: string;
+  btnSubmit?: string;
+  successMessage?: string;
+}
 
 const inputStyle = (hasError = false): React.CSSProperties => ({
   width: "100%",
@@ -23,7 +33,15 @@ const labelStyle: React.CSSProperties = {
   marginBottom: "0.4rem",
 };
 
-export default function ContactForm() {
+export default function ContactForm({
+  nameLabel,
+  emailLabel,
+  messageLabel,
+  consentLabel,
+  btnSubmit,
+  successMessage,
+}: ContactFormProps) {
+  const t = useTranslations("contact");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -34,7 +52,7 @@ export default function ContactForm() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!consent) { setError("Je třeba souhlasit se zpracováním údajů."); return; }
+    if (!consent) { setError(t("errorConsent")); return; }
     setLoading(true);
     setError("");
     const res = await fetch("/api/contact", {
@@ -42,7 +60,7 @@ export default function ContactForm() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, message }),
     });
-    if (res.ok) { setSuccess(true); } else { setError("Nepodařilo se odeslat zprávu. Zkus to prosím znovu."); }
+    if (res.ok) { setSuccess(true); } else { setError(t("errorSend")); }
     setLoading(false);
   }
 
@@ -50,10 +68,10 @@ export default function ContactForm() {
     return (
       <div style={{ border: `1px solid rgba(251,191,36,0.4)`, backgroundColor: colors.yellowMuted, padding: "2rem" }}>
         <div className="font-mono" style={{ color: colors.yellow, fontSize: mono.xs, letterSpacing: "0.15em", marginBottom: "0.75rem" }}>
-          STATUS: MESSAGE_SENT ✓
+          {t("successStatus")}
         </div>
         <p style={{ color: colors.textPrimary, fontSize: sans.base, margin: 0 }}>
-          Zpráva dorazila — díky! Ozvu se, jakmile to půjde.
+          {successMessage ?? t("successMessage")}
         </p>
       </div>
     );
@@ -62,7 +80,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
       <div>
-        <label style={labelStyle}>Jméno/přezdívka *</label>
+        <label style={labelStyle}>{nameLabel ?? t("nameLabel")} *</label>
         <input type="text" required value={name} onChange={(e) => setName(e.target.value)}
           style={inputStyle()}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
@@ -71,8 +89,8 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label style={labelStyle}>Email (pokud chceš kontaktovat zpět ;)</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nekdo@neco.cz"
+        <label style={labelStyle}>{emailLabel ?? t("emailLabel")}</label>
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("emailPlaceholder")}
           style={inputStyle()}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
           onBlur={(e) => (e.target.style.borderColor = colors.border)}
@@ -80,8 +98,8 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label style={labelStyle}>Zpráva *</label>
-        <textarea required value={message} onChange={(e) => setMessage(e.target.value)} placeholder="..." rows={5}
+        <label style={labelStyle}>{messageLabel ?? t("messageLabel")} *</label>
+        <textarea required value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t("messagePlaceholder")} rows={5}
           style={{ ...inputStyle(), resize: "vertical", minHeight: "120px", fontFamily: "var(--font-inter), system-ui, sans-serif" }}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
           onBlur={(e) => (e.target.style.borderColor = colors.border)}
@@ -93,12 +111,12 @@ export default function ContactForm() {
           style={{ width: "16px", height: "16px", marginTop: "2px", flexShrink: 0, accentColor: colors.yellow, cursor: "pointer" }}
         />
         <label htmlFor="consent" style={{ ...labelStyle, marginBottom: 0, cursor: "pointer", color: colors.textSecondary }}>
-          Tímto souhlasím se zpracováním poskytnutých údajů *
+          {consentLabel ?? t("consentLabel")} *
         </label>
       </div>
 
       <p style={{ color: colors.textSecondary, fontSize: sans.xs, margin: 0 }}>
-        * Povinné údaje k vyplnění
+        {t("requiredNote")}
       </p>
 
       {error && (
@@ -109,13 +127,9 @@ export default function ContactForm() {
         type="submit"
         disabled={loading}
         className="btn-primary"
-        style={{
-          opacity: loading ? 0.5 : 1,
-          cursor: loading ? "not-allowed" : "pointer",
-          pointerEvents: loading ? "none" : "auto",
-        }}
+        style={{ opacity: loading ? 0.5 : 1, cursor: loading ? "not-allowed" : "pointer", pointerEvents: loading ? "none" : "auto" }}
       >
-        {loading ? "Odesílám..." : "Odeslat →"}
+        {loading ? t("btnSending") : (btnSubmit ?? t("btnSubmit"))}
       </button>
     </form>
   );

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { colors, mono, sans } from "@/lib/typography";
 
 const SOCIALS = [
@@ -13,6 +13,8 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
+  const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
   const pathname = usePathname();
 
   function scrollToTopIfHome(e: React.MouseEvent) {
@@ -20,9 +22,7 @@ export default function Footer() {
       e.preventDefault();
       document.documentElement.style.scrollBehavior = "auto";
       window.scrollTo(0, 0);
-      requestAnimationFrame(() => {
-        document.documentElement.style.scrollBehavior = "";
-      });
+      requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = ""; });
     }
   }
 
@@ -43,28 +43,28 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.7, margin: 0 }}>
-              Projekty zdokumentované, otestované a připravené k replikaci. DIY, 3D tisk a outdoorové výpravy.
+              {t("description")}
             </p>
           </div>
 
           {/* Middle — Links */}
           <div>
             <h3 className="font-mono" style={{ color: colors.yellow, fontSize: mono.xs, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "1.25rem" }}>
-              LINKS
+              {t("links")}
             </h3>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-              <li><Link href="/" onClick={scrollToTopIfHome} className="nav-link" style={linkStyle}>Úvod</Link></li>
-              <li><Link href="/blog" className="nav-link" style={linkStyle}>Blog</Link></li>
-              <li><Link href="/o-projektu" className="nav-link" style={linkStyle}>O projektu</Link></li>
-              <li><Link href="/#kontakt" className="nav-link" style={linkStyle}>Kontakty</Link></li>
-              <li><Link href="/zasady" className="nav-link" style={linkStyle}>Zásady ochrany osobních údajů</Link></li>
+              <li><Link href="/" onClick={scrollToTopIfHome} className="nav-link" style={linkStyle}>{tNav("home")}</Link></li>
+              <li><Link href="/blog" className="nav-link" style={linkStyle}>{tNav("blog")}</Link></li>
+              <li><Link href="/o-projektu" className="nav-link" style={linkStyle}>{tNav("about")}</Link></li>
+              <li><Link href="/#kontakt" className="nav-link" style={linkStyle}>{tNav("contact")}</Link></li>
+              <li><Link href="/zasady" className="nav-link" style={linkStyle}>{t("privacy")}</Link></li>
             </ul>
           </div>
 
           {/* Right — Connect */}
           <div>
             <h3 className="font-mono" style={{ color: colors.yellow, fontSize: mono.xs, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "1.25rem" }}>
-              CONNECT
+              {t("connect")}
             </h3>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               {SOCIALS.map(({ name, icon, href }) => (
@@ -84,10 +84,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center font-mono" style={{ borderTop: `1px solid ${colors.borderSubtle}`, marginTop: "2.5rem", paddingTop: "1.5rem", gap: "0.5rem" }}>
           <span style={{ color: colors.textSecondary, fontSize: mono.base, letterSpacing: "0.05em" }}>
-            @2026 Made by Me 😁 | ALL RIGHTS RESERVED
+            {t("copyright")}
           </span>
           <span style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.08em" }}>
-            SYSTEM STATUS: OPERATIONAL
+            {t("systemStatus")}
           </span>
         </div>
       </div>

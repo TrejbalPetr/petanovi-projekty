@@ -1,15 +1,22 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { getAllPosts, getHomepageSettings } from "@/lib/posts";
 import { colors, mono, sans } from "@/lib/typography";
 import HeroSection from "@/components/HeroSection";
 import ArticleGrid from "@/components/ArticleGrid";
 import ContactForm from "@/components/ContactForm";
 
-export default async function HomePage() {
-  const posts = getAllPosts();
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations("blog");
+  const posts = getAllPosts(locale);
   const latestPost = posts[0];
   const otherPosts = posts.slice(1);
-  const homepageSettings = getHomepageSettings();
+  const homepageSettings = getHomepageSettings(locale);
 
   const stats = {
     total: posts.length,
@@ -25,7 +32,7 @@ export default async function HomePage() {
         <HeroSection post={latestPost} stats={stats} settings={homepageSettings} />
       ) : (
         <div style={{ padding: "5rem 4rem", textAlign: "center", color: colors.textSecondary }}>
-          Žádné články k zobrazení.
+          {t("noArticles")}
         </div>
       )}
 
@@ -36,10 +43,10 @@ export default async function HomePage() {
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
             <div className="flex items-center justify-between" style={{ marginBottom: "2rem" }}>
               <h2 className="font-mono" style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.15em", textTransform: "uppercase" }}>
-                — BLOG
+                {t("sectionHeader")}
               </h2>
               <Link href="/blog" className="font-mono" style={{ color: colors.yellow, textDecoration: "none", fontSize: mono.xs, letterSpacing: "0.1em" }}>
-                Všechny články —&gt;
+                {t("allArticles")} —&gt;
               </Link>
             </div>
             <ArticleGrid posts={otherPosts} />
@@ -61,7 +68,14 @@ export default async function HomePage() {
               </div>
             </div>
             <div>
-              <ContactForm />
+              <ContactForm
+                nameLabel={homepageSettings.contactNameLabel}
+                emailLabel={homepageSettings.contactEmailLabel}
+                messageLabel={homepageSettings.contactMessageLabel}
+                consentLabel={homepageSettings.contactConsentLabel}
+                btnSubmit={homepageSettings.contactBtnSubmit}
+                successMessage={homepageSettings.contactSuccessMessage}
+              />
             </div>
           </div>
         </div>

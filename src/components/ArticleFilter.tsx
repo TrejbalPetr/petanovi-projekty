@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { colors, mono } from "@/lib/typography";
 import type { Post } from "@/lib/types";
 import ArticleRow from "@/components/ArticleRow";
@@ -9,6 +10,7 @@ type Category = "All" | Post["category"];
 const CATEGORIES: Category[] = ["All", "DIY", "Expedice", "Documents"];
 
 export default function ArticleFilter({ posts }: { posts: Post[] }) {
+  const t = useTranslations("blog");
   const [active, setActive] = useState<Category>("All");
   const filtered = active === "All" ? posts : posts.filter((p) => p.category === active);
 
@@ -39,8 +41,7 @@ export default function ArticleFilter({ posts }: { posts: Post[] }) {
           ))}
         </div>
         <span className="font-mono" style={{ display: "block", color: colors.textMuted, fontSize: mono.xs, letterSpacing: "0.05em", marginTop: "0.4rem", paddingLeft: "2px" }}>
-          {filtered.length}{" "}
-          {filtered.length === 1 ? "záznam" : filtered.length < 5 ? "záznamy" : "záznamů"}
+          {t("records", { count: filtered.length })}
         </span>
       </div>
 
@@ -52,7 +53,7 @@ export default function ArticleFilter({ posts }: { posts: Post[] }) {
 
       {filtered.length === 0 && (
         <div className="font-mono" style={{ textAlign: "center", color: colors.textMuted, fontSize: mono.lg, padding: "4rem 0" }}>
-          // Žádné záznamy v kategorii {active}
+          {t("noRecords", { category: active })}
         </div>
       )}
     </div>

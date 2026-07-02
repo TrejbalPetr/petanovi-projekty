@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import Fuse from "fuse.js";
 import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";

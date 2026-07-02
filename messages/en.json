@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "search": "Search",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu"
+  },
+  "blog": {
+    "title": "All Articles",
+    "sectionLabel": "SECTION: BLOG // STATUS: ACTIVE",
+    "allArticles": "All articles",
+    "readLog": "Read_log —>",
+    "back": "← Back to Blog",
+    "minRead": "min read",
+    "noArticles": "No articles to display.",
+    "sectionHeader": "— BLOG",
+    "records": "{count, plural, one {# record} other {# records}}",
+    "noRecords": "// No records in category {category}"
+  },
+  "hero": {
+    "latestPost": "LATEST POST",
+    "fullArticle": "FULL_ARTICLE →",
+    "fieldStation": "FIELD_STATION // HOME",
+    "bodyFocusLabel": "FOCUS:",
+    "counterDiy": "DIY BUILD",
+    "counterExpedice": "EXPEDICE",
+    "counterDocs": "DOCS"
+  },
+  "article": {
+    "switchToCs": "Číst v češtině →",
+    "breadcrumbHome": "Home",
+    "editPost": "Edit in editor"
+  },
+  "footer": {
+    "description": "Projects documented, tested and ready to replicate. DIY, 3D printing and outdoor adventures.",
+    "links": "LINKS",
+    "connect": "CONNECT",
+    "copyright": "@2026 Made by Me 😁 | ALL RIGHTS RESERVED",
+    "systemStatus": "SYSTEM STATUS: OPERATIONAL",
+    "privacy": "Privacy Policy"
+  },
+  "about": {
+    "tag": "DOCUMENTS // ABOUT",
+    "title": "About",
+    "subtitle": "Who's behind it, what you'll find here, and why it all started.",
+    "specTitle": "— TECH_SPEC // UNIT_01",
+    "colParam": "Parameter",
+    "colValue": "Value",
+    "colNote": "Note"
+  },
+  "privacy": {
+    "tag": "DOCUMENTS // PRIVACY",
+    "title": "Privacy Policy",
+    "noContent": "Content not available."
+  },
+  "contact": {
+    "nameLabel": "Name / nickname",
+    "emailLabel": "Email (if you want a reply ;)",
+    "emailPlaceholder": "someone@somewhere.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "...",
+    "consentLabel": "I consent to the processing of my personal data",
+    "requiredNote": "* Required fields",
+    "btnSubmit": "Send →",
+    "btnSending": "Sending...",
+    "successStatus": "STATUS: MESSAGE_SENT ✓",
+    "successMessage": "Message received — thanks! I'll get back to you as soon as I can.",
+    "errorConsent": "You must agree to the data processing.",
+    "errorSend": "Failed to send the message. Please try again."
+  },
+  "meta": {
+    "siteName": "Peťanovi Projekty",
+    "siteDescription": "Technical blog about DIY projects, expeditions and documents."
+  }
+}

@@ -53,7 +53,6 @@ export default function GamePage() {
     [solved]
   );
 
-  // Spustí se jednou při výhře — spolehlivý interval místo chained state timeoutů
   useEffect(() => {
     if (!solved) return;
     let count = 3;
@@ -81,7 +80,6 @@ export default function GamePage() {
   return (
     <div style={{ padding: "5rem 2rem 8rem", display: "flex", flexDirection: "column", alignItems: "center" }}>
 
-      {/* Header */}
       <div style={{ textAlign: "center", marginBottom: "3rem" }}>
         <span className="font-mono" style={{ color: colors.blue, fontSize: mono.base, letterSpacing: "0.12em", display: "block", marginBottom: "0.75rem" }}>
           MINI_GAME // LIGHTS_OUT
@@ -94,7 +92,6 @@ export default function GamePage() {
         </p>
       </div>
 
-      {/* Board */}
       <div
         style={{
           display: "grid",
@@ -127,12 +124,10 @@ export default function GamePage() {
         )}
       </div>
 
-      {/* Move counter */}
       <span className="font-mono" style={{ color: colors.textSecondary, fontSize: mono.md, letterSpacing: "0.1em", marginBottom: "2rem" }}>
         TAHY: {String(moves).padStart(3, "0")}
       </span>
 
-      {/* Solved banner */}
       {solved && (
         <div
           className="font-mono"
@@ -166,7 +161,6 @@ export default function GamePage() {
         </div>
       )}
 
-      {/* Controls */}
       <div style={{ display: "flex", gap: "1rem" }}>
         <button onClick={restart} className="btn-secondary">
           RESTART
