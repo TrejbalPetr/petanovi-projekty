@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { colors, mono, sans } from "@/lib/typography";
 
@@ -16,6 +16,7 @@ export default function Footer() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
   const pathname = usePathname();
+  const rssHref = useLocale() === "en" ? "/rss-en.xml" : "/rss.xml";
 
   function scrollToTopIfHome(e: React.MouseEvent) {
     if (pathname === "/") {
@@ -29,8 +30,8 @@ export default function Footer() {
   const linkStyle = { color: colors.textSecondary, fontSize: sans.sm, textDecoration: "none", transition: "color 0.15s ease" };
 
   return (
-    <footer style={{ borderTop: `1px solid ${colors.borderStrong}`, backgroundColor: "rgba(17, 17, 17, 0.5)", marginTop: "6rem" }}>
-      <div style={{ padding: "0 2rem" }}>
+    <footer style={{ borderTop: `1px solid ${colors.borderStrong}`, backgroundColor: "rgba(6, 18, 32, 0.5)", marginTop: "6rem" }}>
+      <div className="px-4 sm:px-8">
       <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "3rem 0" }}>
         <div className="grid md:grid-cols-[1.5fr_1fr_1fr]" style={{ gap: "2rem" }}>
 
@@ -77,6 +78,14 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={rssHref} className="flex items-center gap-3" style={{ ...linkStyle, display: "flex" }}>
+                  <span style={{ width: "28px", height: "28px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Image src="/icons/rss.svg" alt="RSS" width={24} height={24} />
+                  </span>
+                  RSS
+                </a>
+              </li>
             </ul>
           </div>
         </div>

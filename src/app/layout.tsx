@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,7 +18,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Peťanovi Projekty",
   description: "Technický blog o DIY projektech, expedících a dokumentech.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://petanovi-projekty.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        { url: "/rss.xml", title: "Peťanovi Projekty (CS)" },
+        { url: "/rss-en.xml", title: "Peťanovi Projekty (EN)" },
+      ],
+    },
+  },
 };
 
 export default async function RootLayout({
@@ -29,9 +39,10 @@ export default async function RootLayout({
     <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body
         className="antialiased"
-        style={{ background: "linear-gradient(to bottom, #0F2847 0%, #111111 100%)", color: "#E3E3E3", minHeight: "100vh" }}
+        style={{ background: "linear-gradient(to bottom, #0F2847 0%, #08182A 100%)", color: "#E3E3E3", minHeight: "100vh" }}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
