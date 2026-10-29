@@ -12,6 +12,8 @@ export default config({
       label: "Články",
       slugField: "title",
       path: "content/posts/*",
+      // Tlačítko "Preview" v editoru — koncept uvidí jen přihlášený admin
+      previewUrl: "/cs/blog/{slug}",
       format: { contentField: "body" },
       schema: {
         title: fields.slug({ name: { label: "Název" } }),

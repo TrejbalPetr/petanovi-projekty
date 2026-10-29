@@ -29,7 +29,10 @@ export function getAllPosts(locale?: string): Post[] {
   return sorted.filter((p) => (p.lang ?? "cs") === locale);
 }
 
-export function getPostBySlug(slug: string): Post | null {
+export function getPostBySlug(
+  slug: string,
+  { includeDrafts = false }: { includeDrafts?: boolean } = {}
+): Post | null {
   try {
     const extensions = [".md", ".mdx"];
     let fileContents: string | null = null;
@@ -46,9 +49,10 @@ export function getPostBySlug(slug: string): Post | null {
 
     const { data, content } = matter(fileContents);
 
-    // Koncepty jsou vidět jen při lokálním vývoji
+    // Koncepty jsou vidět jen při lokálním vývoji, nebo když o ně explicitně
+    // požádáme (náhled pro přihlášeného admina)
     const draft = data.draft === true;
-    if (draft && process.env.NODE_ENV === "production") return null;
+    if (draft && !includeDrafts && process.env.NODE_ENV === "production") return null;
 
     return {
       draft,

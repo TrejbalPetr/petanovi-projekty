@@ -11,6 +11,7 @@ import TableOfContents from "@/components/TableOfContents";
 import DownloadsSection from "@/components/DownloadsSection";
 import GpxViewer from "@/components/GpxViewer";
 import BlueprintGrid from "@/components/BlueprintGrid";
+import { isAdmin } from "@/lib/adminSession";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -19,18 +20,24 @@ export async function generateStaticParams() {
   return [...csPosts, ...enPosts];
 }
 
+// Publikovaný článek pro každého, koncept jen pro přihlášeného admina (náhled)
+async function loadPost(slug: string) {
+  return getPostBySlug(slug) ?? getPostBySlug(slug, { includeDrafts: await isAdmin() });
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await loadPost(slug);
   if (!post) return {};
   const description = post.metaDescription || post.excerpt;
   const ogImg = post.ogImage || post.coverImage;
   return {
     title: `${post.title} — Peťanovi Projekty`,
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     description,
     openGraph: {
       title: post.title,
@@ -60,7 +67,7 @@ export default async function ArticlePage({
   const { locale, slug } = await params;
   const t = await getTranslations("article");
   const tBlog = await getTranslations("blog");
-  const post = getPostBySlug(slug);
+  const post = await loadPost(slug);
   if (!post) notFound();
 
   // Seznam je seřazený od nejnovějšího — "předchozí" = starší, "další" = novější
