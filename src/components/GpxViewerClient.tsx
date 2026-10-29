@@ -97,7 +97,7 @@ function StatItem({
         justifyContent: mobile ? "space-between" : "flex-start",
         alignItems: mobile ? "center" : "flex-start",
         gap: mobile ? 0 : "4px",
-        padding: mobile ? "5px 0" : 0,
+        padding: mobile ? "3px 0" : 0,
         borderBottom: mobile ? "1px solid rgba(45,74,111,0.3)" : "none",
       }}
     >
@@ -202,7 +202,6 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
       <div
         style={{
           border: `1px solid ${colors.border}`,
-          background: colors.surface,
           height: "520px",
           display: "flex",
           alignItems: "center",
@@ -229,7 +228,6 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
       <div
         style={{
           border: `1px solid ${colors.border}`,
-          background: colors.surface,
           padding: "1.5rem",
           margin: "2rem 0",
         }}
@@ -258,15 +256,13 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
       style={{
         margin: "2rem 0",
         border: `1px solid ${colors.border}`,
-        background: colors.surface,
       }}
     >
       {/* ── Header ── */}
       <div
         style={{
-          background: "rgba(13, 37, 64, 0.8)",
           borderBottom: `1px solid ${colors.border}`,
-          padding: "0.6rem 1rem",
+          padding: "0.35rem 1rem",
         }}
       >
         <span
@@ -285,12 +281,11 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
       {/* ── Stats bar ── */}
       <div
         style={{
-          background: "rgba(13, 37, 64, 0.6)",
           borderBottom: `1px solid ${colors.borderSubtle}`,
-          padding: "0.75rem 1rem",
+          padding: "0.4rem 1rem",
           display: "grid",
           gridTemplateColumns: isMobile ? "1fr" : "repeat(4, 1fr)",
-          gap: isMobile ? 0 : "0.75rem 1.5rem",
+          gap: isMobile ? 0 : "0.25rem 1.5rem",
         }}
       >
         <StatItem mobile={isMobile} label="VZDÁLENOST" value={`${stats.totalDist.toFixed(1)} km`} />
@@ -300,7 +295,7 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
       </div>
 
       {/* ── Map ── */}
-      <div style={{ height: "380px", position: "relative" }}>
+      <div style={{ ...(isMobile ? { aspectRatio: "1 / 1" } : { height: "380px" }), position: "relative" }}>
         <MapContainer
           center={
             pts.length ? [pts[Math.floor(pts.length / 2)].lat, pts[Math.floor(pts.length / 2)].lng] : [50, 15]
@@ -352,18 +347,17 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
         <div
           style={{
             borderTop: `1px solid ${colors.border}`,
-            background: "rgba(13, 37, 64, 0.4)",
           }}
         >
           <div
             style={{
-              padding: "0.5rem 1rem",
+              padding: "0.3rem 1rem",
               borderBottom: `1px solid ${colors.borderSubtle}`,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               flexWrap: "wrap",
-              gap: "0.5rem",
+              gap: "0.25rem",
             }}
           >
             <span
@@ -388,13 +382,13 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
 
           <div
             ref={chartRef}
-            style={{ padding: "0.5rem 0.25rem 0.25rem", touchAction: "pan-y" }}
+            style={{ padding: "0.2rem 0.25rem 0.1rem", touchAction: "pan-y" }}
             onTouchMove={handleChartTouchMove}
           >
-            <ResponsiveContainer width="100%" height={180}>
+            <ResponsiveContainer width="100%" height={110}>
               <AreaChart
                 data={pts}
-                margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
+                margin={{ top: 4, right: 8, bottom: 4, left: 8 }}
                 onMouseMove={(data) => {
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   const d = data as any;

@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
 import type { Post } from "@/lib/types";
 import type { HomepageSettings } from "@/lib/posts";
+import BlueprintGrid from "@/components/BlueprintGrid";
 
 interface BlogStats { total: number; diy: number; expedice: number; documents: number; lastUpdate: string; }
 
@@ -63,11 +64,14 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
 
   return (
     <section className="hero-section" style={{ paddingBottom: "2rem" }}>
+      <BlueprintGrid />
 
       {/* ── Status bar — full width, header-style ── */}
       <div
+        className="px-4 sm:px-8"
         style={{
-          padding: "0 2rem",
+          position: "relative",
+          zIndex: 1,
           marginBottom: "clamp(2rem, 4vw, 3.5rem)",
           borderBottom: `1px solid ${colors.borderSubtle}`,
           backgroundColor: "rgba(12, 28, 52, 0.55)",
@@ -93,7 +97,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
         </div>
       </div>
 
-      <div style={{ padding: "0 2rem" }}>
+      <div className="px-4 sm:px-8" style={{ position: "relative", zIndex: 1 }}>
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
 
         {/* ── Grid: editorial left | LATEST POST right (50/50) ── */}
@@ -160,7 +164,7 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
           {/* ── RIGHT: LATEST POST ── */}
           <div
             className="article-card"
-            style={{ position: "relative", display: "flex", flexDirection: "column", gap: "0.85rem", padding: "1.25rem", cursor: "pointer", border: `1px solid ${colors.border}`, backgroundColor: colors.surfaceCard }}
+            style={{ position: "relative", display: "flex", flexDirection: "column", gap: "0.85rem", padding: "1.25rem", cursor: "pointer", border: `1px solid ${colors.border}`, backgroundColor: colors.surfaceCard, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onClick={() => router.push(`/blog/${post.slug}`)}
@@ -212,27 +216,13 @@ export default function HeroSection({ post, stats, settings }: { post: Post; sta
               {post.title}
             </h2>
 
-            {/* Souřadnice pod nadpisem */}
-            {(post.coordinates ?? "N 50°05′ E 14°28′") && (
-              <div className="font-mono" style={{ position: "relative", zIndex: 2, fontSize: mono.xs, color: colors.blue, letterSpacing: "0.08em" }}>
-                {post.coordinates ?? "N 50°05′ E 14°28′"}
-              </div>
-            )}
-
             {/* Excerpt */}
             <p style={{ position: "relative", zIndex: 2, color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.6, margin: 0 }}>
               {post.excerpt}
             </p>
 
-            {/* Footer: čas čtení + akce */}
-            <div style={{ position: "relative", zIndex: 2, display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "0.75rem", borderTop: `1px solid ${colors.borderSubtle}`, marginTop: "auto" }}>
-              <div className="font-mono flex items-center gap-1.5" style={{ fontSize: mono.xs, color: colors.textSecondary, letterSpacing: "0.06em" }}>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.7 }}>
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-                {post.readingTime} MIN
-              </div>
+            {/* Footer: akce */}
+            <div style={{ position: "relative", zIndex: 2, display: "flex", justifyContent: "flex-end", alignItems: "center", paddingTop: "0.75rem", borderTop: `1px solid ${colors.borderSubtle}`, marginTop: "auto" }}>
               <span className="font-mono" style={{ color: colors.yellow, fontSize: mono.sm, letterSpacing: "0.1em" }}>
                 {t("fullArticle")}
               </span>

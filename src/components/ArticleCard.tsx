@@ -27,6 +27,8 @@ export default function ArticleCard({ post }: { post: Post }) {
       style={{
         border: `1px solid ${hovered ? colors.yellowHover : colors.border}`,
         backgroundColor: hovered ? colors.surfaceHover : colors.surfaceCard,
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
         cursor: "pointer",
         height: "100%",
         display: "flex",
@@ -74,27 +76,13 @@ export default function ArticleCard({ post }: { post: Post }) {
           {post.title}
         </h3>
 
-        {/* Souřadnice pod nadpisem */}
-        {post.coordinates && (
-          <div className="font-mono" style={{ fontSize: mono.xs, color: colors.blue, letterSpacing: "0.08em" }}>
-            {post.coordinates}
-          </div>
-        )}
-
         {/* Perex */}
         <p style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.6, margin: 0, textAlign: "justify", flex: 1 }}>
           {post.excerpt.slice(0, 140)}…
         </p>
 
-        {/* Spodní řádek: čas čtení + akce */}
-        <div className="font-mono flex items-center justify-between" style={{ marginTop: "0.4rem" }}>
-          <span className="flex items-center gap-1.5" style={{ fontSize: mono.xs, color: colors.textSecondary, letterSpacing: "0.06em" }}>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.7 }}>
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-            {post.readingTime} MIN
-          </span>
+        {/* Spodní řádek: akce */}
+        <div className="font-mono flex items-center justify-end" style={{ marginTop: "0.4rem" }}>
           <span style={{ color: colors.yellow, fontSize: mono.lg, letterSpacing: "0.08em", transition: "opacity 0.2s ease", opacity: hovered ? 1 : 0.75 }}>
             READ_LOG →
           </span>

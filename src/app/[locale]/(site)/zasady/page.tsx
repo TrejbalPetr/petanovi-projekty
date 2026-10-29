@@ -34,7 +34,7 @@ export default async function ZasadyPage({
   const page = getPageContent(pageKey) ?? getPageContent("zasady");
 
   return (
-    <div style={{ padding: "5rem 2rem 8rem" }}>
+    <div className="px-4 sm:px-8" style={{ paddingTop: "5rem", paddingBottom: "8rem" }}>
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
 
         <span className="font-mono" style={{ color: colors.blue, fontSize: mono.base, letterSpacing: "0.1em", display: "block", marginBottom: "1rem" }}>

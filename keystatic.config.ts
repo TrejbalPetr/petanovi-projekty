@@ -3,10 +3,10 @@ import { config, collection, singleton, fields } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
 
 export default config({
-  storage: {
-    kind: "github",
-    repo: "TrejbalPetr/petanovi-projekty",
-  },
+  storage:
+    process.env.NODE_ENV === "development"
+      ? { kind: "local" }
+      : { kind: "github", repo: "TrejbalPetr/petanovi-projekty" },
   collections: {
     posts: collection({
       label: "Články",

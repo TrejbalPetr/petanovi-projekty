@@ -20,6 +20,8 @@ export default function ArticleRow({ post }: { post: Post }) {
       style={{
         border: `1px solid ${hovered ? colors.yellowHover : colors.border}`,
         backgroundColor: hovered ? colors.surfaceHover : "rgba(13,37,64,0.4)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
         cursor: "pointer",
         overflow: "hidden",
         transition: "border-color 0.25s ease, background-color 0.2s ease",
@@ -71,28 +73,14 @@ export default function ArticleRow({ post }: { post: Post }) {
             {post.title}
           </h2>
 
-          {/* Souřadnice pod nadpisem */}
-          {post.coordinates && (
-            <div className="font-mono" style={{ fontSize: mono.xs, color: colors.blue, letterSpacing: "0.08em" }}>
-              {post.coordinates}
-            </div>
-          )}
-
           {/* Perex */}
           <p style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.6, margin: 0, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
             {post.excerpt}
           </p>
         </div>
 
-        {/* Spodní řádek: čas čtení + akce */}
-        <div className="font-mono flex items-center justify-between">
-          <span className="flex items-center gap-1.5" style={{ fontSize: mono.xs, color: colors.textSecondary, letterSpacing: "0.06em" }}>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.7 }}>
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-            {post.readingTime} MIN
-          </span>
+        {/* Spodní řádek: akce */}
+        <div className="font-mono flex items-center justify-end">
           <span style={{ fontSize: mono.lg, color: colors.yellow, letterSpacing: "0.06em", opacity: hovered ? 1 : 0.75, transition: "opacity 0.2s ease" }}>
             READ_LOG →
           </span>

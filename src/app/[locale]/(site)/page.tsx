@@ -36,10 +36,10 @@ export default async function HomePage({
         </div>
       )}
 
-      <div style={{ borderTop: `1px solid ${colors.borderMedium}`, margin: "0 4rem" }} />
+      <div className="mx-4 sm:mx-8" style={{ borderTop: `1px solid ${colors.borderMedium}` }} />
 
       {otherPosts.length > 0 && (
-        <section style={{ padding: "2rem 2rem" }}>
+        <section className="px-4 sm:px-8" style={{ paddingTop: "2rem", paddingBottom: "2rem" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
             <div className="flex items-center justify-between" style={{ marginBottom: "2rem" }}>
               <h2 className="font-mono" style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.15em", textTransform: "uppercase" }}>
@@ -54,7 +54,7 @@ export default async function HomePage({
         </section>
       )}
 
-      <section id="kontakt" style={{ padding: "5rem 2rem 6rem", borderTop: `1px solid ${colors.borderMedium}`, marginTop: "2rem", scrollMarginTop: "6rem" }}>
+      <section id="kontakt" className="px-4 sm:px-8" style={{ paddingTop: "5rem", paddingBottom: "6rem", borderTop: `1px solid ${colors.borderMedium}`, marginTop: "2rem", scrollMarginTop: "6rem" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
           <div className="grid md:grid-cols-2" style={{ gap: "3rem", alignItems: "start" }}>
             <div>

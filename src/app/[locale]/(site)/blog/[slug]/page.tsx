@@ -76,7 +76,7 @@ export default async function ArticlePage({
       : colors.textSecondary;
 
   return (
-    <div style={{ padding: "4rem 2rem 6rem" }}>
+    <div className="px-4 sm:px-8" style={{ paddingTop: "4rem", paddingBottom: "6rem" }}>
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
 
         <nav

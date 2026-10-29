@@ -9,7 +9,6 @@ const GpxViewerClient = dynamic(() => import("./GpxViewerClient"), {
     <div
       style={{
         border: `1px solid ${colors.border}`,
-        background: colors.surface,
         height: "520px",
         display: "flex",
         alignItems: "center",
@@ -42,7 +41,6 @@ export default function GpxViewer({ gpxFile, title }: GpxViewerProps) {
       <div
         style={{
           border: `1px solid ${colors.border}`,
-          background: colors.surface,
           padding: "1.5rem",
           margin: "2rem 0",
         }}
