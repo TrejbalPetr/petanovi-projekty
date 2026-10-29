@@ -32,7 +32,10 @@
   "article": {
     "switchToCs": "Číst v češtině →",
     "breadcrumbHome": "Home",
-    "editPost": "Edit in editor"
+    "editPost": "Edit in editor",
+    "prevPost": "← PREVIOUS_LOG",
+    "nextPost": "NEXT_LOG →",
+    "draftBadge": "DRAFT // NOT PUBLISHED"
   },
   "footer": {
     "description": "Projects documented, tested and ready to replicate. DIY, 3D printing and outdoor adventures.",

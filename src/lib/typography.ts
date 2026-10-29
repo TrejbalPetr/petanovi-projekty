@@ -24,7 +24,7 @@ export const colors = {
   // Text
   textPrimary:   "#E3E3E3",
   textSecondary: "#C2C2C2",
-  textMuted:     "#2D4A6F",
+  textMuted:     "#7891B0",  // dřív #2D4A6F — nečitelné (kontrast 1.6:1)
 
   // Borders
   border:        "#1E3A5F",

@@ -10,6 +10,7 @@ import { colors, mono, sans } from "@/lib/typography";
 import TableOfContents from "@/components/TableOfContents";
 import DownloadsSection from "@/components/DownloadsSection";
 import GpxViewer from "@/components/GpxViewer";
+import BlueprintGrid from "@/components/BlueprintGrid";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -62,6 +63,12 @@ export default async function ArticlePage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  // Seznam je seřazený od nejnovějšího — "předchozí" = starší, "další" = novější
+  const siblings = getAllPosts(locale);
+  const index = siblings.findIndex((p) => p.slug === post.slug);
+  const olderPost = index >= 0 ? siblings[index + 1] : undefined;
+  const newerPost = index > 0 ? siblings[index - 1] : undefined;
+
   const { content } = await compileMDX({
     source: post.content,
     options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
@@ -76,8 +83,9 @@ export default async function ArticlePage({
       : colors.textSecondary;
 
   return (
-    <div className="px-4 sm:px-8" style={{ paddingTop: "4rem", paddingBottom: "6rem" }}>
-      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+    <div className="px-4 sm:px-8" style={{ position: "relative", paddingTop: "4rem", paddingBottom: "6rem" }}>
+      <BlueprintGrid className="blueprint-grid--fade" />
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1000px", margin: "0 auto" }}>
 
         <nav
           className="font-mono flex items-center gap-2"
@@ -113,7 +121,7 @@ export default async function ArticlePage({
           </div>
         )}
 
-        <div style={{ marginBottom: "1.25rem" }}>
+        <div className="flex flex-wrap items-center gap-3" style={{ marginBottom: "1.25rem" }}>
           <span
             className="font-mono"
             style={{
@@ -127,6 +135,21 @@ export default async function ArticlePage({
           >
             {post.category}
           </span>
+          {post.draft && (
+            <span
+              className="font-mono"
+              style={{
+                color: colors.orange,
+                border: `1px solid ${colors.orange}`,
+                backgroundColor: "rgba(249, 115, 22, 0.12)",
+                fontSize: mono.lg,
+                letterSpacing: "0.1em",
+                padding: "3px 10px",
+              }}
+            >
+              {t("draftBadge")}
+            </span>
+          )}
         </div>
 
         <h1 style={{ fontSize: sans.h1, fontWeight: 700, color: colors.textPrimary, letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "1.25rem" }}>
@@ -178,7 +201,38 @@ export default async function ArticlePage({
           </article>
         </div>
 
-        <div style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: `1px solid rgba(30,58,95,0.4)` }}>
+        {(olderPost || newerPost) && (
+          <nav
+            aria-label={locale === "cs" ? "Další články" : "More articles"}
+            className="grid sm:grid-cols-2"
+            style={{ gap: "1rem", marginTop: "4rem" }}
+          >
+            {olderPost ? (
+              <Link href={`/blog/${olderPost.slug}`} className="post-nav-link">
+                <span className="font-mono" style={{ color: colors.blue, fontSize: mono.md, letterSpacing: "0.1em" }}>
+                  {t("prevPost")}
+                </span>
+                <span className="post-nav-title" style={{ fontSize: sans.base, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.3 }}>
+                  {olderPost.title}
+                </span>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+            {newerPost && (
+              <Link href={`/blog/${newerPost.slug}`} className="post-nav-link sm:items-end sm:text-right">
+                <span className="font-mono" style={{ color: colors.blue, fontSize: mono.md, letterSpacing: "0.1em" }}>
+                  {t("nextPost")}
+                </span>
+                <span className="post-nav-title" style={{ fontSize: sans.base, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.3 }}>
+                  {newerPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
+
+        <div style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: `1px solid rgba(30,58,95,0.4)` }}>
           <Link
             href="/blog"
             className="font-mono"

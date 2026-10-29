@@ -46,7 +46,12 @@ export function getPostBySlug(slug: string): Post | null {
 
     const { data, content } = matter(fileContents);
 
+    // Koncepty jsou vidět jen při lokálním vývoji
+    const draft = data.draft === true;
+    if (draft && process.env.NODE_ENV === "production") return null;
+
     return {
+      draft,
       slug,
       title: data.title || "",
       date: data.date || "",

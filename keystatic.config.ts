@@ -15,6 +15,11 @@ export default config({
       format: { contentField: "body" },
       schema: {
         title: fields.slug({ name: { label: "Název" } }),
+        draft: fields.checkbox({
+          label: "Koncept (nepublikovat)",
+          description: "Zaškrtnutý článek se na živém webu nezobrazí. Lokálně (npm run dev) je vidět jako náhled.",
+          defaultValue: false,
+        }),
         date: fields.date({ label: "Datum" }),
         category: fields.select({
           label: "Kategorie",

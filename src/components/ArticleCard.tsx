@@ -77,7 +77,7 @@ export default function ArticleCard({ post }: { post: Post }) {
         </h3>
 
         {/* Perex */}
-        <p style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.6, margin: 0, textAlign: "justify", flex: 1 }}>
+        <p className="text-justify-desktop" style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.6, margin: 0, flex: 1 }}>
           {post.excerpt.slice(0, 140)}…
         </p>
 

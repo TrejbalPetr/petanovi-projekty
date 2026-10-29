@@ -19,4 +19,5 @@ export type Post = {
   ogImage?: string;
   lang?: "cs" | "en";
   translationSlug?: string;
+  draft?: boolean;
 };

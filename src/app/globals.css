@@ -75,6 +75,10 @@ h1, h2, h3, h4 {
   line-height: 1.7;
 }
 
+.text-justify-desktop {
+  text-align: justify;
+}
+
 /* Prose styles for article body */
 .prose h2 {
   font-size: 1.5rem;
@@ -101,6 +105,16 @@ h1, h2, h3, h4 {
   line-height: 1.7;
   margin-bottom: 1.25rem;
   text-align: justify;
+  hyphens: auto;
+}
+
+/* Na úzkých displejích dělá justify díry mezi slovy — zarovnáme vlevo */
+@media (max-width: 639px) {
+  .body-text,
+  .prose p,
+  .text-justify-desktop {
+    text-align: left;
+  }
 }
 
 .prose ul, .prose ol {
@@ -268,6 +282,40 @@ a:active {
 }
 .icon-btn:hover {
   color: #E3E3E3;
+}
+
+/* Blueprint mřížka jen v hlavičce stránky, plynule mizí dolů (za textem by rušila) */
+.blueprint-grid--fade {
+  height: 640px;
+  bottom: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+}
+
+/* Navigace předchozí / další článek */
+.post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid #1E3A5F;
+  background-color: rgba(13, 37, 64, 0.6);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.post-nav-link:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  background-color: rgba(13, 37, 64, 0.85);
+}
+.post-nav-link:active {
+  background-color: rgba(251, 191, 36, 0.08);
+}
+.post-nav-link .post-nav-title {
+  color: #E3E3E3;
+  transition: color 0.2s ease;
+}
+.post-nav-link:hover .post-nav-title {
+  color: #FBBF24;
 }
 
 /* Card hover */
