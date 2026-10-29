@@ -46,6 +46,7 @@ export default function ContactForm({
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -58,7 +59,7 @@ export default function ContactForm({
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, message }),
+      body: JSON.stringify({ name, email, message, website }),
     });
     if (res.ok) { setSuccess(true); } else { setError(t("errorSend")); }
     setLoading(false);
@@ -79,9 +80,15 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+      {/* Honeypot — skryté pole pro boty, člověk ho nevidí */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+        <label htmlFor="website">Website</label>
+        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+
       <div>
         <label style={labelStyle}>{nameLabel ?? t("nameLabel")} *</label>
-        <input type="text" required value={name} onChange={(e) => setName(e.target.value)}
+        <input type="text" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)}
           style={inputStyle()}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
           onBlur={(e) => (e.target.style.borderColor = colors.border)}
@@ -90,7 +97,7 @@ export default function ContactForm({
 
       <div>
         <label style={labelStyle}>{emailLabel ?? t("emailLabel")}</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("emailPlaceholder")}
+        <input type="email" maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("emailPlaceholder")}
           style={inputStyle()}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
           onBlur={(e) => (e.target.style.borderColor = colors.border)}
@@ -99,7 +106,7 @@ export default function ContactForm({
 
       <div>
         <label style={labelStyle}>{messageLabel ?? t("messageLabel")} *</label>
-        <textarea required value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t("messagePlaceholder")} rows={5}
+        <textarea required maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t("messagePlaceholder")} rows={5}
           style={{ ...inputStyle(), resize: "vertical", minHeight: "120px", fontFamily: "var(--font-inter), system-ui, sans-serif" }}
           onFocus={(e) => (e.target.style.borderColor = colors.yellow)}
           onBlur={(e) => (e.target.style.borderColor = colors.border)}

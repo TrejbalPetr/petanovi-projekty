@@ -8,7 +8,9 @@ import { colors, mono, sans } from "@/lib/typography";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get("from") || "/keystatic";
+  // Povolíme jen interní cesty — žádné přesměrování na cizí web
+  const fromParam = searchParams.get("from") || "";
+  const from = fromParam.startsWith("/") && !fromParam.startsWith("//") ? fromParam : "/keystatic";
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +24,9 @@ function LoginForm() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password }),
     });
-    if (res.ok) { router.push(from); } else { setError("Špatné heslo. Zkus to znovu."); setLoading(false); }
+    if (res.ok) { router.push(from); return; }
+    setError(res.status === 429 ? "Příliš mnoho pokusů. Zkus to za 15 minut." : "Špatné heslo. Zkus to znovu.");
+    setLoading(false);
   }
 
   return (
