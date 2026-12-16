@@ -187,6 +187,21 @@ h1, h2, h3, h4 {
   background-color: rgba(7, 150, 177, 0.08);
 }
 
+/* Odkazy v textu — bez stylu splývaly s textem */
+.prose a {
+  color: #FBBF24;
+  text-decoration: underline;
+  text-decoration-color: rgba(251, 191, 36, 0.4);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  text-decoration-color: #FBBF24;
+}
+/* Obrázky a galerie jsou taky odkazy — ty podtrhávat nechceme */
+.prose a.zoomable {
+  text-decoration: none;
+}
+
 .prose strong {
   color: #E3E3E3;
   font-weight: 600;

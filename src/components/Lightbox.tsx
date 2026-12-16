@@ -5,6 +5,13 @@ import { useLocale } from "next-intl";
 
 type Item = { src: string; caption: string };
 
+// Místní obrázky posíláme přes optimalizaci Next.js (zmenšení + WebP/AVIF),
+// jinak by se stahoval originál z mobilu v plné velikosti.
+function optimized(src: string): string {
+  if (!src.startsWith("/") || src.startsWith("//") || src.endsWith(".svg")) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=1920&q=75`; // q musí být v images.qualities (výchozí [75])
+}
+
 // Zvětšení obrázků v článku. Reaguje na kliknutí na jakýkoli <a data-lightbox>
 // na stránce (obrázky v textu, galerie, cover) a listuje mezi nimi v pořadí na stránce.
 export default function Lightbox() {
@@ -104,7 +111,7 @@ export default function Lightbox() {
 
       <figure className="lightbox-figure" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={item.src} src={item.src} alt={item.caption} className="lightbox-img" />
+        <img key={item.src} src={optimized(item.src)} alt={item.caption} className="lightbox-img" />
         <figcaption className="lightbox-caption font-mono">
           {multiple && <span className="lightbox-counter">{counter}</span>}
           {item.caption && <span>{item.caption}</span>}
