@@ -1,0 +1,28 @@
+{
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/trejbal_petr/",
+      "icon": "instagram",
+      "customIcon": null
+    },
+    {
+      "name": "Strava",
+      "url": "https://www.strava.com/athletes/112294070",
+      "icon": "strava",
+      "customIcon": null
+    },
+    {
+      "name": "Printables",
+      "url": "https://www.printables.com/@Trejby_81_191561",
+      "icon": "printables",
+      "customIcon": null
+    },
+    {
+      "name": "Makerworld",
+      "url": "https://makerworld.com/cs/@trejby_81",
+      "icon": "makerworld",
+      "customIcon": null
+    }
+  ]
+}

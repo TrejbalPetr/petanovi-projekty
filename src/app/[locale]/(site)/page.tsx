@@ -7,7 +7,8 @@ import HeroSection from "@/components/HeroSection";
 import ArticleCard from "@/components/ArticleCard";
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
-import { AUTHOR_NAME, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getSocials } from "@/lib/siteSettings";
 
 const MORE_POSTS_LIMIT = 6;
 
@@ -57,7 +58,7 @@ export default async function HomePage({
         name: AUTHOR_NAME,
         url: `${SITE_URL}/${locale}#o-mne`,
         image: `${SITE_URL}${settings.aboutPhoto}`,
-        sameAs: SOCIALS.map((s) => s.href),
+        sameAs: getSocials().map((s) => s.href),
       },
     ],
   };

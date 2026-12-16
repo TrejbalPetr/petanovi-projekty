@@ -95,6 +95,7 @@ export interface HomepageSettings {
   aboutPhoto: string;
   aboutPhotoCaption: string;
   authorShortBio: string;
+  footerDescription: string;
   specRows: SpecRow[];
   contactHeading: string;
   contactDescription: string;
@@ -117,6 +118,7 @@ const DEFAULTS_CS: HomepageSettings = {
   aboutPhoto: DEFAULT_PHOTO,
   aboutPhotoCaption: "FIG. 01 — AUTOR // DOLOMITY, CRISTALLO",
   authorShortBio: "DIY, lezení, kolo a věci, které se nechce kupovat. Všechno vyzkoušené v dílně a v terénu.",
+  footerDescription: "Projekty zdokumentované, otestované a připravené k replikaci. DIY, 3D tisk a outdoorové výpravy.",
   specRows: [
     { param: "Vzdělání", value: "Elektrotechnik", note: "Vystudováno a otestováno" },
     { param: "Předchozí build", value: "Hokejista", note: "Dvojnásobný vítěz krajské ligy (v nohách to pořád je)" },
@@ -142,6 +144,7 @@ const DEFAULTS_EN: HomepageSettings = {
   aboutPhoto: DEFAULT_PHOTO,
   aboutPhotoCaption: "FIG. 01 — AUTHOR // DOLOMITES, CRISTALLO",
   authorShortBio: "DIY, climbing, cycling and things not worth buying. Everything tested in the workshop and in the field.",
+  footerDescription: "Projects documented, tested and ready to replicate. DIY, 3D printing and outdoor adventures.",
   specRows: [
     { param: "Education", value: "Electrical Engineer", note: "Studied and tested" },
     { param: "Previous build", value: "Ice hockey player", note: "Two-time regional champion (legs still remember)" },
@@ -178,6 +181,7 @@ export function getHomepageSettings(locale = "cs"): HomepageSettings {
     aboutPhoto: typeof csPhoto === "string" && csPhoto ? csPhoto : DEFAULT_PHOTO,
     aboutPhotoCaption: str("aboutPhotoCaption"),
     authorShortBio: str("authorShortBio"),
+    footerDescription: str("footerDescription"),
     specRows:
       Array.isArray(d.specRows) && (d.specRows as SpecRow[]).length > 0
         ? (d.specRows as SpecRow[])

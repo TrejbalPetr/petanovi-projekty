@@ -7,9 +7,9 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { colors, mono, sans } from "@/lib/typography";
 import SearchBox from "@/components/SearchBox";
-import { SOCIALS } from "@/lib/site";
+import type { SocialLink } from "@/lib/siteSettings";
 
-export default function Header() {
+export default function Header({ socials }: { socials: SocialLink[] }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const router = useRouter();
@@ -210,9 +210,9 @@ export default function Header() {
                 CONNECT
               </span>
               <div style={{ display: "flex", gap: "1.5rem" }}>
-                {SOCIALS.map(({ href, icon, name: label }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                    <Image src={icon} alt={label} width={28} height={28} style={{ objectFit: "contain" }} />
+                {socials.map(({ href, icon, name: label }) => (
+                  <a key={`${label}-${href}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} style={{ display: "flex", alignItems: "center", color: colors.textSecondary, fontSize: sans.sm, textDecoration: "none" }}>
+                    {icon ? <Image src={icon} alt={label} width={28} height={28} style={{ objectFit: "contain" }} /> : label}
                   </a>
                 ))}
               </div>

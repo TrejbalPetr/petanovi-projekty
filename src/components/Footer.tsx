@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { colors, mono, sans } from "@/lib/typography";
-import { SOCIALS } from "@/lib/site";
+import type { SocialLink } from "@/lib/siteSettings";
 
-export default function Footer() {
+export default function Footer({ socials, description }: { socials: SocialLink[]; description: string }) {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
   const pathname = usePathname();
@@ -38,7 +38,7 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ color: colors.textSecondary, fontSize: sans.sm, lineHeight: 1.7, margin: 0 }}>
-              {t("description")}
+              {description}
             </p>
           </div>
 
@@ -62,11 +62,15 @@ export default function Footer() {
               {t("connect")}
             </h3>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              {SOCIALS.map(({ name, icon, href }) => (
-                <li key={name}>
+              {socials.map(({ name, icon, href }) => (
+                <li key={`${name}-${href}`}>
                   <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3" style={{ ...linkStyle, display: "flex" }}>
                     <span style={{ width: "28px", height: "28px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <Image src={icon} alt={name} width={28} height={28} style={{ objectFit: "contain" }} />
+                      {icon ? (
+                        <Image src={icon} alt="" width={28} height={28} style={{ objectFit: "contain" }} />
+                      ) : (
+                        <span aria-hidden="true" style={{ color: colors.yellow, fontFamily: "var(--font-jetbrains-mono), monospace" }}>↗</span>
+                      )}
                     </span>
                     {name}
                   </a>
@@ -87,7 +91,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center font-mono" style={{ borderTop: `1px solid ${colors.borderSubtle}`, marginTop: "2.5rem", paddingTop: "1.5rem", gap: "0.5rem" }}>
           <span style={{ color: colors.textSecondary, fontSize: mono.base, letterSpacing: "0.05em" }}>
-            {t("copyright")}
+            {t("copyright", { year: new Date().getFullYear() })}
           </span>
           <span style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.08em" }}>
             {t("systemStatus")}

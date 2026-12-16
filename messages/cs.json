@@ -35,10 +35,9 @@
     "updated": "AKTUALIZOVÁNO"
   },
   "footer": {
-    "description": "Projekty zdokumentované, otestované a připravené k replikaci. DIY, 3D tisk a outdoorové výpravy.",
     "links": "LINKS",
     "connect": "CONNECT",
-    "copyright": "@2026 Made by Me 😁 | ALL RIGHTS RESERVED",
+    "copyright": "@{year} Made by Me 😁 | ALL RIGHTS RESERVED",
     "systemStatus": "SYSTEM STATUS: OPERATIONAL",
     "privacy": "Zásady ochrany osobních údajů"
   },

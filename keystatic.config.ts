@@ -207,6 +207,42 @@ export default config({
     }),
   },
   singletons: {
+    siteSettings: singleton({
+      label: "⚙️ Nastavení webu",
+      path: "content/settings/site",
+      format: { data: "json" },
+      schema: {
+        socials: fields.array(
+          fields.object({
+            name: fields.text({ label: "Název", validation: { isRequired: true } }),
+            url: fields.url({ label: "Odkaz", validation: { isRequired: true } }),
+            icon: fields.select({
+              label: "Ikona",
+              options: [
+                { label: "Instagram", value: "instagram" },
+                { label: "Strava", value: "strava" },
+                { label: "Printables", value: "printables" },
+                { label: "Makerworld", value: "makerworld" },
+                { label: "Vlastní (nahraj níže)", value: "custom" },
+                { label: "Bez ikony", value: "none" },
+              ],
+              defaultValue: "custom",
+            }),
+            customIcon: fields.image({
+              label: "Vlastní ikona",
+              description: "Jen pokud je výše vybráno „Vlastní“. Ideálně čtvercové SVG nebo PNG.",
+              directory: "public/images/social",
+              publicPath: "/images/social/",
+            }),
+          }),
+          {
+            label: "Sociální sítě a odkazy",
+            description: "Zobrazují se v patičce (CONNECT) a v mobilním menu. Pořadí změníš přetažením.",
+            itemLabel: (props) => props.fields.name.value || "Odkaz",
+          }
+        ),
+      },
+    }),
     homepage: singleton({
       label: "Hlavní stránka",
       path: "content/pages/homepage",
@@ -253,6 +289,11 @@ export default config({
         }),
         authorShortBio: fields.text({
           label: "Vizitka autora pod článkem — jedna věta",
+          multiline: true,
+        }),
+        footerDescription: fields.text({
+          label: "Patička — popis webu",
+          description: "Krátký text vlevo v patičce pod logem.",
           multiline: true,
         }),
         specRows: fields.array(
@@ -345,6 +386,7 @@ export default config({
         aboutText: fields.text({ label: "About — text", description: "Each line becomes a paragraph.", multiline: true }),
         aboutPhotoCaption: fields.text({ label: "About — photo caption", defaultValue: "FIG. 01 — AUTHOR // DOLOMITES, CRISTALLO" }),
         authorShortBio: fields.text({ label: "Author card under articles — one sentence", multiline: true }),
+        footerDescription: fields.text({ label: "Footer — site description", multiline: true }),
         specRows: fields.array(
           fields.object({
             param: fields.text({ label: "Parameter" }),

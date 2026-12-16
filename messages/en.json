@@ -35,10 +35,9 @@
     "updated": "UPDATED"
   },
   "footer": {
-    "description": "Projects documented, tested and ready to replicate. DIY, 3D printing and outdoor adventures.",
     "links": "LINKS",
     "connect": "CONNECT",
-    "copyright": "@2026 Made by Me 😁 | ALL RIGHTS RESERVED",
+    "copyright": "@{year} Made by Me 😁 | ALL RIGHTS RESERVED",
     "systemStatus": "SYSTEM STATUS: OPERATIONAL",
     "privacy": "Privacy Policy"
   },
