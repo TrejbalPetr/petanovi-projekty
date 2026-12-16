@@ -1,0 +1,17 @@
+#!/bin/sh
+# Zmenší fotky přidané do commitu dřív, než se velké originály dostanou do historie.
+# Stejný skript používá GitHub Action. Zapnutí: git config core.hooksPath .githooks
+
+list="$(git rev-parse --git-dir)/optimize-images.tmp"
+git diff --cached --name-only --diff-filter=AM -z -- public/images > "$list"
+
+if [ -s "$list" ]; then
+  if xargs -0 node scripts/optimize-images.mjs < "$list"; then
+    xargs -0 git add -- < "$list"
+  else
+    echo "Upozornění: zmenšení obrázků selhalo, commituji originály." >&2
+  fi
+fi
+
+rm -f "$list"
+exit 0

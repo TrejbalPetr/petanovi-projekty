@@ -1,0 +1,2 @@
+# Git hooky spouští sh — musí mít LF konce řádků
+.githooks/* text eol=lf
