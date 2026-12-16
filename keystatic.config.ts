@@ -1,6 +1,6 @@
 import React from "react";
 import { config, collection, singleton, fields } from "@keystatic/core";
-import { block } from "@keystatic/core/content-components";
+import { block, repeating } from "@keystatic/core/content-components";
 
 export default config({
   storage:
@@ -23,6 +23,10 @@ export default config({
           defaultValue: false,
         }),
         date: fields.date({ label: "Datum" }),
+        updated: fields.date({
+          label: "Aktualizováno (volitelné)",
+          description: "Vyplň, když článek podstatně upravíš (nový postup, oprava chyby). Zobrazí se u data vydání.",
+        }),
         category: fields.select({
           label: "Kategorie",
           options: [
@@ -62,7 +66,51 @@ export default config({
         }),
         body: fields.mdx({
           label: "Obsah",
+          options: {
+            // Obrázky vložené do textu — po kliknutí se na webu zvětší
+            image: {
+              directory: "public/images/posts",
+              publicPath: "/images/posts/",
+              schema: {
+                title: fields.text({
+                  label: "Popisek (zobrazí se pod obrázkem)",
+                  description: "Volitelné. Např. \"Detail svaru patky — MMA, elektroda 2,5 mm\".",
+                }),
+              },
+            },
+          },
           components: {
+            Gallery: repeating({
+              label: "Galerie fotek",
+              description: "Pás fotek vedle sebe. Po kliknutí se fotka zvětší a dá se listovat.",
+              children: ["GalleryImage"],
+              validation: { children: { min: 1 } },
+              schema: {
+                title: fields.text({
+                  label: "Název galerie (volitelné)",
+                  description: 'Zobrazí se v popisku pod pásem, např. "FERRATY_2026".',
+                }),
+              },
+            }),
+            GalleryImage: block({
+              label: "Fotka",
+              forSpecificLocations: true,
+              schema: {
+                src: fields.image({
+                  label: "Fotka",
+                  directory: "public/images/gallery",
+                  publicPath: "/images/gallery/",
+                  validation: { isRequired: true },
+                }),
+                caption: fields.text({ label: "Popisek (volitelné)" }),
+              },
+              ContentView: ({ value }) =>
+                React.createElement(
+                  "span",
+                  { style: { fontFamily: "monospace", fontSize: "11px", color: "#7A9BB5", letterSpacing: "0.04em" } },
+                  value.caption || "(bez popisku)"
+                ),
+            }),
             GpxViewer: block({
               label: "GPX Mapa",
               description: "Vloží interaktivní mapu trasy s profilem převýšení z GPX souboru.",

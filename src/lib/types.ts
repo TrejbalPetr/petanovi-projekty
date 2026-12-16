@@ -8,6 +8,8 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
+  /** Datum poslední podstatné úpravy (YYYY-MM-DD), pokud se liší od data vydání */
+  updated?: string;
   category: "DIY" | "Expedice" | "Recenze";
   excerpt: string;
   readingTime: number;

@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = routing.locales.flatMap((locale) =>
     getAllPosts(locale).map((post) => ({
       url: `${SITE_URL}/${locale}/blog/${post.slug}`,
-      lastModified: post.date ? new Date(post.date) : undefined,
+      lastModified: post.updated || post.date ? new Date(post.updated || post.date) : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }))

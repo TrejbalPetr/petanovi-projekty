@@ -8,6 +8,13 @@ export { formatDate } from "./utils";
 
 const postsDirectory = path.join(process.cwd(), "content/posts");
 
+// YAML načte neuvozené datum jako Date — sjednotíme na "YYYY-MM-DD"
+function toIsoDate(value: unknown): string | undefined {
+  if (value instanceof Date && !isNaN(value.getTime())) return value.toISOString().slice(0, 10);
+  if (typeof value === "string" && value.trim()) return value.trim();
+  return undefined;
+}
+
 export function getAllPosts(locale?: string): Post[] {
   if (!fs.existsSync(postsDirectory)) return [];
 
@@ -58,7 +65,8 @@ export function getPostBySlug(
       draft,
       slug,
       title: data.title || "",
-      date: data.date || "",
+      date: toIsoDate(data.date) ?? "",
+      updated: toIsoDate(data.updated),
       category: data.category === "Documents" ? "DIY" : data.category || "DIY",
       excerpt: data.excerpt || "",
       readingTime: data.readingTime || 5,

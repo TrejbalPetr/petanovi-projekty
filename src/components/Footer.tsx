@@ -4,13 +4,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { colors, mono, sans } from "@/lib/typography";
-
-const SOCIALS = [
-  { name: "Instagram", icon: "/icons/Instagram_logo_2022.svg", href: "https://www.instagram.com/trejbal_petr/" },
-  { name: "Strava", icon: "/icons/strava-svgrepo-com.svg", href: "https://www.strava.com/athletes/112294070" },
-  { name: "Printables", icon: "/icons/printables-logo.svg", href: "https://www.printables.com/@Trejby_81_191561" },
-  { name: "Makerworld", icon: "/icons/maker-world-dark.svg", href: "https://makerworld.com/cs/@trejby_81" },
-];
+import { SOCIALS } from "@/lib/site";
 
 export default function Footer() {
   const t = useTranslations("footer");

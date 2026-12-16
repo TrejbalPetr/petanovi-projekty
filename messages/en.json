@@ -31,7 +31,8 @@
     "editPost": "Edit in editor",
     "prevPost": "← PREVIOUS_LOG",
     "nextPost": "NEXT_LOG →",
-    "draftBadge": "DRAFT // NOT PUBLISHED"
+    "draftBadge": "DRAFT // NOT PUBLISHED",
+    "updated": "UPDATED"
   },
   "footer": {
     "description": "Projects documented, tested and ready to replicate. DIY, 3D printing and outdoor adventures.",

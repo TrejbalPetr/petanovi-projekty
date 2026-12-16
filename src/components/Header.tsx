@@ -7,6 +7,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { colors, mono, sans } from "@/lib/typography";
 import SearchBox from "@/components/SearchBox";
+import { SOCIALS } from "@/lib/site";
 
 export default function Header() {
   const t = useTranslations("nav");
@@ -209,12 +210,7 @@ export default function Header() {
                 CONNECT
               </span>
               <div style={{ display: "flex", gap: "1.5rem" }}>
-                {[
-                  { href: "https://www.instagram.com/trejbal_petr/", icon: "/icons/Instagram_logo_2022.svg", label: "Instagram" },
-                  { href: "https://www.strava.com/athletes/112294070", icon: "/icons/strava-svgrepo-com.svg", label: "Strava" },
-                  { href: "https://www.printables.com/@Trejby_81_191561", icon: "/icons/printables-logo.svg", label: "Printables" },
-                  { href: "https://makerworld.com/cs/@trejby_81", icon: "/icons/maker-world-dark.svg", label: "Makerworld" },
-                ].map(({ href, icon, label }) => (
+                {SOCIALS.map(({ href, icon, name: label }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
                     <Image src={icon} alt={label} width={28} height={28} style={{ objectFit: "contain" }} />
                   </a>

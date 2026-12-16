@@ -7,6 +7,7 @@ import HeroSection from "@/components/HeroSection";
 import ArticleCard from "@/components/ArticleCard";
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
 
 const MORE_POSTS_LIMIT = 6;
 
@@ -46,8 +47,24 @@ export default async function HomePage({
   const otherPosts = posts.slice(1, 1 + MORE_POSTS_LIMIT);
   const settings = getHomepageSettings(locale);
 
+  // Strukturovaná data pro Google — web a jeho autor
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/${locale}`, inLanguage: locale },
+      {
+        "@type": "Person",
+        name: AUTHOR_NAME,
+        url: `${SITE_URL}/${locale}#o-mne`,
+        image: `${SITE_URL}${settings.aboutPhoto}`,
+        sameAs: SOCIALS.map((s) => s.href),
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       {latestPost ? (
         <HeroSection post={latestPost} tagline={settings.tagline} />
       ) : (

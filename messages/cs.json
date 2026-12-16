@@ -31,7 +31,8 @@
     "editPost": "Upravit v editoru",
     "prevPost": "← PŘEDCHOZÍ_LOG",
     "nextPost": "DALŠÍ_LOG →",
-    "draftBadge": "KONCEPT // NEPUBLIKOVÁNO"
+    "draftBadge": "KONCEPT // NEPUBLIKOVÁNO",
+    "updated": "AKTUALIZOVÁNO"
   },
   "footer": {
     "description": "Projekty zdokumentované, otestované a připravené k replikaci. DIY, 3D tisk a outdoorové výpravy.",

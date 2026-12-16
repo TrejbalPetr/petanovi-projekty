@@ -13,7 +13,10 @@ import DownloadsSection from "@/components/DownloadsSection";
 import GpxViewer from "@/components/GpxViewer";
 import BlueprintGrid from "@/components/BlueprintGrid";
 import { isAdmin } from "@/lib/adminSession";
-import { AUTHOR_NAME } from "@/lib/site";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import ArticleImage from "@/components/ArticleImage";
+import { Gallery, GalleryImage } from "@/components/Gallery";
+import Lightbox from "@/components/Lightbox";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -48,6 +51,7 @@ export async function generateMetadata({
       description,
       authors: [AUTHOR_NAME],
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       ...(ogImg ? { images: [{ url: ogImg }] } : {}),
     },
   };
@@ -55,6 +59,9 @@ export async function generateMetadata({
 
 const mdxComponents = {
   GpxViewer,
+  Gallery,
+  GalleryImage,
+  img: ArticleImage,
   h2: ({ children }: { children: ReactNode }) => {
     const id = slugify(childrenToText(children));
     return <h2 id={id}>{children}</h2>;
@@ -82,6 +89,27 @@ export default async function ArticlePage({
   const olderPost = index >= 0 ? siblings[index + 1] : undefined;
   const newerPost = index > 0 ? siblings[index - 1] : undefined;
   const author = getHomepageSettings(locale);
+  const showUpdated = !!post.updated && post.updated > post.date;
+
+  // Strukturovaná data pro Google (článek, autor, data vydání a úpravy)
+  const articleUrl = `${SITE_URL}/${locale}/blog/${post.slug}`;
+  const imageUrl = post.ogImage || post.coverImage;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.metaDescription || post.excerpt,
+    datePublished: post.date,
+    dateModified: post.updated || post.date,
+    inLanguage: locale,
+    articleSection: post.category,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    url: articleUrl,
+    ...(imageUrl ? { image: `${SITE_URL}${imageUrl}` } : {}),
+    author: { "@type": "Person", name: AUTHOR_NAME, url: `${SITE_URL}/${locale}#o-mne` },
+    publisher: { "@type": "Person", name: AUTHOR_NAME },
+    isPartOf: { "@type": "Blog", name: SITE_NAME, url: `${SITE_URL}/${locale}` },
+  };
 
   const { content } = await compileMDX({
     source: post.content,
@@ -98,6 +126,13 @@ export default async function ArticlePage({
 
   return (
     <div className="px-4 sm:px-8" style={{ position: "relative", paddingTop: "4rem", paddingBottom: "6rem" }}>
+      {!post.draft && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
+      <Lightbox />
       <BlueprintGrid className="blueprint-grid--fade" />
       <div style={{ position: "relative", zIndex: 1, maxWidth: "1000px", margin: "0 auto" }}>
 
@@ -175,6 +210,11 @@ export default async function ArticlePage({
           style={{ color: colors.blue, fontSize: mono.md, letterSpacing: "0.05em", marginBottom: "2.5rem", paddingBottom: "2rem", borderBottom: `1px solid ${colors.borderMedium}` }}
         >
           <span>{formatDate(post.date)}</span>
+          {showUpdated && (
+            <span style={{ color: colors.yellow }}>
+              {t("updated")} {formatDate(post.updated!)}
+            </span>
+          )}
           <span style={{ color: colors.border }}>—</span>
           <span>{post.readingTime} {tBlog("minRead")}</span>
           {post.coordinates && (
@@ -191,7 +231,9 @@ export default async function ArticlePage({
             style={{ position: "relative", aspectRatio: "3/2", border: `1px solid ${colors.border}`, overflow: "hidden" }}
           >
             {post.coverImage ? (
-              <Image src={post.coverImage} alt={post.title} fill style={{ objectFit: "cover" }} sizes="(max-width: 900px) 100vw, 740px" priority />
+              <a href={post.coverImage} data-lightbox="" data-caption={post.title} className="zoomable" style={{ position: "absolute", inset: 0 }} aria-label={post.title}>
+                <Image src={post.coverImage} alt={post.title} fill style={{ objectFit: "cover" }} sizes="(max-width: 900px) 100vw, 740px" priority />
+              </a>
             ) : (
               <div style={{ width: "100%", height: "100%", backgroundColor: colors.surface, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <span className="font-mono" style={{ color: colors.textMuted, fontSize: mono.base, letterSpacing: "0.1em" }}>
