@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - "public/images/**"
+  # Ruční spuštění (záložka Actions → Run workflow) projde všechny obrázky
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,7 +27,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Stejně jako lokálně (npm 11) — npm 10 z Node 22 hlásí lockfile jako nesynchronizovaný
+          node-version: 24
           cache: npm
 
       - name: Instalace závislostí
