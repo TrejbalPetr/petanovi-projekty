@@ -8,7 +8,7 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
-  category: "DIY" | "Expedice" | "Documents";
+  category: "DIY" | "Expedice" | "Recenze";
   excerpt: string;
   readingTime: number;
   coverImage?: string;

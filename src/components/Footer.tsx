@@ -56,7 +56,7 @@ export default function Footer() {
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
               <li><Link href="/" onClick={scrollToTopIfHome} className="nav-link" style={linkStyle}>{tNav("home")}</Link></li>
               <li><Link href="/blog" className="nav-link" style={linkStyle}>{tNav("blog")}</Link></li>
-              <li><Link href="/o-projektu" className="nav-link" style={linkStyle}>{tNav("about")}</Link></li>
+              <li><Link href="/#o-mne" className="nav-link" style={linkStyle}>{tNav("about")}</Link></li>
               <li><Link href="/#kontakt" className="nav-link" style={linkStyle}>{tNav("contact")}</Link></li>
               <li><Link href="/zasady" className="nav-link" style={linkStyle}>{t("privacy")}</Link></li>
             </ul>

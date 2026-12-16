@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 
-const STATIC_PAGES = ["", "/blog", "/o-projektu", "/zasady"];
+const STATIC_PAGES = ["", "/blog", "/zasady"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = routing.locales.flatMap((locale) =>

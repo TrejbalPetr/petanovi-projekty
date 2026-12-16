@@ -24,7 +24,7 @@ type Props = {
 const CATEGORY_COLORS: Record<string, string> = {
   DIY: colors.orange,
   Expedice: colors.blue,
-  Documents: colors.yellow,
+  Recenze: colors.orange,
 };
 
 function highlight(text: string, query: string, maxLen = 160): string {

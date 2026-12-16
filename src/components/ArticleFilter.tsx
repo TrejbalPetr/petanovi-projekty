@@ -7,7 +7,7 @@ import type { Post } from "@/lib/types";
 import ArticleRow from "@/components/ArticleRow";
 
 type Category = "All" | Post["category"];
-const CATEGORIES: Category[] = ["All", "DIY", "Expedice", "Documents"];
+const CATEGORIES: Category[] = ["All", "DIY", "Expedice", "Recenze"];
 
 export default function ArticleFilter({ posts }: { posts: Post[] }) {
   const t = useTranslations("blog");

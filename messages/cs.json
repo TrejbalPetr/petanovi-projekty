@@ -2,8 +2,8 @@
   "nav": {
     "home": "Úvod",
     "blog": "Blog",
-    "about": "O projektu",
-    "contact": "Kontakty",
+    "about": "O mně",
+    "contact": "Kontakt",
     "search": "Hledat",
     "closeMenu": "Zavřít menu",
     "openMenu": "Otevřít menu"
@@ -18,16 +18,12 @@
     "noArticles": "Žádné články k zobrazení.",
     "sectionHeader": "— BLOG",
     "records": "{count, plural, one {# záznam} few {# záznamy} other {# záznamů}}",
-    "noRecords": "// Žádné záznamy v kategorii {category}"
+    "noRecords": "// Žádné záznamy v kategorii {category}",
+    "moreArticles": "— DALŠÍ ČLÁNKY"
   },
   "hero": {
     "latestPost": "LATEST POST",
-    "fullArticle": "FULL_ARTICLE →",
-    "fieldStation": "FIELD_STATION // HOME",
-    "bodyFocusLabel": "BODY ZÁJMU:",
-    "counterDiy": "DIY BUILD",
-    "counterExpedice": "EXPEDICE",
-    "counterDocs": "DOCS"
+    "fullArticle": "FULL_ARTICLE →"
   },
   "article": {
     "switchToEn": "Read in English →",
@@ -46,13 +42,10 @@
     "privacy": "Zásady ochrany osobních údajů"
   },
   "about": {
-    "tag": "DOCUMENTS // O PROJEKTU",
-    "title": "O projektu",
-    "subtitle": "Kdo za tím stojí, co tu najdeš, a proč to celé vzniklo.",
-    "specTitle": "— TECH_SPEC // UNIT_01",
-    "colParam": "Parametr",
-    "colValue": "Hodnota",
-    "colNote": "Poznámka"
+    "specTitle": "TECH_SPEC // UNIT_01",
+    "sectionHeader": "— O MNĚ",
+    "authorLabel": "AUTOR",
+    "moreAbout": "Víc o mně →"
   },
   "privacy": {
     "tag": "DOCUMENTS // ZÁSADY",
@@ -76,6 +69,6 @@
   },
   "meta": {
     "siteName": "Peťanovi Projekty",
-    "siteDescription": "Technický blog o DIY projektech, expedících a dokumentech."
+    "siteDescription": "Technický blog o DIY projektech, expedicích a recenzích."
   }
 }

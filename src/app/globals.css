@@ -442,6 +442,101 @@ a:active {
   position: relative;
 }
 
+/* Hero — nejnovější článek přes celou šířku: obrázek vlevo, text vpravo */
+.hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid #1E3A5F;
+  background-color: rgba(13, 37, 64, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -24px rgba(4, 14, 28, 0.8);
+}
+.hero-card:active {
+  background-color: rgba(251, 191, 36, 0.06);
+}
+.hero-card-image {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-bottom: 1px solid #1E3A5F;
+}
+@media (min-width: 768px) {
+  .hero-card {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .hero-card-image {
+    border-bottom: none;
+    border-right: 1px solid #1E3A5F;
+  }
+}
+
+/* O mně — fotka v technickém rámečku */
+.about-figure {
+  position: relative;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #1E3A5F;
+  background-color: rgba(13, 37, 64, 0.6);
+}
+.about-figure::before,
+.about-figure::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #FBBF24;
+  border-style: solid;
+  pointer-events: none;
+}
+.about-figure::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.about-figure::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.author-link {
+  color: #FBBF24;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+.author-link:hover {
+  opacity: 1;
+}
+
+/* O mně — tabulka specifikací (na mobilu se řádky skládají) */
+.spec-list {
+  border: 1px solid #1E3A5F;
+}
+.spec-list-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #1E3A5F;
+}
+.spec-list-row:last-child {
+  border-bottom: none;
+}
+.spec-list-row:nth-child(even) {
+  background-color: rgba(17, 45, 74, 0.4);
+}
+@media (min-width: 640px) {
+  .spec-list-row {
+    grid-template-columns: 9.5rem 9rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
 .hero-line-default,
 .hero-line-hover {
   position: absolute;

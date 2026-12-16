@@ -16,11 +16,11 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const NAV_LINKS = [
-    { href: "/" as const, label: t("home"), home: true },
-    { href: "/blog" as const, label: t("blog") },
-    { href: "/o-projektu" as const, label: t("about") },
-    { href: "/#kontakt" as const, label: t("contact") },
+  // Úvod je pod logem — menu drží jen to podstatné
+  const NAV_LINKS: { href: string; label: string; home?: boolean }[] = [
+    { href: "/blog", label: t("blog") },
+    { href: "/#o-mne", label: t("about") },
+    { href: "/#kontakt", label: t("contact") },
   ];
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);

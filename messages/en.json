@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "blog": "Blog",
-    "about": "About",
+    "about": "About me",
     "contact": "Contact",
     "search": "Search",
     "closeMenu": "Close menu",
@@ -18,16 +18,12 @@
     "noArticles": "No articles to display.",
     "sectionHeader": "— BLOG",
     "records": "{count, plural, one {# record} other {# records}}",
-    "noRecords": "// No records in category {category}"
+    "noRecords": "// No records in category {category}",
+    "moreArticles": "— MORE ARTICLES"
   },
   "hero": {
     "latestPost": "LATEST POST",
-    "fullArticle": "FULL_ARTICLE →",
-    "fieldStation": "FIELD_STATION // HOME",
-    "bodyFocusLabel": "FOCUS:",
-    "counterDiy": "DIY BUILD",
-    "counterExpedice": "EXPEDICE",
-    "counterDocs": "DOCS"
+    "fullArticle": "FULL_ARTICLE →"
   },
   "article": {
     "switchToCs": "Číst v češtině →",
@@ -46,13 +42,10 @@
     "privacy": "Privacy Policy"
   },
   "about": {
-    "tag": "DOCUMENTS // ABOUT",
-    "title": "About",
-    "subtitle": "Who's behind it, what you'll find here, and why it all started.",
-    "specTitle": "— TECH_SPEC // UNIT_01",
-    "colParam": "Parameter",
-    "colValue": "Value",
-    "colNote": "Note"
+    "specTitle": "TECH_SPEC // UNIT_01",
+    "sectionHeader": "— ABOUT ME",
+    "authorLabel": "AUTHOR",
+    "moreAbout": "More about me →"
   },
   "privacy": {
     "tag": "DOCUMENTS // PRIVACY",
@@ -76,6 +69,6 @@
   },
   "meta": {
     "siteName": "Peťanovi Projekty",
-    "siteDescription": "Technical blog about DIY projects, expeditions and documents."
+    "siteDescription": "Technical blog about DIY projects, expeditions and reviews."
   }
 }

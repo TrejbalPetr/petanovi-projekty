@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Peťanovi Projekty",
-  description: "Technický blog o DIY projektech, expedících a dokumentech.",
+  description: "Technický blog o DIY projektech, expedicích a recenzích.",
   metadataBase: new URL(SITE_URL),
   alternates: {
     types: {

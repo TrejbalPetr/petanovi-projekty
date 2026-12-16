@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { getAllPosts, getPostBySlug, getHomepageSettings } from "@/lib/posts";
+import AuthorCard from "@/components/AuthorCard";
 import { formatDate, slugify, childrenToText } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
 import TableOfContents from "@/components/TableOfContents";
@@ -12,6 +13,7 @@ import DownloadsSection from "@/components/DownloadsSection";
 import GpxViewer from "@/components/GpxViewer";
 import BlueprintGrid from "@/components/BlueprintGrid";
 import { isAdmin } from "@/lib/adminSession";
+import { AUTHOR_NAME } from "@/lib/site";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -37,11 +39,15 @@ export async function generateMetadata({
   const ogImg = post.ogImage || post.coverImage;
   return {
     title: `${post.title} — Peťanovi Projekty`,
+    authors: [{ name: AUTHOR_NAME }],
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     description,
     openGraph: {
+      type: "article",
       title: post.title,
       description,
+      authors: [AUTHOR_NAME],
+      publishedTime: post.date,
       ...(ogImg ? { images: [{ url: ogImg }] } : {}),
     },
   };
@@ -75,6 +81,7 @@ export default async function ArticlePage({
   const index = siblings.findIndex((p) => p.slug === post.slug);
   const olderPost = index >= 0 ? siblings[index + 1] : undefined;
   const newerPost = index > 0 ? siblings[index - 1] : undefined;
+  const author = getHomepageSettings(locale);
 
   const { content } = await compileMDX({
     source: post.content,
@@ -87,7 +94,7 @@ export default async function ArticlePage({
       ? colors.yellow
       : post.category === "Expedice"
       ? colors.blue
-      : colors.textSecondary;
+      : colors.orange;
 
   return (
     <div className="px-4 sm:px-8" style={{ position: "relative", paddingTop: "4rem", paddingBottom: "6rem" }}>
@@ -208,11 +215,13 @@ export default async function ArticlePage({
           </article>
         </div>
 
+        <AuthorCard photo={author.aboutPhoto} bio={author.authorShortBio} />
+
         {(olderPost || newerPost) && (
           <nav
             aria-label={locale === "cs" ? "Další články" : "More articles"}
             className="grid sm:grid-cols-2"
-            style={{ gap: "1rem", marginTop: "4rem" }}
+            style={{ gap: "1rem", marginTop: "1rem" }}
           >
             {olderPost ? (
               <Link href={`/blog/${olderPost.slug}`} className="post-nav-link">

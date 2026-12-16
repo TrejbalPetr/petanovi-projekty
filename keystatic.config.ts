@@ -28,7 +28,7 @@ export default config({
           options: [
             { label: "DIY", value: "DIY" },
             { label: "Expedice", value: "Expedice" },
-            { label: "Documents", value: "Documents" },
+            { label: "Recenze", value: "Recenze" },
           ],
           defaultValue: "DIY",
         }),
@@ -179,40 +179,46 @@ export default config({
           directory: "public/images/og",
           publicPath: "/images/og/",
         }),
-        heroLabel: fields.text({
-          label: "Popisek nad nadpisem",
-          description: 'Zobrazuje se jako "// DIGITÁLNÍ DENÍK".',
-          defaultValue: "DIGITÁLNÍ DENÍK",
+        tagline: fields.text({
+          label: "Podtitul webu (nad nejnovějším článkem)",
+          description: 'Jeden krátký řádek, zobrazuje se velkými písmeny. Např. "DIY · Expedice · Recenze — deník Peťana".',
+          defaultValue: "DIY · Expedice · Recenze — deník Peťana",
         }),
-        heroHeadline: fields.text({
-          label: "Nadpis — první část",
-          description: 'Text nadpisu před zvýrazněným slovem, např. "Deník pokusů, omylů a".',
-          defaultValue: "Deník pokusů, omylů a",
+        aboutHeading: fields.text({
+          label: "O mně — nadpis",
+          defaultValue: "Jsem Petr Trejbal, ale všichni mi říkají Peťan.",
         }),
-        heroHeadlineAccent: fields.text({
-          label: "Nadpis — zvýrazněné slovo (žlutě)",
-          description: 'Slovo na konci nadpisu zobrazené žlutě, např. "výprav.".',
-          defaultValue: "výprav.",
+        aboutText: fields.text({
+          label: "O mně — text",
+          description: "Každý řádek se zobrazí jako samostatný odstavec. Drž to krátké (3–4 věty).",
+          multiline: true,
         }),
-        heroBodyFocusWords: fields.array(
-          fields.text({ label: "Slovo" }),
+        aboutPhoto: fields.image({
+          label: "O mně — fotka",
+          description: "Ideálně na výšku 4:5. Použije se i ve vizitce autora pod každým článkem.",
+          directory: "public/images/about",
+          publicPath: "/images/about/",
+        }),
+        aboutPhotoCaption: fields.text({
+          label: "O mně — popisek fotky",
+          defaultValue: "FIG. 01 — AUTOR // DOLOMITY, CRISTALLO",
+        }),
+        authorShortBio: fields.text({
+          label: "Vizitka autora pod článkem — jedna věta",
+          multiline: true,
+        }),
+        specRows: fields.array(
+          fields.object({
+            param: fields.text({ label: "Parametr" }),
+            value: fields.text({ label: "Hodnota" }),
+            note: fields.text({ label: "Poznámka" }),
+          }),
           {
-            label: "BODY ZÁJMU — seznam slov (střídají se každé 2 s)",
-            description: 'Slova se budou cyklicky střídat každé 2 sekundy. Zobrazuje se jako "BODY ZÁJMU: TRÉNINK_".',
-            itemLabel: (props) => props.value || "Slovo",
+            label: "O mně — tabulka specifikací",
+            description: "Doporučeno 4–5 řádků.",
+            itemLabel: (props) => props.fields.param.value || "Řádek",
           }
         ),
-        heroDescription: fields.text({
-          label: "Krátký popis webu",
-          description: "Pár vět pod nadpisem v hero sekci.",
-          multiline: true,
-          defaultValue: "DIY projekty, 3D tisk a outdoorové výpravy.\nZdokumentované, otestované a připravené k replikaci.",
-        }),
-        gpsCoordinates: fields.text({
-          label: "GPS souřadnice (status bar)",
-          description: 'Souřadnice zobrazené vedle hodin, např. "N 50°05′ E 14°28′".',
-          defaultValue: "N 50°05′ E 14°28′",
-        }),
         contactHeading: fields.text({
           label: "Kontakt — nadpis",
           defaultValue: "Chceš se o něco podělit?",
@@ -222,16 +228,6 @@ export default config({
           description: "Každý řádek se zobrazí jako samostatný odstavec.",
           multiline: true,
           defaultValue: "Máš dotaz, nápad, návrh nebo se chceš pochlubit?\nNašel si chybu na webu nebo v mých projektech?\nAni kritika není nežádoucí.\nNapiš a nějak to vyřešíme 😊",
-        }),
-        heroBtnLatest: fields.text({
-          label: "Tlačítko — nejnovější příspěvek",
-          description: 'Text odkazu na nejnovější článek, např. "› NEJNOVĚJŠÍ LOG".',
-          defaultValue: "› NEJNOVĚJŠÍ LOG",
-        }),
-        heroBtnArchive: fields.text({
-          label: "Tlačítko — archiv",
-          description: 'Text odkazu na seznam všech článků, např. "ARCHIV →".',
-          defaultValue: "ARCHIV →",
         }),
         contactNameLabel: fields.text({
           label: "Formulář — label pole Jméno",
@@ -260,63 +256,7 @@ export default config({
           defaultValue: "Zpráva dorazila — díky! Ozvu se, jakmile to půjde.",
           multiline: true,
         }),
-        body: fields.mdx({ label: "Doplňkový obsah (volitelné)" }),
-      },
-    }),
-    oProjektu: singleton({
-      label: "Stránka: O projektu",
-      path: "content/pages/o-projektu",
-      format: { contentField: "body" },
-      schema: {
-        metaTitle: fields.text({
-          label: "Meta Title",
-          description: "Titulek stránky pro vyhledávače (doporučeno do 60 znaků).",
-        }),
-        metaDescription: fields.text({
-          label: "Meta Description (SEO)",
-          description: "Popis stránky pro vyhledávače a sdílení (doporučeno 120–160 znaků).",
-          multiline: true,
-        }),
-        ogImage: fields.image({
-          label: "OG Image (pro sdílení na sociálních sítích)",
-          description: "Obrázek zobrazovaný při sdílení na Facebooku, Twitteru, LinkedIn apod. (doporučeno 1200×630 px).",
-          directory: "public/images/og",
-          publicPath: "/images/og/",
-        }),
-        pageTitle: fields.text({
-          label: "Název stránky",
-          defaultValue: "O projektu",
-        }),
-        pageSubtitle: fields.text({
-          label: "Podtitul stránky",
-          defaultValue: "Kdo za tím stojí, co tu najdeš, a proč to celé vzniklo.",
-          multiline: true,
-        }),
-        specRows: fields.array(
-          fields.object({
-            param: fields.text({ label: "Parametr" }),
-            value: fields.text({ label: "Hodnota" }),
-            note: fields.text({ label: "Poznámka" }),
-          }),
-          {
-            label: "Tech Spec tabulka",
-            description: "Řádky v tabulce pod nadpisem. Pokud je prázdné, použije se výchozí obsah z kódu.",
-            itemLabel: (props) => props.fields.param.value || "Řádek",
-          }
-        ),
-        skills: fields.array(
-          fields.object({
-            label: fields.text({ label: "Název dovednosti" }),
-            value: fields.number({ label: "Hodnota (0–100)", defaultValue: 80 }),
-            tag: fields.text({ label: "Technický tag (monospace, např. ADDITIVE_MFG)" }),
-          }),
-          {
-            label: "Skill Matrix",
-            description: "Sloupcový seznam dovedností s procentuální hodnotou.",
-            itemLabel: (props) => props.fields.label.value || "Skill",
-          }
-        ),
-        body: fields.mdx({ label: "Obsah stránky (volitelný dodatek)" }),
+        body: fields.mdx({ label: "(Nepoužívá se — nech prázdné)", description: "Pole vyžaduje formát souboru, na webu se nezobrazuje." }),
       },
     }),
     zasady: singleton({
@@ -352,25 +292,21 @@ export default config({
       schema: {
         metaTitle: fields.text({ label: "Meta Title" }),
         metaDescription: fields.text({ label: "Meta Description (SEO)", multiline: true }),
-        heroLabel: fields.text({ label: "Label above headline", defaultValue: "DIGITAL DIARY" }),
-        heroHeadline: fields.text({ label: "Headline — first part", defaultValue: "A diary of attempts, failures and" }),
-        heroHeadlineAccent: fields.text({ label: "Headline — accented word (yellow)", defaultValue: "adventures." }),
-        heroBodyFocusWords: fields.array(
-          fields.text({ label: "Word" }),
-          { label: "FOCUS WORDS — cycling list", itemLabel: (props) => props.value || "Word" }
+        tagline: fields.text({ label: "Site tagline (above latest post)", defaultValue: "DIY · Expeditions · Reviews — Peťan's logbook" }),
+        aboutHeading: fields.text({ label: "About — heading", defaultValue: "I'm Petr Trejbal, but everyone calls me Peťan." }),
+        aboutText: fields.text({ label: "About — text", description: "Each line becomes a paragraph.", multiline: true }),
+        aboutPhotoCaption: fields.text({ label: "About — photo caption", defaultValue: "FIG. 01 — AUTHOR // DOLOMITES, CRISTALLO" }),
+        authorShortBio: fields.text({ label: "Author card under articles — one sentence", multiline: true }),
+        specRows: fields.array(
+          fields.object({
+            param: fields.text({ label: "Parameter" }),
+            value: fields.text({ label: "Value" }),
+            note: fields.text({ label: "Note" }),
+          }),
+          { label: "About — spec table", itemLabel: (props) => props.fields.param.value || "Row" }
         ),
-        heroDescription: fields.text({ label: "Short site description", multiline: true, defaultValue: "DIY projects, 3D printing and outdoor adventures.\nDocumented, tested and ready to replicate." }),
-        gpsCoordinates: fields.text({ label: "GPS coordinates (status bar)", defaultValue: "N 50°05′ E 14°28′" }),
         contactHeading: fields.text({ label: "Contact — heading", defaultValue: "Want to share something?" }),
         contactDescription: fields.text({ label: "Contact — description", multiline: true, defaultValue: "Have a question, idea or suggestion?\nFound a bug on the site or in my projects?\nEven criticism is welcome.\nWrite and we'll figure it out 😊" }),
-        heroBtnLatest: fields.text({
-          label: "Button — latest post",
-          defaultValue: "› LATEST LOG",
-        }),
-        heroBtnArchive: fields.text({
-          label: "Button — archive",
-          defaultValue: "ARCHIVE →",
-        }),
         contactNameLabel: fields.text({
           label: "Form — Name field label",
           defaultValue: "Name / nickname",
@@ -398,45 +334,7 @@ export default config({
           defaultValue: "Message received — thanks! I'll get back to you as soon as I can.",
           multiline: true,
         }),
-        body: fields.mdx({ label: "Additional content (optional)" }),
-      },
-    }),
-
-    oProjektuEn: singleton({
-      label: "🇬🇧 About page (English)",
-      path: "content/pages/o-projektu-en",
-      format: { contentField: "body" },
-      schema: {
-        metaTitle: fields.text({ label: "Meta Title" }),
-        metaDescription: fields.text({ label: "Meta Description (SEO)", multiline: true }),
-        ogImage: fields.image({ label: "OG Image", directory: "public/images/og", publicPath: "/images/og/" }),
-        pageTitle: fields.text({ label: "Page title", defaultValue: "About" }),
-        pageSubtitle: fields.text({ label: "Page subtitle", defaultValue: "Who's behind it, what you'll find here, and why it all started.", multiline: true }),
-        specRows: fields.array(
-          fields.object({
-            param: fields.text({ label: "Parameter" }),
-            value: fields.text({ label: "Value" }),
-            note: fields.text({ label: "Note" }),
-          }),
-          {
-            label: "Tech Spec table",
-            description: "Rows in the spec table. Leave empty to use the default content from code.",
-            itemLabel: (props) => props.fields.param.value || "Row",
-          }
-        ),
-        skills: fields.array(
-          fields.object({
-            label: fields.text({ label: "Skill name" }),
-            value: fields.number({ label: "Value (0–100)", defaultValue: 80 }),
-            tag: fields.text({ label: "Technical tag (monospace, e.g. ADDITIVE_MFG)" }),
-          }),
-          {
-            label: "Skill Matrix",
-            description: "Bar chart of skills with percentage values.",
-            itemLabel: (props) => props.fields.label.value || "Skill",
-          }
-        ),
-        body: fields.mdx({ label: "Page content (optional addition)" }),
+        body: fields.mdx({ label: "(Not used — leave empty)", description: "Required by the file format, not shown on the site." }),
       },
     }),
 
