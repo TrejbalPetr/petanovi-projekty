@@ -1,6 +1,7 @@
 import React from "react";
 import { config, collection, singleton, fields } from "@keystatic/core";
 import { block, repeating } from "@keystatic/core/content-components";
+import textsJson from "./content/settings/texts.json";
 
 const baseName = (path: string) => path.split("/").pop() ?? path;
 
@@ -48,6 +49,72 @@ function namedFile(options: Parameters<typeof fields.file>[0]) {
       );
     },
   };
+}
+
+// ── Texty webu (CS / EN vedle sebe) ─────────────────────────────────────────
+// Schéma se skládá z content/settings/texts.json — každý text má pole cs a en.
+const TEXT_SECTIONS: Record<string, string> = {
+  nav: "Navigace (menu)",
+  hero: "Hlavní stránka — nejnovější článek",
+  blog: "Blog — výpis článků",
+  categories: "Kategorie",
+  article: "Článek",
+  gpx: "GPX mapa",
+  search: "Vyhledávání",
+  about: "O mně",
+  contact: "Kontaktní formulář",
+  footer: "Patička",
+  privacy: "Zásady ochrany údajů",
+  notFound: "Stránka 404",
+  game: "Minihra",
+  meta: "SEO — titulky a popisy stránek",
+};
+
+// Texty, které se primárně berou odjinud — tady jsou jen jako záloha
+const TEXT_NOTES: Record<string, string> = {
+  "contact.nameLabel": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "contact.emailLabel": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "contact.messageLabel": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "contact.consentLabel": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "contact.successMessage": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "contact.btnSubmit": "Používá se text z Hlavní stránky → Kontakt. Tady je jen záloha.",
+  "meta.siteName": "Záloha, když na Hlavní stránce chybí SEO titulek.",
+  "meta.siteDescription": "Záloha, když na Hlavní stránce chybí SEO popis.",
+};
+
+function textsSchema() {
+  const data = textsJson as Record<string, Record<string, { cs: string; en: string }>>;
+  const ordered = [
+    ...Object.keys(TEXT_SECTIONS).filter((ns) => ns in data),
+    ...Object.keys(data).filter((ns) => !(ns in TEXT_SECTIONS)),
+  ];
+  return Object.fromEntries(
+    ordered.map((ns) => [
+      ns,
+      fields.object(
+        Object.fromEntries(
+          Object.entries(data[ns]).map(([key, value]) => {
+            const hasPlaceholder = /[{}]/.test(value.cs + value.en);
+            const notes = [
+              TEXT_NOTES[`${ns}.${key}`],
+              hasPlaceholder ? "Části ve složených závorkách { } nech beze změny — web do nich doplňuje čísla a jména." : undefined,
+            ].filter(Boolean);
+            return [
+              key,
+              fields.object(
+                {
+                  cs: fields.text({ label: "🇨🇿 Česky", validation: { isRequired: true } }),
+                  en: fields.text({ label: "🇬🇧 English", validation: { isRequired: true } }),
+                },
+                { label: key, description: notes.join(" ") || undefined, layout: [6, 6] }
+              ),
+            ];
+          })
+        ),
+        { label: TEXT_SECTIONS[ns] ?? ns }
+      ),
+    ])
+  );
 }
 
 export default config({
@@ -313,6 +380,12 @@ export default config({
     }),
   },
   singletons: {
+    texts: singleton({
+      label: "🌐 Texty webu",
+      path: "content/settings/texts",
+      format: { data: "json" },
+      schema: textsSchema(),
+    }),
     siteSettings: singleton({
       label: "⚙️ Nastavení webu",
       path: "content/settings/site",

@@ -1,0 +1,466 @@
+{
+  "nav": {
+    "home": {
+      "cs": "Úvod",
+      "en": "Home"
+    },
+    "blog": {
+      "cs": "Blog",
+      "en": "Blog"
+    },
+    "about": {
+      "cs": "O mně",
+      "en": "About me"
+    },
+    "contact": {
+      "cs": "Kontakt",
+      "en": "Contact"
+    },
+    "search": {
+      "cs": "Hledat",
+      "en": "Search"
+    },
+    "closeMenu": {
+      "cs": "Zavřít menu",
+      "en": "Close menu"
+    },
+    "openMenu": {
+      "cs": "Otevřít menu",
+      "en": "Open menu"
+    }
+  },
+  "blog": {
+    "title": {
+      "cs": "Všechny články",
+      "en": "All Articles"
+    },
+    "sectionLabel": {
+      "cs": "SECTION: BLOG // STATUS: ACTIVE",
+      "en": "SECTION: BLOG // STATUS: ACTIVE"
+    },
+    "allArticles": {
+      "cs": "Všechny články",
+      "en": "All articles"
+    },
+    "readLog": {
+      "cs": "Read_log —>",
+      "en": "Read_log —>"
+    },
+    "back": {
+      "cs": "← Zpět na Blog",
+      "en": "← Back to Blog"
+    },
+    "minRead": {
+      "cs": "min čtení",
+      "en": "min read"
+    },
+    "noArticles": {
+      "cs": "Žádné články k zobrazení.",
+      "en": "No articles to display."
+    },
+    "sectionHeader": {
+      "cs": "— BLOG",
+      "en": "— BLOG"
+    },
+    "records": {
+      "cs": "{count, plural, one {# záznam} few {# záznamy} other {# záznamů}}",
+      "en": "{count, plural, one {# record} other {# records}}"
+    },
+    "noRecords": {
+      "cs": "// Žádné záznamy v kategorii {category}",
+      "en": "// No records in category {category}"
+    },
+    "moreArticles": {
+      "cs": "— DALŠÍ ČLÁNKY",
+      "en": "— MORE ARTICLES"
+    }
+  },
+  "hero": {
+    "latestPost": {
+      "cs": "LATEST POST",
+      "en": "LATEST POST"
+    },
+    "fullArticle": {
+      "cs": "FULL_ARTICLE →",
+      "en": "FULL_ARTICLE →"
+    }
+  },
+  "article": {
+    "switchToEn": {
+      "cs": "Read in English →",
+      "en": "Read in English →"
+    },
+    "breadcrumbHome": {
+      "cs": "Úvod",
+      "en": "Home"
+    },
+    "editPost": {
+      "cs": "Upravit v editoru",
+      "en": "Edit in editor"
+    },
+    "prevPost": {
+      "cs": "← PŘEDCHOZÍ_LOG",
+      "en": "← PREVIOUS_LOG"
+    },
+    "nextPost": {
+      "cs": "DALŠÍ_LOG →",
+      "en": "NEXT_LOG →"
+    },
+    "draftBadge": {
+      "cs": "KONCEPT // NEPUBLIKOVÁNO",
+      "en": "DRAFT // NOT PUBLISHED"
+    },
+    "updated": {
+      "cs": "AKTUALIZOVÁNO",
+      "en": "UPDATED"
+    },
+    "toc": {
+      "cs": "LEGENDA — OBSAH",
+      "en": "LEGEND — CONTENTS"
+    },
+    "downloads": {
+      "cs": "Ke stažení",
+      "en": "Downloads"
+    },
+    "downloadsCount": {
+      "cs": "{count, plural, one {# položka} few {# položky} other {# položek}}",
+      "en": "{count, plural, one {# item} other {# items}}"
+    },
+    "moreArticles": {
+      "cs": "Další články",
+      "en": "More articles"
+    },
+    "zoomImage": {
+      "cs": "Zvětšit obrázek",
+      "en": "Enlarge image"
+    },
+    "zoomPhoto": {
+      "cs": "Zvětšit fotku",
+      "en": "Enlarge photo"
+    },
+    "switchToCs": {
+      "cs": "Číst v češtině →",
+      "en": "Číst v češtině →"
+    }
+  },
+  "categories": {
+    "All": {
+      "cs": "All",
+      "en": "All"
+    },
+    "DIY": {
+      "cs": "DIY",
+      "en": "DIY"
+    },
+    "Expedice": {
+      "cs": "Expedice",
+      "en": "Expeditions"
+    },
+    "Recenze": {
+      "cs": "Recenze",
+      "en": "Reviews"
+    }
+  },
+  "gpx": {
+    "track": {
+      "cs": "GPX_TRASA",
+      "en": "GPX_TRACK"
+    },
+    "trackTitle": {
+      "cs": "TRASA // {title}",
+      "en": "TRACK // {title}"
+    },
+    "distance": {
+      "cs": "VZDÁLENOST",
+      "en": "DISTANCE"
+    },
+    "gain": {
+      "cs": "PŘEVÝŠENÍ ↑",
+      "en": "ELEV. GAIN ↑"
+    },
+    "loss": {
+      "cs": "PŘEVÝŠENÍ ↓",
+      "en": "ELEV. LOSS ↓"
+    },
+    "maxEle": {
+      "cs": "MAX. NADM. V.",
+      "en": "MAX. ALTITUDE"
+    },
+    "altitudeUnit": {
+      "cs": "m n.m.",
+      "en": "m a.s.l."
+    },
+    "profile": {
+      "cs": "PROFIL PŘEVÝŠENÍ",
+      "en": "ELEVATION PROFILE"
+    },
+    "position": {
+      "cs": "POZICE",
+      "en": "POSITION"
+    },
+    "elevation": {
+      "cs": "NADM. VÝŠKA",
+      "en": "ALTITUDE"
+    },
+    "error": {
+      "cs": "ERR // Nelze načíst GPX soubor: {file}",
+      "en": "ERR // Could not load GPX file: {file}"
+    }
+  },
+  "search": {
+    "placeholder": {
+      "cs": "Hledat články…",
+      "en": "Search articles…"
+    },
+    "loading": {
+      "cs": "LOADING…",
+      "en": "LOADING…"
+    },
+    "results": {
+      "cs": "{count, plural, one {# výsledek} few {# výsledky} other {# výsledků}} // ↑↓ navigace // ENTER otevřít",
+      "en": "{count, plural, one {# result} other {# results}} // ↑↓ navigate // ENTER open"
+    },
+    "noResults": {
+      "cs": "// NO_RESULTS FOR \"{query}\"",
+      "en": "// NO_RESULTS FOR \"{query}\""
+    }
+  },
+  "notFound": {
+    "status": {
+      "cs": "[Status: FAILED]",
+      "en": "[Status: FAILED]"
+    },
+    "title": {
+      "cs": "⚠ ERROR 404: SYSTÉMOVÁ CHYBA",
+      "en": "⚠ ERROR 404: SYSTEM FAILURE"
+    },
+    "log": {
+      "cs": "> SYSTEM DIAGNOSTICS LOG:",
+      "en": "> SYSTEM DIAGNOSTICS LOG:"
+    },
+    "statusLabel": {
+      "cs": "Status:",
+      "en": "Status:"
+    },
+    "statusValue": {
+      "cs": "FAILED",
+      "en": "FAILED"
+    },
+    "codeLabel": {
+      "cs": "Error Code:",
+      "en": "Error Code:"
+    },
+    "subject": {
+      "cs": "Subjekt: Hledaný projekt nebo souřadnice",
+      "en": "Subject: Requested project or coordinates"
+    },
+    "reason": {
+      "cs": "Reason: Stránka neexistuje, nebo byla archivována",
+      "en": "Reason: The page does not exist or has been archived"
+    },
+    "fixTitle": {
+      "cs": "> NÁPRAVNÉ OPATŘENÍ:",
+      "en": "> CORRECTIVE ACTION:"
+    },
+    "fix1": {
+      "cs": "[1] Zkontrolovat URL (není tam někde překlep?)",
+      "en": "[1] Check the URL (a typo, maybe?)"
+    },
+    "fix2": {
+      "cs": "[2] Vrátit se na startovní souřadnice",
+      "en": "[2] Return to the starting coordinates"
+    },
+    "home": {
+      "cs": "REBOOT SYSTEM",
+      "en": "REBOOT SYSTEM"
+    },
+    "game": {
+      "cs": "PLAY GAME",
+      "en": "PLAY GAME"
+    }
+  },
+  "game": {
+    "tag": {
+      "cs": "MINI_GAME // LIGHTS_OUT",
+      "en": "MINI_GAME // LIGHTS_OUT"
+    },
+    "title": {
+      "cs": "Lights Out",
+      "en": "Lights Out"
+    },
+    "intro": {
+      "cs": "Vypni všechna světla. Kliknutím na políčko přepneš ho i všechny sousední.",
+      "en": "Turn off all the lights. Clicking a cell toggles it and all of its neighbours."
+    },
+    "moves": {
+      "cs": "TAHY:",
+      "en": "MOVES:"
+    },
+    "solved": {
+      "cs": "✓ VŠECHNA SVĚTLA ZHASLA",
+      "en": "✓ ALL LIGHTS ARE OUT"
+    },
+    "solvedIn": {
+      "cs": "Dokončeno v {moves} tazích.",
+      "en": "Solved in {moves} moves."
+    },
+    "ratingMax": {
+      "cs": "EFEKTIVITA: MAXIMÁLNÍ ★★★",
+      "en": "EFFICIENCY: MAXIMUM ★★★"
+    },
+    "ratingGood": {
+      "cs": "EFEKTIVITA: USPOKOJIVÁ ★★☆",
+      "en": "EFFICIENCY: SATISFACTORY ★★☆"
+    },
+    "ratingOk": {
+      "cs": "EFEKTIVITA: PŘIJATELNÁ ★☆☆",
+      "en": "EFFICIENCY: ACCEPTABLE ★☆☆"
+    },
+    "redirect": {
+      "cs": "Přesměrování na základnu za {seconds}s...",
+      "en": "Returning to base in {seconds}s..."
+    },
+    "restart": {
+      "cs": "RESTART",
+      "en": "RESTART"
+    },
+    "cell": {
+      "cs": "Políčko {row}×{col}",
+      "en": "Cell {row}×{col}"
+    }
+  },
+  "footer": {
+    "links": {
+      "cs": "LINKS",
+      "en": "LINKS"
+    },
+    "connect": {
+      "cs": "CONNECT",
+      "en": "CONNECT"
+    },
+    "copyright": {
+      "cs": "@{year} Made by Me 😁 | ALL RIGHTS RESERVED",
+      "en": "@{year} Made by Me 😁 | ALL RIGHTS RESERVED"
+    },
+    "systemStatus": {
+      "cs": "SYSTEM STATUS: OPERATIONAL",
+      "en": "SYSTEM STATUS: OPERATIONAL"
+    },
+    "privacy": {
+      "cs": "Zásady ochrany osobních údajů",
+      "en": "Privacy Policy"
+    }
+  },
+  "about": {
+    "specTitle": {
+      "cs": "TECH_SPEC // UNIT_01",
+      "en": "TECH_SPEC // UNIT_01"
+    },
+    "sectionHeader": {
+      "cs": "— O MNĚ",
+      "en": "— ABOUT ME"
+    },
+    "authorLabel": {
+      "cs": "AUTOR",
+      "en": "AUTHOR"
+    },
+    "moreAbout": {
+      "cs": "Víc o mně →",
+      "en": "More about me →"
+    }
+  },
+  "privacy": {
+    "tag": {
+      "cs": "DOCUMENTS // ZÁSADY",
+      "en": "DOCUMENTS // PRIVACY"
+    },
+    "title": {
+      "cs": "Zásady ochrany osobních údajů",
+      "en": "Privacy Policy"
+    },
+    "noContent": {
+      "cs": "Obsah není k dispozici.",
+      "en": "Content not available."
+    }
+  },
+  "contact": {
+    "nameLabel": {
+      "cs": "Jméno / přezdívka",
+      "en": "Name / nickname"
+    },
+    "emailLabel": {
+      "cs": "Email (pokud chceš kontaktovat zpět ;)",
+      "en": "Email (if you want a reply ;)"
+    },
+    "emailPlaceholder": {
+      "cs": "nekdo@neco.cz",
+      "en": "someone@somewhere.com"
+    },
+    "messageLabel": {
+      "cs": "Zpráva",
+      "en": "Message"
+    },
+    "messagePlaceholder": {
+      "cs": "...",
+      "en": "..."
+    },
+    "consentLabel": {
+      "cs": "Tímto souhlasím se zpracováním poskytnutých údajů",
+      "en": "I consent to the processing of my personal data"
+    },
+    "requiredNote": {
+      "cs": "* Povinné údaje k vyplnění",
+      "en": "* Required fields"
+    },
+    "btnSubmit": {
+      "cs": "Odeslat →",
+      "en": "Send →"
+    },
+    "btnSending": {
+      "cs": "Odesílám...",
+      "en": "Sending..."
+    },
+    "successStatus": {
+      "cs": "STATUS: MESSAGE_SENT ✓",
+      "en": "STATUS: MESSAGE_SENT ✓"
+    },
+    "successMessage": {
+      "cs": "Zpráva dorazila — díky! Ozvu se, jakmile to půjde.",
+      "en": "Message received — thanks! I'll get back to you as soon as I can."
+    },
+    "errorConsent": {
+      "cs": "Je třeba souhlasit se zpracováním údajů.",
+      "en": "You must agree to the data processing."
+    },
+    "errorSend": {
+      "cs": "Nepodařilo se odeslat zprávu. Zkus to prosím znovu.",
+      "en": "Failed to send the message. Please try again."
+    }
+  },
+  "meta": {
+    "siteName": {
+      "cs": "Peťanovi Projekty",
+      "en": "Peťanovi Projekty"
+    },
+    "siteDescription": {
+      "cs": "Technický blog o DIY projektech, expedicích a recenzích.",
+      "en": "Technical blog about DIY projects, expeditions and reviews."
+    },
+    "blogTitle": {
+      "cs": "Blog — všechny články",
+      "en": "Blog — all articles"
+    },
+    "blogDescription": {
+      "cs": "Všechny články na jednom místě — DIY projekty, expedice a recenze. Postupy vyzkoušené v dílně i v terénu.",
+      "en": "All articles in one place — DIY projects, expeditions and reviews. Methods tested in the workshop and in the field."
+    },
+    "gameTitle": {
+      "cs": "Minihra Lights Out",
+      "en": "Lights Out mini game"
+    },
+    "gameDescription": {
+      "cs": "Zhasni všechna světla co nejmenším počtem tahů. Malá logická hra pro chvíle, kdy se nechce do dílny.",
+      "en": "Turn off all the lights in as few moves as possible. A small logic game for when the workshop can wait."
+    }
+  }
+}

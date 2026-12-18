@@ -26,7 +26,7 @@ Administrace běží na <http://localhost:3000/keystatic>. Při lokálním spuš
 | `content/posts/` | články (MDX); jazyk určuje pole `lang` |
 | `content/pages/` | texty hlavní stránky a zásad ochrany údajů (CS + EN) |
 | `content/settings/site.json` | odkazy na sociální sítě |
-| `messages/cs.json`, `messages/en.json` | texty rozhraní webu |
+| `content/settings/texts.json` | texty rozhraní webu, CS i EN (v Keystatic „🌐 Texty webu“) |
 | `public/images/` | obrázky (náhledy článků, galerie, OG obrázky) |
 | `public/downloads/`, `public/gpx/` | soubory ke stažení a GPX trasy |
 | `keystatic.config.ts` | pole a bloky v administraci |
