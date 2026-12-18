@@ -1,7 +1,7 @@
 # Peťanovi Projekty
 
 Technický blog o DIY projektech, expedicích a recenzích. Česky i anglicky.
-Živý web: <https://petanovi-projekty.vercel.app>
+Živý web: <https://petrtrejbal.com>
 
 ## Technologie
 
@@ -56,7 +56,7 @@ Ručně se dá spustit příkazem `npm run optimize-images`.
 | `ADMIN_SECRET` | tajný klíč přihlašovací cookie |
 | `RESEND_API_KEY` | odesílání zpráv z kontaktního formuláře |
 | `NEXT_PUBLIC_MAPYCZ_API_KEY` | mapové podklady Mapy.cz u GPX tras |
-| `NEXT_PUBLIC_SITE_URL` | adresa webu (výchozí `https://petanovi-projekty.vercel.app`) |
+| `NEXT_PUBLIC_SITE_URL` | adresa webu (výchozí `https://petrtrejbal.com`) |
 | `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | ukládání z administrace na živém webu přes GitHub |
 
 Lokálně patří do `.env.local`, který se necommituje. Na Vercelu se nastavují v *Settings → Environment Variables*.
