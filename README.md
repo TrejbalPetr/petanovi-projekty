@@ -39,6 +39,8 @@ Administrace běží na <http://localhost:3000/keystatic>. Při lokálním spuš
 - **Bloky v obsahu** (tlačítko **+**): galerie fotek, GPX mapa a HTML kód (iframe s videem, tabulka).
 - **Ke stažení**: soubor, nebo odkaz na Makerworld / Printables apod.
 - **Překlad**: anglická verze je samostatný článek s `lang: en`. Obě verze propojíš polem *Slug překladu*.
+- **Článek jako soubor** (např. napsaný s AI): návod a pravidla v [docs/psani-clanku.md](docs/psani-clanku.md), vzor v [docs/sablona-clanku.mdx](docs/sablona-clanku.mdx).
+- **Kontrola článků**: `npm run check-posts` lokálně, na GitHubu Action *Kontrola článků* po každé změně v `content/posts/`. Hlídá hlavičku, komponenty a jestli obrázky a soubory leží ve správných složkách.
 
 ## Obrázky
 
@@ -66,5 +68,6 @@ Lokálně patří do `.env.local`, který se necommituje. Na Vercelu se nastavuj
 ```bash
 npm run build                               # produkční build (kontrola chyb)
 npm run lint                                # kontrola kódu
+npm run check-posts                         # kontrola článků v content/posts/
 node screenshot.mjs http://localhost:3000   # screenshot do "temporary screenshots/"
 ```

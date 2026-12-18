@@ -1,0 +1,36 @@
+# Zkontroluje články po každé změně (i po uložení z Keystatic na živém webu).
+# Když něco nesedí, akce skončí červeně, GitHub pošle e-mail a v záložce Actions
+# je u souboru napsané, co a na kterém řádku opravit. Nasazení na Vercel neblokuje.
+name: Kontrola článků
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/posts/**"
+      - "scripts/check-posts.mjs"
+      - ".github/workflows/check-posts.yml"
+  pull_request:
+    paths:
+      - "content/posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalace závislostí
+        run: npm ci --ignore-scripts
+
+      - name: Kontrola článků
+        run: npm run check-posts
