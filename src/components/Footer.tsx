@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { colors, mono, sans } from "@/lib/typography";
 import type { SocialLink } from "@/lib/siteSettings";
@@ -10,7 +10,6 @@ export default function Footer({ socials, description }: { socials: SocialLink[]
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
   const pathname = usePathname();
-  const rssHref = useLocale() === "en" ? "/rss-en.xml" : "/rss.xml";
 
   function scrollToTopIfHome(e: React.MouseEvent) {
     if (pathname === "/") {
@@ -76,14 +75,6 @@ export default function Footer({ socials, description }: { socials: SocialLink[]
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={rssHref} className="flex items-center gap-3" style={{ ...linkStyle, display: "flex" }}>
-                  <span style={{ width: "28px", height: "28px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Image src="/icons/rss.svg" alt="RSS" width={24} height={24} />
-                  </span>
-                  RSS
-                </a>
-              </li>
             </ul>
           </div>
         </div>

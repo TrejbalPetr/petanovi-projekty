@@ -18,8 +18,8 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: "Název" } }),
         draft: fields.checkbox({
-          label: "Koncept (nepublikovat)",
-          description: "Zaškrtnutý článek se na živém webu nezobrazí. Lokálně (npm run dev) je vidět jako náhled.",
+          label: "Koncept / skrýt z webu",
+          description: "Zaškrtnutý článek se na živém webu nezobrazí (ani ve výpisu, vyhledávání, RSS a sitemapě). Funguje i pro už zveřejněný článek – po odškrtnutí se zase objeví. Přihlášený admin ho vidí jako náhled.",
           defaultValue: false,
         }),
         date: fields.date({ label: "Datum" }),
