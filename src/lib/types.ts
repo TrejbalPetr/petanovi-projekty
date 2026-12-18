@@ -1,7 +1,9 @@
 export type DownloadFile = {
   label?: string;
   filename?: string;
-  file: string;
+  file?: string;
+  /** Odkaz na externí stránku (Makerworld, Printables…) místo souboru */
+  url?: string;
 };
 
 export type Post = {

@@ -358,6 +358,71 @@ a:active {
   text-align: left;
 }
 
+/* Plovoucí tužka — rychlá úprava článku v Keystatic (jen pro admina) */
+.edit-fab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #FBBF24;
+  color: #0F2B47;
+  border-radius: 5px 0 0 5px;
+  box-shadow: 0 6px 18px rgba(6, 20, 38, 0.55);
+  transform: translate(4px, -50%);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.edit-fab:hover {
+  transform: translate(0, -50%);
+}
+.edit-fab:active {
+  transform: translate(0, -50%) scale(0.94);
+}
+.edit-fab:focus-visible {
+  outline: 2px solid #E3E3E3;
+  outline-offset: 2px;
+  transform: translate(0, -50%);
+}
+
+/* Vlastní HTML blok z Keystatic */
+.html-block {
+  margin: 2rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.html-block iframe,
+.html-block video,
+.html-block img {
+  display: block;
+  max-width: 100%;
+  border: 0;
+}
+/* Videa z YouTube / Vimea se přizpůsobí šířce sloupce 16:9 */
+.html-block iframe[src*="youtube"],
+.html-block iframe[src*="youtu.be"],
+.html-block iframe[src*="vimeo"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.html-block table {
+  border-collapse: collapse;
+  text-align: left;
+}
+.html-block th,
+.html-block td {
+  border: 1px solid #1E3A5F;
+  padding: 0.5rem 0.75rem;
+}
+.html-block th {
+  color: #FBBF24;
+  font-weight: 600;
+}
+
 /* Galerie — pás fotek bez mezer, stejná výška, plná šířka */
 .gallery {
   margin: 2.5rem 0;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { slugify } from "@/lib/utils";
 import { colors, mono } from "@/lib/typography";
 
@@ -17,9 +18,22 @@ function extractHeadings(content: string): Heading[] {
     });
 }
 
-export default function TableOfContents({ content }: { content: string }) {
+export default function TableOfContents({
+  content,
+  extra = [],
+}: {
+  content: string;
+  /** Položky za nadpisy článku, např. sekce "Ke stažení" */
+  extra?: { id: string; text: string }[];
+}) {
+  const t = useTranslations("article");
   const [activeId, setActiveId] = useState<string>("");
-  const headings = useMemo(() => extractHeadings(content), [content]);
+  const extraKey = extra.map((e) => `${e.id}:${e.text}`).join("|");
+  const headings = useMemo(
+    () => [...extractHeadings(content), ...extra.map((e) => ({ ...e, level: 2 }))],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [content, extraKey]
+  );
 
   useEffect(() => {
     const visible = new Set<string>();
@@ -49,7 +63,7 @@ export default function TableOfContents({ content }: { content: string }) {
   return (
     <nav className="toc-nav" style={{ color: colors.textSecondary }}>
       <div className="font-mono" style={{ color: colors.yellow, fontSize: mono.xs, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "1rem", paddingBottom: "0.75rem", borderBottom: `1px solid ${colors.borderMedium}` }}>
-        LEGENDA — OBSAH
+        {t("toc")}
       </div>
       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {headings.map((h) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useTranslations } from "next-intl";
 import {
   MapContainer,
   TileLayer,
@@ -125,6 +126,7 @@ interface Props {
 }
 
 export default function GpxViewerClient({ gpxFile, title }: Props) {
+  const t = useTranslations("gpx");
   const [pts, setPts] = useState<TrackPoint[]>([]);
   const [hovered, setHovered] = useState<number | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -240,7 +242,7 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
             letterSpacing: "0.1em",
           }}
         >
-          ERR // Nelze načíst GPX soubor: {gpxFile}
+          {t("error", { file: gpxFile })}
         </span>
       </div>
     );
@@ -274,7 +276,7 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
             textTransform: "uppercase",
           }}
         >
-          {title ? `TRASA // ${title}` : "GPX_TRASA"}
+          {title ? t("trackTitle", { title }) : t("track")}
         </span>
       </div>
 
@@ -288,10 +290,10 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
           gap: isMobile ? 0 : "0.25rem 1.5rem",
         }}
       >
-        <StatItem mobile={isMobile} label="VZDÁLENOST" value={`${stats.totalDist.toFixed(1)} km`} />
-        <StatItem mobile={isMobile} label="PŘEVÝŠENÍ ↑" value={`${Math.round(stats.elevGain)} m`} />
-        <StatItem mobile={isMobile} label="PŘEVÝŠENÍ ↓" value={`${Math.round(stats.elevLoss)} m`} />
-        <StatItem mobile={isMobile} label="MAX. NADM. V." value={`${Math.round(stats.maxEle)} m n.m.`} />
+        <StatItem mobile={isMobile} label={t("distance")} value={`${stats.totalDist.toFixed(1)} km`} />
+        <StatItem mobile={isMobile} label={t("gain")} value={`${Math.round(stats.elevGain)} m`} />
+        <StatItem mobile={isMobile} label={t("loss")} value={`${Math.round(stats.elevLoss)} m`} />
+        <StatItem mobile={isMobile} label={t("maxEle")} value={`${Math.round(stats.maxEle)} ${t("altitudeUnit")}`} />
       </div>
 
       {/* ── Map ── */}
@@ -368,14 +370,14 @@ export default function GpxViewerClient({ gpxFile, title }: Props) {
                 letterSpacing: "0.15em",
               }}
             >
-              PROFIL PŘEVÝŠENÍ
+              {t("profile")}
             </span>
             <div style={{ display: "flex", gap: "1rem" }}>
               <div style={{ minWidth: "6rem" }}>
-                <StatItem mobile={false} label="POZICE" value={hovPt ? `${hovPt.dist.toFixed(2)} km` : "—"} dim={!hovPt} />
+                <StatItem mobile={false} label={t("position")} value={hovPt ? `${hovPt.dist.toFixed(2)} km` : "—"} dim={!hovPt} />
               </div>
               <div style={{ minWidth: "5rem" }}>
-                <StatItem mobile={false} label="NADM. VÝŠKA" value={hovPt ? `${Math.round(hovPt.ele)} m` : "—"} dim={!hovPt} />
+                <StatItem mobile={false} label={t("elevation")} value={hovPt ? `${Math.round(hovPt.ele)} m` : "—"} dim={!hovPt} />
               </div>
             </div>
           </div>

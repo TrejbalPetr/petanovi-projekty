@@ -32,7 +32,67 @@
     "prevPost": "← PREVIOUS_LOG",
     "nextPost": "NEXT_LOG →",
     "draftBadge": "DRAFT // NOT PUBLISHED",
-    "updated": "UPDATED"
+    "updated": "UPDATED",
+    "toc": "LEGEND — CONTENTS",
+    "downloads": "Downloads",
+    "downloadsCount": "{count, plural, one {# item} other {# items}}",
+    "moreArticles": "More articles",
+    "zoomImage": "Enlarge image",
+    "zoomPhoto": "Enlarge photo"
+  },
+  "categories": {
+    "All": "All",
+    "DIY": "DIY",
+    "Expedice": "Expeditions",
+    "Recenze": "Reviews"
+  },
+  "gpx": {
+    "track": "GPX_TRACK",
+    "trackTitle": "TRACK // {title}",
+    "distance": "DISTANCE",
+    "gain": "ELEV. GAIN ↑",
+    "loss": "ELEV. LOSS ↓",
+    "maxEle": "MAX. ALTITUDE",
+    "altitudeUnit": "m a.s.l.",
+    "profile": "ELEVATION PROFILE",
+    "position": "POSITION",
+    "elevation": "ALTITUDE",
+    "error": "ERR // Could not load GPX file: {file}"
+  },
+  "search": {
+    "placeholder": "Search articles…",
+    "loading": "LOADING…",
+    "results": "{count, plural, one {# result} other {# results}} // ↑↓ navigate // ENTER open",
+    "noResults": "// NO_RESULTS FOR \"{query}\""
+  },
+  "notFound": {
+    "status": "[Status: FAILED]",
+    "title": "⚠ ERROR 404: SYSTEM FAILURE",
+    "log": "> SYSTEM DIAGNOSTICS LOG:",
+    "statusLabel": "Status:",
+    "statusValue": "FAILED",
+    "codeLabel": "Error Code:",
+    "subject": "Subject: Requested project or coordinates",
+    "reason": "Reason: The page does not exist or has been archived",
+    "fixTitle": "> CORRECTIVE ACTION:",
+    "fix1": "[1] Check the URL (a typo, maybe?)",
+    "fix2": "[2] Return to the starting coordinates",
+    "home": "REBOOT SYSTEM",
+    "game": "PLAY GAME"
+  },
+  "game": {
+    "tag": "MINI_GAME // LIGHTS_OUT",
+    "title": "Lights Out",
+    "intro": "Turn off all the lights. Clicking a cell toggles it and all of its neighbours.",
+    "moves": "MOVES:",
+    "solved": "✓ ALL LIGHTS ARE OUT",
+    "solvedIn": "Solved in {moves} moves.",
+    "ratingMax": "EFFICIENCY: MAXIMUM ★★★",
+    "ratingGood": "EFFICIENCY: SATISFACTORY ★★☆",
+    "ratingOk": "EFFICIENCY: ACCEPTABLE ★☆☆",
+    "redirect": "Returning to base in {seconds}s...",
+    "restart": "RESTART",
+    "cell": "Cell {row}×{col}"
   },
   "footer": {
     "links": "LINKS",
@@ -69,6 +129,10 @@
   },
   "meta": {
     "siteName": "Peťanovi Projekty",
-    "siteDescription": "Technical blog about DIY projects, expeditions and reviews."
+    "siteDescription": "Technical blog about DIY projects, expeditions and reviews.",
+    "blogTitle": "Blog — all articles",
+    "blogDescription": "All articles in one place — DIY projects, expeditions and reviews. Methods tested in the workshop and in the field.",
+    "gameTitle": "Lights Out mini game",
+    "gameDescription": "Turn off all the lights in as few moves as possible. A small logic game for when the workshop can wait."
   }
 }

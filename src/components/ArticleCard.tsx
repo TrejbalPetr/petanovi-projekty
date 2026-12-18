@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
 import type { Post } from "@/lib/types";
 
 function CategoryTag({ category }: { category: Post["category"] }) {
+  const tCat = useTranslations("categories");
   return (
     <span className="font-mono" style={{ color: colors.yellow, backgroundColor: colors.surfaceOverlay, border: `1px solid ${colors.yellowBorder}`, fontSize: mono.md, letterSpacing: "0.1em", padding: "3px 8px", textTransform: "uppercase" }}>
-      {category}
+      {tCat(category)}
     </span>
   );
 }

@@ -2,6 +2,25 @@ import { getTranslations } from "next-intl/server";
 import { getAllPosts } from "@/lib/posts";
 import { colors, mono } from "@/lib/typography";
 import ArticleFilter from "@/components/ArticleFilter";
+import type { Metadata } from "next";
+import { SITE_NAME, localeAlternates } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = `${t("blogTitle")} — ${SITE_NAME}`;
+  const description = t("blogDescription");
+  return {
+    title,
+    description,
+    alternates: localeAlternates(locale, "/blog"),
+    openGraph: { title, description },
+  };
+}
 
 export default async function BlogPage({
   params,

@@ -2,6 +2,54 @@ import React from "react";
 import { config, collection, singleton, fields } from "@keystatic/core";
 import { block, repeating } from "@keystatic/core/content-components";
 
+const baseName = (path: string) => path.split("/").pop() ?? path;
+
+// Název souboru bezpečný pro URL: bez diakritiky, mezer a zvláštních znaků
+function safeFileName(name: string): string {
+  const base = baseName(name);
+  const dot = base.lastIndexOf(".");
+  const stem = dot > 0 ? base.slice(0, dot) : base;
+  const ext = dot > 0 ? base.slice(dot).toLowerCase() : "";
+  const cleanStem = stem
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^A-Za-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return (cleanStem || "soubor") + ext.replace(/[^a-z0-9.]/g, "");
+}
+
+// fields.file, který ukáže název nahraného souboru a uloží ho pod jeho
+// skutečným jménem (Keystatic by ho jinak přejmenoval na "file.pdf")
+function namedFile(options: Parameters<typeof fields.file>[0]) {
+  const base = fields.file(options);
+  return {
+    ...base,
+    Input(props: Parameters<typeof base.Input>[0]) {
+      return React.createElement(
+        "div",
+        null,
+        React.createElement(base.Input, props),
+        props.value &&
+          React.createElement(
+            "div",
+            { style: { marginTop: "8px", fontFamily: "monospace", fontSize: "12px", color: "#FBBF24" } },
+            `Nahráno: ${baseName(props.value.filename)}`
+          )
+      );
+    },
+    serialize(value: Parameters<typeof base.serialize>[0], args: Parameters<typeof base.serialize>[1]) {
+      if (!value) return base.serialize(value, args);
+      const prefix = args.suggestedFilenamePrefix;
+      const dir = prefix ? prefix.split("/").slice(0, -1).join("/") : "";
+      const name = safeFileName(value.filename);
+      return base.serialize(
+        { ...value, filename: dir ? `${dir}/${name}` : name },
+        { ...args, suggestedFilenamePrefix: undefined }
+      );
+    },
+  };
+}
+
 export default config({
   storage:
     process.env.NODE_ENV === "development"
@@ -52,8 +100,8 @@ export default config({
           multiline: true,
         }),
         readingTime: fields.number({
-          label: "Čas čtení (minuty)",
-          defaultValue: 5,
+          label: "Čas čtení (minuty, volitelné)",
+          description: "Nech prázdné a spočítá se automaticky z délky textu.",
         }),
         coordinates: fields.text({
           label: "GPS Souřadnice",
@@ -172,6 +220,50 @@ export default config({
                   )
                 ),
             }),
+            HtmlBlock: block({
+              label: "HTML kód",
+              description: "Vlastní HTML — video z YouTube (iframe), složitější tabulka apod. Na webu se vykreslí tak, jak je napsané (skripty se nespouštějí).",
+              schema: {
+                code: fields.text({
+                  label: "HTML kód",
+                  multiline: true,
+                  validation: { isRequired: true },
+                }),
+              },
+              ContentView: ({ value }) =>
+                React.createElement(
+                  "div",
+                  {
+                    style: {
+                      padding: "10px 14px",
+                      background: "#0d2540",
+                      border: "1px solid #1E3A5F",
+                      borderLeft: "3px solid #0796B1",
+                    },
+                  },
+                  React.createElement(
+                    "div",
+                    { style: { fontFamily: "monospace", fontSize: "11px", color: "#0796B1", letterSpacing: "0.1em", marginBottom: "6px" } },
+                    "[ HTML ]"
+                  ),
+                  React.createElement(
+                    "pre",
+                    {
+                      style: {
+                        margin: 0,
+                        fontFamily: "monospace",
+                        fontSize: "11px",
+                        color: "#C2C2C2",
+                        whiteSpace: "pre-wrap",
+                        wordBreak: "break-all",
+                        maxHeight: "120px",
+                        overflow: "hidden",
+                      },
+                    },
+                    value.code || "(prázdné)"
+                  )
+                ),
+            }),
           },
         }),
         lang: fields.select({
@@ -193,11 +285,15 @@ export default config({
               label: "Popisek",
               description: "Zobrazovaný název (např. 'Výkres rámu'). Nechte prázdné pro použití názvu souboru.",
             }),
-            filename: fields.text({
-              label: "Název souboru ke stažení",
-              description: "Přesný název včetně přípony (např. ram-v2.stl). Prohlížeč soubor stáhne pod tímto jménem.",
+            url: fields.text({
+              label: "Odkaz místo souboru (volitelné)",
+              description: "Např. https://makerworld.com/... nebo https://www.printables.com/... — když vyplníš, zobrazí se odkaz na tu stránku a soubor níž se nepoužije.",
             }),
-            file: fields.file({
+            filename: fields.text({
+              label: "Název souboru ke stažení (volitelné)",
+              description: "Jen když chceš jiný název, než má nahraný soubor (např. ram-v2.stl).",
+            }),
+            file: namedFile({
               label: "Soubor",
               directory: "public/downloads",
               publicPath: "/downloads/",
@@ -206,7 +302,11 @@ export default config({
           }),
           {
             label: "Soubory ke stažení",
-            itemLabel: (props) => props.fields.label.value || "Soubor",
+            itemLabel: (props) =>
+              props.fields.label.value ||
+              props.fields.url.value ||
+              props.fields.filename.value ||
+              (props.fields.file.value ? baseName(props.fields.file.value.filename) : "Soubor"),
           }
         ),
       },

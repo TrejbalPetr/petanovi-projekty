@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { getImageSize } from "@/lib/imageSize";
 
 // Pás fotek vedle sebe bez mezer. Každá fotka dostane flex-grow podle svého
@@ -13,7 +14,7 @@ export function Gallery({ title, children }: { title?: string; children?: ReactN
     <figure className="gallery">
       <div className="gallery-strip">{children}</div>
       <figcaption className="gallery-caption font-mono">
-        SECTION: {label} <span aria-hidden="true">//</span> {String(count).padStart(2, "0")} IMG <span aria-hidden="true">//</span> STATUS: ACTIVE
+        SECTION: {label} <span aria-hidden="true">{"//"}</span> {String(count).padStart(2, "0")} IMG <span aria-hidden="true">{"//"}</span> STATUS: ACTIVE
       </figcaption>
     </figure>
   );
@@ -21,6 +22,7 @@ export function Gallery({ title, children }: { title?: string; children?: ReactN
 
 export async function GalleryImage({ src, caption }: { src?: string; caption?: string }) {
   if (!src) return null;
+  const t = await getTranslations("article");
   const size = (await getImageSize(src)) ?? { width: 4, height: 3 };
   const ratio = size.width / size.height;
 
@@ -30,7 +32,7 @@ export async function GalleryImage({ src, caption }: { src?: string; caption?: s
       data-lightbox=""
       data-caption={caption ?? ""}
       className="gallery-item zoomable"
-      aria-label={caption || "Zvětšit fotku"}
+      aria-label={caption || t("zoomPhoto")}
       style={{ flexGrow: ratio, aspectRatio: `${size.width} / ${size.height}`, ["--ratio" as string]: ratio }}
     >
       <Image src={src} alt={caption ?? ""} fill sizes="(max-width: 639px) 70vw, 400px" style={{ objectFit: "cover" }} />

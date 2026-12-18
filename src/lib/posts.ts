@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { Post } from "./types";
+import type { DownloadFile, Post } from "./types";
 
 export type { Post };
 export { formatDate } from "./utils";
@@ -13,6 +13,38 @@ function toIsoDate(value: unknown): string | undefined {
   if (value instanceof Date && !isNaN(value.getTime())) return value.toISOString().slice(0, 10);
   if (typeof value === "string" && value.trim()) return value.trim();
   return undefined;
+}
+
+// Čas čtení: ručně zadaná hodnota, jinak odhad z počtu slov (~200 slov/min).
+// Prázdné pole v Keystatic se může uložit i jako NaN (".nan").
+const WORDS_PER_MINUTE = 200;
+function resolveReadingTime(value: unknown, content: string): number {
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) return Math.round(value);
+  const text = content
+    .replace(/<[^>]*>/g, " ") // MDX komponenty a HTML
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ") // obrázky
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // odkazy → jen text
+    .replace(/[#>*_`~|-]/g, " ");
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+// Položky ke stažení: soubor, nebo odkaz (jen http/https). Prázdné vynecháme.
+function normalizeDownloads(value: unknown): DownloadFile[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const items = value
+    .map((raw): DownloadFile | null => {
+      if (!raw || typeof raw !== "object") return null;
+      const item = raw as Record<string, unknown>;
+      const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+      const url = str(item.url);
+      const safeUrl = url && /^https?:\/\//i.test(url) ? url : undefined;
+      const file = str(item.file);
+      if (!safeUrl && !file) return null;
+      return { label: str(item.label), filename: str(item.filename), file, url: safeUrl };
+    })
+    .filter((d): d is DownloadFile => d !== null);
+  return items.length ? items : undefined;
 }
 
 export function getAllPosts(locale?: string): Post[] {
@@ -70,11 +102,11 @@ export function getPostBySlug(
       updated: toIsoDate(data.updated),
       category: data.category === "Documents" ? "DIY" : data.category || "DIY",
       excerpt: data.excerpt || "",
-      readingTime: data.readingTime || 5,
+      readingTime: resolveReadingTime(data.readingTime, content),
       coverImage: data.coverImage,
       coordinates: data.coordinates,
       content,
-      downloads: Array.isArray(data.downloads) ? data.downloads : undefined,
+      downloads: normalizeDownloads(data.downloads),
       metaDescription: data.metaDescription || undefined,
       ogImage: data.ogImage || undefined,
       lang: (data.lang as "cs" | "en") || "cs",

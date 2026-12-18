@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import Fuse from "fuse.js";
 import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
@@ -61,6 +62,9 @@ function Snippet({ text, query }: { text: string; query: string }) {
 
 export default function SearchBox({ open, onClose }: Props) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("search");
+  const tCat = useTranslations("categories");
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchPost[]>([]);
   const [results, setResults] = useState<SearchPost[]>([]);
@@ -73,7 +77,7 @@ export default function SearchBox({ open, onClose }: Props) {
   useEffect(() => {
     if (!open || index.length > 0) return;
     setLoading(true);
-    fetch("/api/search")
+    fetch(`/api/search?locale=${locale}`)
       .then((r) => r.json())
       .then((data: SearchPost[]) => {
         setIndex(data);
@@ -91,7 +95,7 @@ export default function SearchBox({ open, onClose }: Props) {
         });
       })
       .finally(() => setLoading(false));
-  }, [open, index.length]);
+  }, [open, index.length, locale]);
 
   // Focus input při otevření
   useEffect(() => {
@@ -205,7 +209,8 @@ export default function SearchBox({ open, onClose }: Props) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Hledat články…"
+            placeholder={t("placeholder")}
+            aria-label={t("placeholder")}
             style={{
               flex: 1,
               background: "transparent",
@@ -221,7 +226,7 @@ export default function SearchBox({ open, onClose }: Props) {
               className="font-mono"
               style={{ color: colors.textMuted, fontSize: mono.xs, letterSpacing: "0.08em" }}
             >
-              LOADING…
+              {t("loading")}
             </span>
           )}
           <button
@@ -285,7 +290,7 @@ export default function SearchBox({ open, onClose }: Props) {
                         textTransform: "uppercase",
                       }}
                     >
-                      {post.category}
+                      {tCat.has(post.category) ? tCat(post.category) : post.category}
                     </span>
                     <span
                       className="font-mono"
@@ -333,7 +338,7 @@ export default function SearchBox({ open, onClose }: Props) {
                 borderTop: `1px solid ${colors.borderSubtle}`,
               }}
             >
-              {results.length} výsledk{results.length === 1 ? "" : results.length < 5 ? "y" : "ů"} // ↑↓ navigace // ENTER otevřít
+              {t("results", { count: results.length })}
             </div>
           </div>
         )}
@@ -353,7 +358,7 @@ export default function SearchBox({ open, onClose }: Props) {
               className="font-mono"
               style={{ color: colors.textMuted, fontSize: mono.xs, letterSpacing: "0.08em" }}
             >
-              // NO_RESULTS FOR "{query.toUpperCase()}"
+              {t("noResults", { query: query.toUpperCase() })}
             </span>
           </div>
         )}

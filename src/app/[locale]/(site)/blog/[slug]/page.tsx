@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
+import type { Post } from "@/lib/types";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug, getHomepageSettings } from "@/lib/posts";
@@ -17,6 +18,7 @@ import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import ArticleImage from "@/components/ArticleImage";
 import { Gallery, GalleryImage } from "@/components/Gallery";
 import Lightbox from "@/components/Lightbox";
+import HtmlBlock from "@/components/HtmlBlock";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -28,6 +30,21 @@ export async function generateStaticParams() {
 // Publikovaný článek pro každého, koncept jen pro přihlášeného admina (náhled)
 async function loadPost(slug: string) {
   return getPostBySlug(slug) ?? getPostBySlug(slug, { includeDrafts: await isAdmin() });
+}
+
+// Adresy jazykových verzí článku (hreflang) — jen když existuje zveřejněný překlad
+function articleAlternates(post: Post) {
+  const lang = post.lang ?? "cs";
+  const canonical = `/${lang}/blog/${post.slug}`;
+  const translation = post.translationSlug ? getPostBySlug(post.translationSlug) : null;
+  if (!translation || (translation.lang ?? "cs") === lang) return { canonical };
+  const otherLang = translation.lang ?? "cs";
+  const languages: Record<string, string> = {
+    [lang]: canonical,
+    [otherLang]: `/${otherLang}/blog/${translation.slug}`,
+  };
+  languages["x-default"] = languages.cs;
+  return { canonical, languages };
 }
 
 export async function generateMetadata({
@@ -45,6 +62,7 @@ export async function generateMetadata({
     authors: [{ name: AUTHOR_NAME }],
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     description,
+    alternates: articleAlternates(post),
     openGraph: {
       type: "article",
       title: post.title,
@@ -61,6 +79,7 @@ const mdxComponents = {
   GpxViewer,
   Gallery,
   GalleryImage,
+  HtmlBlock,
   img: ArticleImage,
   h2: ({ children }: { children: ReactNode }) => {
     const id = slugify(childrenToText(children));
@@ -82,6 +101,15 @@ export default async function ArticlePage({
   const tBlog = await getTranslations("blog");
   const post = await loadPost(slug);
   if (!post) notFound();
+  // Článek existuje jen v jednom jazyce — /en/blog/<český-článek> přesměrujeme na /cs/…
+  const postLang = post.lang ?? "cs";
+  if (postLang !== locale) redirect({ href: `/blog/${post.slug}`, locale: postLang });
+  const tCat = await getTranslations("categories");
+  const admin = await isAdmin();
+  const editUrl =
+    process.env.NODE_ENV === "development"
+      ? `/keystatic/collection/posts/item/${post.slug}`
+      : `/keystatic/branch/main/collection/posts/item/${post.slug}`;
 
   // Seznam je seřazený od nejnovějšího — "předchozí" = starší, "další" = novější
   const siblings = getAllPosts(locale);
@@ -133,6 +161,15 @@ export default async function ArticlePage({
         />
       )}
       <Lightbox />
+      {admin && (
+        // Rychlá úprava článku — vidí jen přihlášený admin
+        <a href={editUrl} className="edit-fab" aria-label={t("editPost")} title={t("editPost")}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </a>
+      )}
       <BlueprintGrid className="blueprint-grid--fade" />
       <div style={{ position: "relative", zIndex: 1, maxWidth: "1000px", margin: "0 auto" }}>
 
@@ -182,7 +219,7 @@ export default async function ArticlePage({
               textTransform: "uppercase",
             }}
           >
-            {post.category}
+            {tCat(post.category)}
           </span>
           {post.draft && (
             <span
@@ -245,7 +282,10 @@ export default async function ArticlePage({
 
           <aside>
             <div className="toc-sticky">
-              <TableOfContents content={post.content} />
+              <TableOfContents
+                content={post.content}
+                extra={post.downloads?.length ? [{ id: "ke-stazeni", text: t("downloads") }] : []}
+              />
             </div>
           </aside>
 
@@ -261,7 +301,7 @@ export default async function ArticlePage({
 
         {(olderPost || newerPost) && (
           <nav
-            aria-label={locale === "cs" ? "Další články" : "More articles"}
+            aria-label={t("moreArticles")}
             className="grid sm:grid-cols-2"
             style={{ gap: "1rem", marginTop: "1rem" }}
           >

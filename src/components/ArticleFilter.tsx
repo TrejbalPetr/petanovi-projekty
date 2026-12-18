@@ -11,6 +11,7 @@ const CATEGORIES: Category[] = ["All", "DIY", "Expedice", "Recenze"];
 
 export default function ArticleFilter({ posts }: { posts: Post[] }) {
   const t = useTranslations("blog");
+  const tCat = useTranslations("categories");
   const [active, setActive] = useState<Category>("All");
   const filtered = active === "All" ? posts : posts.filter((p) => p.category === active);
 
@@ -22,6 +23,7 @@ export default function ArticleFilter({ posts }: { posts: Post[] }) {
             <button
               key={cat}
               onClick={() => setActive(cat)}
+              aria-pressed={active === cat}
               className="font-mono"
               style={{
                 fontSize: mono.lg,
@@ -36,7 +38,7 @@ export default function ArticleFilter({ posts }: { posts: Post[] }) {
                 transition: "all 0.15s ease",
               }}
             >
-              {cat}
+              {tCat(cat)}
             </button>
           ))}
         </div>
@@ -53,7 +55,7 @@ export default function ArticleFilter({ posts }: { posts: Post[] }) {
 
       {filtered.length === 0 && (
         <div className="font-mono" style={{ textAlign: "center", color: colors.textMuted, fontSize: mono.lg, padding: "4rem 0" }}>
-          {t("noRecords", { category: active })}
+          {t("noRecords", { category: tCat(active) })}
         </div>
       )}
     </div>

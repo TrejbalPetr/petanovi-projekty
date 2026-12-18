@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { getImageSize } from "@/lib/imageSize";
 
 // Obrázek vložený do textu článku (Markdown ![alt](src "popisek")).
@@ -6,12 +7,13 @@ import { getImageSize } from "@/lib/imageSize";
 // Pozn.: Markdown obaluje obrázek do <p>, proto span místo figure.
 export default async function ArticleImage({ src, alt, title }: { src?: string; alt?: string; title?: string }) {
   if (!src) return null;
+  const t = await getTranslations("article");
   const size = await getImageSize(src);
   const caption = title?.trim() || undefined;
 
   return (
     <span className="article-figure">
-      <a href={src} data-lightbox="" data-caption={caption ?? alt ?? ""} className="zoomable" aria-label={caption ?? alt ?? "Zvětšit obrázek"}>
+      <a href={src} data-lightbox="" data-caption={caption ?? alt ?? ""} className="zoomable" aria-label={caption || alt || t("zoomImage")}>
         {size ? (
           <Image src={src} alt={alt ?? ""} width={size.width} height={size.height} sizes="(max-width: 899px) 100vw, 740px" />
         ) : (

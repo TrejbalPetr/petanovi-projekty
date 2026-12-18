@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { DownloadFile } from "@/lib/types";
 import { colors, mono } from "@/lib/typography";
 
@@ -97,6 +98,40 @@ const CATEGORY_CONFIG: Record<FileCategory, { label: string; color: string; bg: 
   },
 };
 
+const LINK_CONFIG = {
+  color: "#0796B1",
+  bg: "rgba(7, 150, 177, 0.08)",
+  border: "rgba(7, 150, 177, 0.25)",
+  icon: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  ),
+};
+
+const KNOWN_PLATFORMS: Record<string, string> = {
+  "makerworld.com": "MAKERWORLD",
+  "printables.com": "PRINTABLES",
+  "thingiverse.com": "THINGIVERSE",
+  "thangs.com": "THANGS",
+  "cults3d.com": "CULTS3D",
+  "github.com": "GITHUB",
+};
+
+function getHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function getPlatformLabel(host: string): string {
+  const known = Object.entries(KNOWN_PLATFORMS).find(([domain]) => host === domain || host.endsWith(`.${domain}`));
+  return known ? known[1] : "WEB";
+}
+
 function getFileExtension(filename: string): string {
   return filename.split(".").pop()?.toUpperCase() ?? "FILE";
 }
@@ -107,13 +142,14 @@ function getFileName(filepath: string): string {
 
 
 export default function DownloadsSection({ downloads }: { downloads: DownloadFile[] }) {
+  const t = useTranslations("article");
   if (!downloads || downloads.length === 0) return null;
 
   return (
-    <section style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: `1px solid ${colors.border}` }}>
+    <section id="ke-stazeni" style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: `1px solid ${colors.border}`, scrollMarginTop: "6rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.5rem" }}>
-        <span className="font-mono" style={{ color: colors.yellow, fontSize: mono.base, letterSpacing: "0.1em" }}>
-          //
+        <span className="font-mono" style={{ color: colors.yellow, fontSize: mono.base, letterSpacing: "0.1em" }} aria-hidden="true">
+          {"//"}
         </span>
         <h2
           className="font-mono"
@@ -126,7 +162,7 @@ export default function DownloadsSection({ downloads }: { downloads: DownloadFil
             margin: 0,
           }}
         >
-          Ke stažení
+          {t("downloads")}
         </h2>
         <span
           className="font-mono"
@@ -137,22 +173,24 @@ export default function DownloadsSection({ downloads }: { downloads: DownloadFil
             marginLeft: "auto",
           }}
         >
-          {downloads.length} {downloads.length === 1 ? "soubor" : downloads.length < 5 ? "soubory" : "souborů"}
+          {t("downloadsCount", { count: downloads.length })}
         </span>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
         {downloads.map((item, i) => {
-          const displayFilename = item.filename || getFileName(item.file);
-          const category = getFileCategory(displayFilename);
-          const cfg = CATEGORY_CONFIG[category];
-          const ext = getFileExtension(displayFilename);
+          const host = item.url ? getHost(item.url) : "";
+          const displayFilename = item.url ? host : item.filename || getFileName(item.file ?? "");
+          const cfg = item.url ? LINK_CONFIG : CATEGORY_CONFIG[getFileCategory(displayFilename)];
+          const ext = item.url ? getPlatformLabel(host) : getFileExtension(displayFilename);
+          const linkProps = item.url
+            ? { href: item.url, target: "_blank", rel: "noopener noreferrer" }
+            : { href: item.file, download: displayFilename };
 
           return (
             <a
               key={i}
-              href={item.file}
-              download={displayFilename}
+              {...linkProps}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -205,11 +243,19 @@ export default function DownloadsSection({ downloads }: { downloads: DownloadFil
                 >
                   {ext}
                 </span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.textSecondary} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7,10 12,15 17,10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
+                {item.url ? (
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.textSecondary} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15,3 21,3 21,9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.textSecondary} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7,10 12,15 17,10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                )}
               </span>
             </a>
           );

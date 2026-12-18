@@ -3,6 +3,7 @@ import { getPageContent } from "@/lib/posts";
 import { colors, mono, sans } from "@/lib/typography";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -18,6 +19,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: localeAlternates(locale, "/zasady"),
     openGraph: { title, description, ...(ogImage ? { images: [{ url: ogImage }] } : {}) },
   };
 }

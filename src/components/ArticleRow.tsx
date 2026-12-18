@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { formatDate } from "@/lib/utils";
 import { colors, mono, sans } from "@/lib/typography";
@@ -10,6 +11,7 @@ import type { Post } from "@/lib/types";
 export default function ArticleRow({ post }: { post: Post }) {
   const [hovered, setHovered] = useState(false);
   const router = useRouter();
+  const tCat = useTranslations("categories");
 
   return (
     <article
@@ -49,7 +51,7 @@ export default function ArticleRow({ post }: { post: Post }) {
         </svg>
         <div style={{ position: "absolute", top: "0.6rem", left: "0.6rem", zIndex: 4 }}>
           <span className="font-mono" style={{ color: colors.yellow, backgroundColor: colors.surfaceOverlay, border: `1px solid ${colors.yellowBorder}`, fontSize: mono.md, letterSpacing: "0.1em", padding: "2px 8px", textTransform: "uppercase" }}>
-            {post.category}
+            {tCat(post.category)}
           </span>
         </div>
       </div>

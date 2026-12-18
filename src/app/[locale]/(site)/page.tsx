@@ -7,7 +7,7 @@ import HeroSection from "@/components/HeroSection";
 import ArticleCard from "@/components/ArticleCard";
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
-import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL, localeAlternates } from "@/lib/site";
 import { getSocials } from "@/lib/siteSettings";
 
 const MORE_POSTS_LIMIT = 6;
@@ -22,15 +22,17 @@ export async function generateMetadata({
   const csData = getPageContent("homepage")?.data ?? {};
   const pick = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
-  const title = pick(data.metaTitle);
-  const description = pick(data.metaDescription);
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
+  const title = pick(data.metaTitle) ?? tMeta("siteName");
+  const description = pick(data.metaDescription) ?? tMeta("siteDescription");
   const ogImage = pick(data.ogImage) ?? pick(csData.ogImage);
   return {
-    ...(title ? { title: { absolute: title } } : {}),
-    ...(description ? { description } : {}),
+    title: { absolute: title },
+    description,
+    alternates: localeAlternates(locale),
     openGraph: {
-      ...(title ? { title } : {}),
-      ...(description ? { description } : {}),
+      title,
+      description,
       ...(ogImage ? { images: [{ url: ogImage }] } : {}),
     },
   };

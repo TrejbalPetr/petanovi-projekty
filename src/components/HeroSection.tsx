@@ -17,6 +17,7 @@ const CATEGORY_COLOR: Record<Post["category"], string> = {
 
 export default function HeroSection({ post, tagline }: { post: Post; tagline: string }) {
   const t = useTranslations("hero");
+  const tCat = useTranslations("categories");
   const [active, setActive] = useState(false);
 
   const lineBase: React.CSSProperties = {
@@ -36,7 +37,7 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
             className="font-mono"
             style={{ color: colors.textSecondary, fontSize: mono.md, fontWeight: 400, letterSpacing: "0.14em", textTransform: "uppercase", lineHeight: 1.5, margin: "0 0 1.25rem" }}
           >
-            <span style={{ color: colors.yellow }}>//</span> {tagline}
+            <span style={{ color: colors.yellow }} aria-hidden="true">{"//"}</span> {tagline}
           </h1>
 
           {/* Nejnovější článek přes celou šířku */}
@@ -71,7 +72,7 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
                   {t("latestPost")}
                 </span>
                 <span className="font-mono" style={{ color: CATEGORY_COLOR[post.category], fontSize: mono.xs, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                  // {post.category}
+                  {"// "}{tCat(post.category)}
                 </span>
               </div>
 

@@ -32,7 +32,67 @@
     "prevPost": "← PŘEDCHOZÍ_LOG",
     "nextPost": "DALŠÍ_LOG →",
     "draftBadge": "KONCEPT // NEPUBLIKOVÁNO",
-    "updated": "AKTUALIZOVÁNO"
+    "updated": "AKTUALIZOVÁNO",
+    "toc": "LEGENDA — OBSAH",
+    "downloads": "Ke stažení",
+    "downloadsCount": "{count, plural, one {# položka} few {# položky} other {# položek}}",
+    "moreArticles": "Další články",
+    "zoomImage": "Zvětšit obrázek",
+    "zoomPhoto": "Zvětšit fotku"
+  },
+  "categories": {
+    "All": "All",
+    "DIY": "DIY",
+    "Expedice": "Expedice",
+    "Recenze": "Recenze"
+  },
+  "gpx": {
+    "track": "GPX_TRASA",
+    "trackTitle": "TRASA // {title}",
+    "distance": "VZDÁLENOST",
+    "gain": "PŘEVÝŠENÍ ↑",
+    "loss": "PŘEVÝŠENÍ ↓",
+    "maxEle": "MAX. NADM. V.",
+    "altitudeUnit": "m n.m.",
+    "profile": "PROFIL PŘEVÝŠENÍ",
+    "position": "POZICE",
+    "elevation": "NADM. VÝŠKA",
+    "error": "ERR // Nelze načíst GPX soubor: {file}"
+  },
+  "search": {
+    "placeholder": "Hledat články…",
+    "loading": "LOADING…",
+    "results": "{count, plural, one {# výsledek} few {# výsledky} other {# výsledků}} // ↑↓ navigace // ENTER otevřít",
+    "noResults": "// NO_RESULTS FOR \"{query}\""
+  },
+  "notFound": {
+    "status": "[Status: FAILED]",
+    "title": "⚠ ERROR 404: SYSTÉMOVÁ CHYBA",
+    "log": "> SYSTEM DIAGNOSTICS LOG:",
+    "statusLabel": "Status:",
+    "statusValue": "FAILED",
+    "codeLabel": "Error Code:",
+    "subject": "Subjekt: Hledaný projekt nebo souřadnice",
+    "reason": "Reason: Stránka neexistuje, nebo byla archivována",
+    "fixTitle": "> NÁPRAVNÉ OPATŘENÍ:",
+    "fix1": "[1] Zkontrolovat URL (není tam někde překlep?)",
+    "fix2": "[2] Vrátit se na startovní souřadnice",
+    "home": "REBOOT SYSTEM",
+    "game": "PLAY GAME"
+  },
+  "game": {
+    "tag": "MINI_GAME // LIGHTS_OUT",
+    "title": "Lights Out",
+    "intro": "Vypni všechna světla. Kliknutím na políčko přepneš ho i všechny sousední.",
+    "moves": "TAHY:",
+    "solved": "✓ VŠECHNA SVĚTLA ZHASLA",
+    "solvedIn": "Dokončeno v {moves} tazích.",
+    "ratingMax": "EFEKTIVITA: MAXIMÁLNÍ ★★★",
+    "ratingGood": "EFEKTIVITA: USPOKOJIVÁ ★★☆",
+    "ratingOk": "EFEKTIVITA: PŘIJATELNÁ ★☆☆",
+    "redirect": "Přesměrování na základnu za {seconds}s...",
+    "restart": "RESTART",
+    "cell": "Políčko {row}×{col}"
   },
   "footer": {
     "links": "LINKS",
@@ -69,6 +129,10 @@
   },
   "meta": {
     "siteName": "Peťanovi Projekty",
-    "siteDescription": "Technický blog o DIY projektech, expedicích a recenzích."
+    "siteDescription": "Technický blog o DIY projektech, expedicích a recenzích.",
+    "blogTitle": "Blog — všechny články",
+    "blogDescription": "Všechny články na jednom místě — DIY projekty, expedice a recenze. Postupy vyzkoušené v dílně i v terénu.",
+    "gameTitle": "Minihra Lights Out",
+    "gameDescription": "Zhasni všechna světla co nejmenším počtem tahů. Malá logická hra pro chvíle, kdy se nechce do dílny."
   }
 }
