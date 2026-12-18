@@ -380,6 +380,17 @@ export default config({
     }),
   },
   singletons: {
+    napoveda: singleton({
+      label: "📖 Nápověda",
+      path: "content/settings/napoveda",
+      format: { contentField: "body" },
+      schema: {
+        body: fields.mdx({
+          label: "Nápověda k blogu",
+          description: "Návod, jak co na webu funguje. Klidně sem dopisuj vlastní poznámky a ulož.",
+        }),
+      },
+    }),
     texts: singleton({
       label: "🌐 Texty webu",
       path: "content/settings/texts",

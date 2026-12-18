@@ -1,0 +1,233 @@
+Návod k blogu pro chvíle, kdy se k němu vrátíš po delší době. Do textu můžeš kdykoli dopsat vlastní poznámky a uložit (sekce **Moje poznámky** úplně dole).
+
+## 1. Jak to celé funguje
+
+* **Web:** [petrtrejbal.com](https://petrtrejbal.com) (česky `/cs`, anglicky `/en`).
+* **Administrace:** [petrtrejbal.com/keystatic](https://petrtrejbal.com/keystatic). Nejdřív tě to pošle na přihlášení heslem (proměnná `ADMIN_PASSWORD` na Vercelu), pak se Keystatic přihlásí přes GitHub.
+* **Ukládání:** každé uložení v Keystatic je commit do repozitáře `TrejbalPetr/petanovi-projekty` na GitHubu. Vercel pak web sám nasadí, obvykle do 1–2 minut. Když se změna neukáže, mrkni na Vercel → *Deployments*.
+* **Po nahrání fotek** proběhne na GitHubu ještě akce *Zmenšení obrázků* (fotky nad 2000 px zmenší) a udělá druhý commit. Je to v pořádku.
+* **Když jsi přihlášený jako admin**, vidíš na webu i koncepty a u článku plovoucí **tužku** vpravo, která otevře článek rovnou v editoru.
+
+## 2. Nový článek krok za krokem
+
+1. *Články* → **Add**.
+2. Hned přepni **Stav** na *Koncept*. Výchozí je *Online*, takže by se článek zveřejnil při prvním uložení.
+3. Vyplň **Název**. Z něj se vytvoří **slug** = adresa článku (např. `/cs/blog/diy-stavba-ponku`). Slug jde upravit pod názvem. Po zveřejnění ho už neměň, rozbily by se odkazy.
+4. **Datum**, **Kategorie** (DIY / Expedice / Recenze), **Perex** (2–3 věty na kartu článku a pod nadpis).
+5. **Náhledový obrázek**: fotka na kartě, v hlavičce článku a při sdílení.
+6. Napiš **Obsah** (viz kapitola 3), **Save**.
+7. Ikona **šipky ven** vpravo nahoře (vedle Save) ukáže článek na webu, i když je to koncept.
+8. Až je hotovo: **Stav → Online**, **Save**.
+
+### Co znamenají ostatní pole
+
+| Pole | K čemu je |
+|---|---|
+| Aktualizováno | Datum velké úpravy, ukáže se vedle data vydání. |
+| Meta description | Popis pro Google (120–160 znaků). Prázdné = použije se perex. |
+| Čas čtení | Nech prázdné, spočítá se samo (200 slov/min). |
+| GPS Souřadnice | Ukazují se na kartě článku, např. 50°01'N 14°26'E. |
+| OG Image | Obrázek pro sdílení na sítích (1200×630). Prázdné = náhledový obrázek. |
+| Jazyk článku | cs nebo en (viz kapitola 5). |
+| Slug překladu | Propojení s článkem v druhém jazyce. |
+| Soubory ke stažení | Viz kapitola 4. |
+
+Nejnovější zveřejněný článek (podle data) je velký nahoře na hlavní stránce. Skrýt článek jde kdykoli přepnutím zpět na *Koncept*. Smazat jde v editoru článku ikonou **koše** vpravo nahoře (smaže i jeho obrázky a soubory).
+
+## 3. Obsah článku
+
+### Text a nadpisy
+
+* Používej **Nadpis 2** a **Nadpis 3**. Z nich se sestavuje **Legenda** (obsah článku vpravo vedle textu). Nadpis 1 nepoužívej, to je název článku.
+* Odrážky, číslované seznamy, tabulky, citace, tučné, kurzíva i odkazy jsou v liště editoru.
+
+### Obrázek v textu
+
+Ikona obrázku v liště → nahraj fotku. Do pole **Popisek** napiš text pod obrázek. Na webu se po kliknutí obrázek zvětší.
+
+### Galerie fotek
+
+Tlačítko **+** → *Galerie fotek* → přidávej *Fotka* (každá může mít popisek). Fotky jsou na webu v pásu vedle sebe se zachovaným poměrem stran. Po kliknutí se zvětší a dá se listovat šipkami nebo přejetím prstem. **Název galerie** se ukáže v popisku pod pásem (např. FERRATY_2026).
+
+### GPX mapa trasy
+
+Tlačítko **+** → *GPX Mapa* → nahraj soubor `.gpx` a volitelně napiš název trasy.
+
+Na webu se ukáže turistická mapa (Mapy.cz) s trasou a pod ní **profil převýšení**. Najetím na profil se ukazuje místo na mapě. Nahoře je délka, stoupání, klesání a nejvyšší bod.
+
+**Kde vzít GPX:**
+
+* **Mapy.com:** naplánuj trasu → *Export* → GPX.
+* **Strava:** otevři aktivitu → tři tečky → *Exportovat GPX*.
+* **Garmin Connect:** aktivita → ozubené kolo → *Exportovat do GPX*.
+
+Pro profil převýšení musí GPX obsahovat nadmořskou výšku (běžné exporty ji mají). Mapa potřebuje klíč `NEXT_PUBLIC_MAPYCZ_API_KEY` na Vercelu. Když mapa zůstane šedá, zkontroluj ho na [developer.mapy.com](https://developer.mapy.com).
+
+### Video z YouTube a vlastní HTML
+
+Tlačítko **+** → *HTML kód*. Video: na YouTube *Sdílet* → *Vložit* → zkopíruj celý kód začínající `iframe` a vlož ho sem. Video se na webu samo roztáhne na šířku článku (16:9). Stejně funguje Vimeo, nebo se sem dá vložit složitější HTML tabulka. Skripty se z bezpečnostních důvodů nespouští.
+
+## 4. Soubory ke stažení
+
+Pole **Soubory ke stažení** dole v článku → **Add**. Každá položka je buď:
+
+* **Soubor:** nahraj PDF, STL, ZIP… Pod polem se ukáže *Nahráno: nazev.pdf*. Soubor se stáhne pod svým jménem. Jiný název lze nastavit polem **Název souboru ke stažení**.
+* **Odkaz:** vyplň **Odkaz místo souboru** (Makerworld, Printables, Google Drive…). Pak se soubor nepoužije.
+
+**Popisek** je text, který se zobrazí (prázdné = název souboru). Na webu je sekce *Ke stažení* na konci článku a má vlastní položku v Legendě. Hodně velké soubory (desítky MB) radši dej jako odkaz, GitHub a web je nemají rády.
+
+## 5. Angličtina a překlady
+
+* Anglický článek je **samostatný článek** s *Jazyk článku: English*. Na `/en` se ukazují jen anglické články, na `/cs` jen české.
+* Propojení: v českém článku do **Slug překladu** napiš slug anglického článku a v anglickém naopak. Pak se v článku objeví přepínač jazyka a vyhledávače vědí, že jde o překlad.
+* Anglické verze stránek: *Homepage (English)* a *Privacy Policy (English)*.
+
+## 6. Ostatní položky v Keystatic
+
+| Položka | Co v ní je |
+|---|---|
+| 🌐 Texty webu | Všechny drobné texty webu (menu, tlačítka, 404, hra…) česky i anglicky vedle sebe. Texty se složenými závorkami, např. count, nech beze změny, web tam doplňuje číslo. |
+| ⚙️ Nastavení webu | Sociální sítě v patičce a v mobilním menu (pořadí přetažením, vlastní ikona). |
+| Hlavní stránka | Podtitulek nad článkem, sekce O mně (text, fotka, tabulka parametrů), kontaktní formulář, krátké bio pod články, popis v patičce, SEO. |
+| Stránka: Zásady ochrany… | Zásady ochrany osobních údajů (odkaz v patičce). |
+
+## 7. Další věci na webu
+
+* **Kontaktní formulář:** zprávy chodí e-mailem přes službu Resend (klíč `RESEND_API_KEY` na Vercelu). Cílová adresa je schválně jen v kódu (`src/app/api/contact/route.ts`), aby ji nikdo nezměnil přes administraci.
+* **Hledání:** lupa v hlavičce hledá ve zveřejněných článcích aktuálního jazyka.
+* **RSS:** `/rss.xml` (česky) a `/rss-en.xml` (anglicky). V patičce odkaz není, čtečky ho najdou samy.
+* **Hra:** `/cs/game`, odkaz je na stránce 404.
+* **Návštěvnost:** Vercel → projekt → *Analytics*.
+
+## 8. Článek napsaný mimo Keystatic (třeba s AI)
+
+Článek je obyčejný soubor `.mdx` ve složce `content/posts/` na GitHubu. Dá se napsat jinde a nahrát.
+
+**Nejjednodušší postup:**
+
+1. Nech AI napsat jen text a hlavičku podle zadání níže, se `status: Koncept` a bez obrázků.
+2. Na github.com otevři `content/posts` → *Add file* → *Upload files* → přetáhni soubor → *Commit changes*.
+3. Po chvíli je článek v Keystatic. Fotky, galerie, mapy a soubory doplň klikáním.
+
+Když chceš nahrát i obrázky ručně, musí ležet ve správné složce se slugem článku, jinak je Keystatic při uložení ztratí:
+
+| Co | Složka na GitHubu |
+|---|---|
+| Náhledový obrázek, obrázky v textu | public/images/posts/SLUG/ |
+| Fotky v galerii | public/images/gallery/SLUG/ |
+| GPX trasy | public/gpx/SLUG/ |
+| Soubory ke stažení | public/downloads/SLUG/ |
+| Obrázek pro sdílení | public/images/og/SLUG/ |
+
+Keystatic si soubory při prvním uložení sám přejmenuje (např. obálku na coverImage.webp). To je v pořádku.
+
+### Zadání pro AI (zkopíruj)
+
+```text
+Napiš článek pro můj blog jako jeden soubor .mdx. Drž se přesně šablony níže.
+
+Název souboru: <slug>.mdx — slug jen malá písmena bez diakritiky, čísla a pomlčky
+(např. diy-stavba-dreveneho-ponku). Stejný slug používej ve všech cestách k souborům.
+
+Hlavička (mezi řádky ---):
+- title: název; obsahuje-li dvojtečku nebo #, dej ho do apostrofů '...'
+- status: Koncept
+- date: RRRR-MM-DD
+- category: přesně DIY, Expedice nebo Recenze
+- lang: cs nebo en
+- excerpt: perex, 2–3 věty
+- metaDescription: popis pro Google, 120–160 znaků (volitelné)
+- coordinates: GPS místa, např. 50°01'N 14°26'E (volitelné)
+- coverImage, downloads, translationSlug, updated: jen když ti je zadám
+- žádná jiná pole
+
+Text:
+- normální Markdown: odstavce, **tučně**, *kurzíva*, odkazy, odrážky, tabulky, citace >
+- nadpisy jen ## a ### (nikdy #)
+- žádné HTML značky přímo v textu; znaky { } < v textu piš jako \{ \} \<
+- žádné import / export
+- jiné komponenty než ze šablony nepoužívej; každou dej na samostatný řádek
+  oddělený prázdnými řádky; hodnoty atributů vždy v uvozovkách, nikdy {…}
+```
+
+### Šablona článku (zkopíruj)
+
+```mdx
+---
+title: 'DIY — Stavba dřevěného ponku pro dílnu'
+status: Koncept
+date: 2026-12-31
+category: DIY
+lang: cs
+excerpt: >-
+  Perex — 2 až 3 věty, které se ukážou na kartě článku a pod nadpisem.
+metaDescription: >-
+  Popis pro Google a sdílení, ideálně 120–160 znaků.
+coordinates: 50°01'N 14°26'E
+coverImage: /images/posts/diy-stavba-dreveneho-ponku/coverImage.webp
+downloads:
+  - label: Výkres ponku (PDF)
+    file: /downloads/diy-stavba-dreveneho-ponku/vykres-ponku.pdf
+  - label: Model na Printables
+    url: https://www.printables.com/model/123456
+---
+## 1. Úvod
+
+Běžný odstavec. **Tučně**, *kurzívou*, [odkaz](https://example.com).
+
+### Podnadpis
+
+* odrážka
+* další odrážka
+
+| Materiál | Rozměr | Cena |
+|---|---|---|
+| Hranol | 80×80 mm | 450 Kč |
+
+## 2. Obrázek v textu (text v uvozovkách = popisek)
+
+![Hotový ponk](/images/posts/diy-stavba-dreveneho-ponku/hotovy-ponk.webp "Hotový ponk — smrk, olejovaný")
+
+## 3. Galerie
+
+<Gallery title="STAVBA_PONKU">
+  <GalleryImage src="/images/gallery/diy-stavba-dreveneho-ponku/rezani.webp" caption="Řezání hranolů" />
+  <GalleryImage src="/images/gallery/diy-stavba-dreveneho-ponku/lepeni.webp" caption="Lepení desky" />
+</Gallery>
+
+## 4. Mapa trasy
+
+<GpxViewer gpxFile="/gpx/diy-stavba-dreveneho-ponku/trasa.gpx" title="Cesta pro dřevo" />
+
+## 5. Video (HTML do apostrofů, uvnitř jen uvozovky)
+
+<HtmlBlock code='<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video" allowfullscreen></iframe>' />
+```
+
+## 9. Kontrola článků
+
+Po každé změně článku (i po uložení v Keystatic) proběhne na GitHubu akce **Kontrola článků**. Zkontroluje hlavičku, komponenty a jestli všechny obrázky a soubory existují ve správných složkách.
+
+* **Zelená:** v pořádku.
+* **Červená:** GitHub pošle e-mail. V záložce *Actions* → poslední běh je u souboru česky napsané, co a na kterém řádku opravit.
+
+Na web to nemá vliv, nasazení proběhne i tak. Lokálně se kontrola spustí příkazem `npm run check-posts`.
+
+## 10. Když něco nefunguje
+
+* **Chyba při uložení „path requested for deletion does not exist“:** obrázek nebo soubor v článku leží mimo složku, kterou Keystatic čeká (viz tabulka v kapitole 8). Nahraj ho v editoru znovu.
+* **Změna není na webu:** počkej 2 minuty a obnov stránku. Pak zkontroluj Vercel → *Deployments*, jestli build neskončil chybou.
+* **Mapa je šedá:** klíč Mapy.cz (kapitola 3).
+* **Nechodí zprávy z formuláře:** klíč Resend a přehled odeslaných e-mailů na resend.com.
+* **Zapomenuté heslo do administrace:** Vercel → *Settings* → *Environment Variables* → `ADMIN_PASSWORD`, změň a udělej *Redeploy*.
+
+## 11. Práce na počítači (pro úpravy kódu)
+
+1. `git pull`: stáhne změny, které jsi mezitím uložil v Keystatic na webu. **Vždy jako první!**
+2. `npm install`, pak `npm run dev` → [localhost:3000](http://localhost:3000).
+3. Lokální Keystatic ([localhost:3000/keystatic](http://localhost:3000/keystatic)) ukládá přímo do souborů na disku. Na web se dostanou až po commitu a pushi.
+4. Podrobnosti o kódu a proměnných prostředí jsou v souboru README.md v repozitáři.
+
+## Moje poznámky
+
+Sem si piš cokoliv, co se ti bude hodit.
