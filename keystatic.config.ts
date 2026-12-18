@@ -15,12 +15,18 @@ export default config({
       // Tlačítko "Preview" v editoru — koncept uvidí jen přihlášený admin
       previewUrl: "/cs/blog/{slug}",
       format: { contentField: "body" },
+      // Sloupce v přehledu článků
+      columns: ["status", "date", "category"],
       schema: {
         title: fields.slug({ name: { label: "Název" } }),
-        draft: fields.checkbox({
-          label: "Koncept / skrýt z webu",
-          description: "Zaškrtnutý článek se na živém webu nezobrazí (ani ve výpisu, vyhledávání, RSS a sitemapě). Funguje i pro už zveřejněný článek – po odškrtnutí se zase objeví. Přihlášený admin ho vidí jako náhled.",
-          defaultValue: false,
+        status: fields.select({
+          label: "Stav",
+          description: "Koncept je na živém webu skrytý (admin ho vidí jako náhled).",
+          options: [
+            { label: "Online", value: "Online" },
+            { label: "Koncept (skrytý)", value: "Koncept" },
+          ],
+          defaultValue: "Online",
         }),
         date: fields.date({ label: "Datum" }),
         updated: fields.date({

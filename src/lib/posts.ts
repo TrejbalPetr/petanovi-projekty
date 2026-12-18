@@ -58,7 +58,8 @@ export function getPostBySlug(
 
     // Koncepty jsou vidět jen při lokálním vývoji, nebo když o ně explicitně
     // požádáme (náhled pro přihlášeného admina)
-    const draft = data.draft === true;
+    // `draft: true` je starší formát (zaškrtávátko), nové články mají `status`
+    const draft = data.status === "Koncept" || data.draft === true;
     if (draft && !includeDrafts && process.env.NODE_ENV === "production") return null;
 
     return {
