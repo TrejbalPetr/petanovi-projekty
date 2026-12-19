@@ -1,28 +1,25 @@
 {
+  "logo": "/images/logo/logo.svg",
   "socials": [
     {
       "name": "Instagram",
       "url": "https://www.instagram.com/trejbal_petr/",
-      "icon": "instagram",
-      "customIcon": null
+      "icon": "instagram"
     },
     {
       "name": "Strava",
       "url": "https://www.strava.com/athletes/112294070",
-      "icon": "strava",
-      "customIcon": null
+      "icon": "strava"
     },
     {
       "name": "Printables",
       "url": "https://www.printables.com/@Trejby_81_191561",
-      "icon": "printables",
-      "customIcon": null
+      "icon": "printables"
     },
     {
       "name": "Makerworld",
       "url": "https://makerworld.com/cs/@trejby_81",
-      "icon": "makerworld",
-      "customIcon": null
+      "icon": "makerworld"
     }
   ]
 }
