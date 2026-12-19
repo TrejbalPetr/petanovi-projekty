@@ -87,8 +87,8 @@
   },
   "article": {
     "switchToEn": {
-      "cs": "Read in English →",
-      "en": "Read in English →"
+      "cs": "Read in English",
+      "en": "Read in English"
     },
     "breadcrumbHome": {
       "cs": "Úvod",
@@ -139,8 +139,8 @@
       "en": "Enlarge photo"
     },
     "switchToCs": {
-      "cs": "Číst v češtině →",
-      "en": "Číst v češtině →"
+      "cs": "Číst v češtině",
+      "en": "Číst v češtině"
     }
   },
   "categories": {

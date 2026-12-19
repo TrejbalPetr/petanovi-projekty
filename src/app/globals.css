@@ -674,7 +674,63 @@ a:active {
   top: 7rem;
 }
 
+/* Přepínač jazykové verze článku — karta nad Legendou */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 2.5rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(7, 150, 177, 0.06);
+  border: 1px solid rgba(7, 150, 177, 0.45);
+  color: #E3E3E3;
+  text-decoration: none;
+  box-shadow: 0 6px 18px -10px rgba(4, 14, 28, 0.9);
+}
+.lang-switch-flag {
+  display: flex;
+  flex-shrink: 0;
+  outline: 1px solid rgba(227, 227, 227, 0.25);
+}
+.lang-switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.lang-switch-meta {
+  color: #0796B1;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+.lang-switch-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.lang-switch-arrow {
+  color: #0796B1;
+  transition: transform 0.2s ease;
+}
+.lang-switch:hover {
+  border-color: #FBBF24;
+  background-color: rgba(251, 191, 36, 0.06);
+}
+.lang-switch:hover .lang-switch-label,
+.lang-switch:hover .lang-switch-arrow {
+  color: #FBBF24;
+}
+.lang-switch:hover .lang-switch-arrow {
+  transform: translateX(4px);
+}
+.lang-switch:active {
+  background-color: rgba(251, 191, 36, 0.12);
+}
+
 @media (max-width: 899px) {
+  .lang-switch {
+    margin-bottom: 1.5rem;
+  }
   .article-layout {
     grid-template-columns: 1fr;
     grid-template-areas:

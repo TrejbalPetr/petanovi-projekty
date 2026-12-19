@@ -19,6 +19,7 @@ import ArticleImage from "@/components/ArticleImage";
 import { Gallery, GalleryImage } from "@/components/Gallery";
 import Lightbox from "@/components/Lightbox";
 import HtmlBlock from "@/components/HtmlBlock";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import type { ReactNode } from "react";
 
 export async function generateStaticParams() {
@@ -117,6 +118,10 @@ export default async function ArticlePage({
   const olderPost = index >= 0 ? siblings[index + 1] : undefined;
   const newerPost = index > 0 ? siblings[index - 1] : undefined;
   const author = getHomepageSettings(locale);
+  // Odkaz na překlad jen když existuje zveřejněný článek v druhém jazyce
+  const translationCandidate = post.translationSlug ? getPostBySlug(post.translationSlug) : null;
+  const translationLang = (translationCandidate?.lang ?? "cs") as "cs" | "en";
+  const translation = translationCandidate && translationLang !== postLang ? translationCandidate : null;
   const showUpdated = !!post.updated && post.updated > post.date;
 
   // Strukturovaná data pro Google (článek, autor, data vydání a úpravy)
@@ -183,29 +188,6 @@ export default async function ArticlePage({
           <span style={{ color: colors.textMuted }}>/</span>
           <span>{post.slug}</span>
         </nav>
-
-        {/* Language switcher */}
-        {post.translationSlug && (
-          <div style={{ marginBottom: "1.5rem" }}>
-            <Link
-              href={`/blog/${post.translationSlug}`}
-              locale={locale === "cs" ? "en" : "cs"}
-              className="font-mono"
-              style={{
-                color: colors.blue,
-                border: `1px solid ${colors.blue}`,
-                fontSize: mono.base,
-                letterSpacing: "0.08em",
-                padding: "4px 12px",
-                textDecoration: "none",
-                display: "inline-block",
-                transition: "background-color 0.15s ease",
-              }}
-            >
-              {locale === "cs" ? t("switchToEn") : t("switchToCs")}
-            </Link>
-          </div>
-        )}
 
         <div className="flex flex-wrap items-center gap-3" style={{ marginBottom: "1.25rem" }}>
           <span
@@ -282,6 +264,13 @@ export default async function ArticlePage({
 
           <aside>
             <div className="toc-sticky">
+              {translation && (
+                <LanguageSwitch
+                  slug={translation.slug}
+                  targetLocale={translationLang}
+                  label={translationLang === "en" ? t("switchToEn") : t("switchToCs")}
+                />
+              )}
               <TableOfContents
                 content={post.content}
                 extra={post.downloads?.length ? [{ id: "ke-stazeni", text: t("downloads") }] : []}
