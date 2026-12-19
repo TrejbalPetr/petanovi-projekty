@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
@@ -27,6 +27,12 @@ export const metadata: Metadata = {
       ],
     },
   },
+};
+
+// Tmavé lišty prohlížeče (Safari/Chrome na mobilu) místo výchozích bílých
+export const viewport: Viewport = {
+  themeColor: "#0F2847",
+  colorScheme: "dark",
 };
 
 export default async function RootLayout({

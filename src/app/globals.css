@@ -29,6 +29,9 @@
 }
 
 html {
+  /* Plná barva pod gradientem body — iOS Safari jinak při přetažení
+     stránky a pod spodní lištou ukazuje bílou. Odpovídá spodku gradientu. */
+  background-color: #08182A;
   scroll-behavior: smooth;
   overflow-x: clip;
 }
