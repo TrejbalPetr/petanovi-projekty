@@ -402,6 +402,13 @@ export default config({
       path: "content/settings/site",
       format: { data: "json" },
       schema: {
+        logo: fields.image({
+          label: "Logo webu",
+          description:
+            "Ideálně SVG, čtvercové. Zobrazí se v hlavičce, v mobilním menu, v patičce a na přihlášení do administrace. Když pole vyprázdníš, vrátí se původní logo.",
+          directory: "public/images/logo",
+          publicPath: "/images/logo/",
+        }),
         socials: fields.array(
           fields.object({
             name: fields.text({ label: "Název", validation: { isRequired: true } }),

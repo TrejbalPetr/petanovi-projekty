@@ -72,7 +72,7 @@ export default function Header({ socials }: { socials: SocialLink[] }) {
 
             {/* Logo */}
             <Link href="/" onClick={scrollToTopIfHome} className="flex items-center gap-3" style={{ textDecoration: "none" }}>
-              <Image src="/icons/Petanovi-projekty-LOGO-Ikona-Handmade-Figma.svg" alt="Logo" width={36} height={36} />
+              <Image src="/logo.svg" alt="Logo" width={36} height={36} unoptimized style={{ objectFit: "contain" }} />
               <div className="flex flex-col gap-0.5">
                 <span className="font-bold" style={{ color: colors.textPrimary, fontSize: sans.lg, letterSpacing: "-0.02em", lineHeight: 1 }}>
                   Peťanovi Projekty
@@ -156,7 +156,7 @@ export default function Header({ socials }: { socials: SocialLink[] }) {
           {/* Hlavička overlaye */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 2rem", borderBottom: `1px solid ${colors.borderStrong}`, flexShrink: 0 }}>
             <Link href="/" onClick={(e) => { setMenuOpen(false); scrollToTopIfHome(e); }} className="flex items-center gap-3" style={{ textDecoration: "none" }}>
-              <Image src="/icons/Petanovi-projekty-LOGO-Ikona-Handmade-Figma.svg" alt="Logo" width={36} height={36} />
+              <Image src="/logo.svg" alt="Logo" width={36} height={36} unoptimized style={{ objectFit: "contain" }} />
               <div className="flex flex-col gap-0.5">
                 <span className="font-bold" style={{ color: colors.textPrimary, fontSize: sans.lg, letterSpacing: "-0.02em", lineHeight: 1 }}>
                   Peťanovi Projekty

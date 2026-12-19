@@ -34,7 +34,7 @@ function LoginForm() {
       <div style={{ width: "100%", maxWidth: "360px" }}>
         <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
           <div style={{ marginBottom: "0.75rem" }}>
-            <Image src="/icons/Petanovi-projekty-LOGO-Ikona-Handmade-Figma.svg" alt="Logo" width={48} height={48} />
+            <Image src="/logo.svg" alt="Logo" width={48} height={48} unoptimized style={{ objectFit: "contain" }} />
           </div>
           <h1 style={{ color: colors.textPrimary, fontSize: sans.lg, fontWeight: 700, letterSpacing: "-0.02em", marginBottom: "0.25rem" }}>
             Peťanovi Projekty

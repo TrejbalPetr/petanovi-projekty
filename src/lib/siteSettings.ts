@@ -21,6 +21,28 @@ const DEFAULT_SOCIALS: SocialLink[] = [
   { name: "Makerworld", icon: PRESET_ICONS.makerworld, href: "https://makerworld.com/cs/@trejby_81" },
 ];
 
+export const DEFAULT_LOGO = "/icons/Petanovi-projekty-LOGO-Ikona-Handmade-Figma.svg";
+
+/** Cesta k logu (v public/) — nahrané v Keystatic, nebo původní, když chybí. */
+export function getLogoPath(): string {
+  try {
+    const file = path.join(process.cwd(), "content/settings/site.json");
+    const data = JSON.parse(fs.readFileSync(file, "utf8")) as { logo?: unknown };
+    const logo = data.logo;
+    if (
+      typeof logo === "string" &&
+      /^\/images\/logo\/[^?#]+\.(svg|png|webp|jpe?g)$/i.test(logo) &&
+      !logo.includes("..") &&
+      fs.existsSync(path.join(process.cwd(), "public", logo))
+    ) {
+      return logo;
+    }
+  } catch {
+    /* použije se původní logo */
+  }
+  return DEFAULT_LOGO;
+}
+
 type RawSocial = { name?: unknown; url?: unknown; icon?: unknown; customIcon?: unknown };
 
 export function getSocials(): SocialLink[] {

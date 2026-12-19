@@ -31,7 +31,7 @@ export default function Footer({ socials, description }: { socials: SocialLink[]
           {/* Left */}
           <div>
             <Link href="/" onClick={scrollToTopIfHome} className="flex items-center gap-2" style={{ textDecoration: "none", marginBottom: "0.75rem", display: "inline-flex" }}>
-              <Image src="/icons/Petanovi-projekty-LOGO-Ikona-Handmade-Figma.svg" alt="Logo" width={30} height={30} />
+              <Image src="/logo.svg" alt="Logo" width={30} height={30} unoptimized style={{ objectFit: "contain" }} />
               <span className="font-bold" style={{ color: colors.textPrimary, fontSize: sans.base, letterSpacing: "-0.01em" }}>
                 Peťanovi Projekty
               </span>
