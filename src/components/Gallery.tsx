@@ -5,7 +5,7 @@ import { getImageSize } from "@/lib/imageSize";
 
 // Pás fotek vedle sebe bez mezer. Každá fotka dostane flex-grow podle svého
 // poměru stran → všechny mají stejnou výšku a pás vyplní celou šířku.
-// Na mobilu se pás posouvá do strany.
+// Na mobilu (< 768 px) z něj je karusel se scroll-snapem (viz globals.css).
 export function Gallery({ title, children }: { title?: string; children?: ReactNode }) {
   const count = Children.toArray(children).filter(isValidElement).length;
   const label = (title?.trim() || "GALLERY").toUpperCase().replace(/\s+/g, "_");
@@ -35,7 +35,7 @@ export async function GalleryImage({ src, caption }: { src?: string; caption?: s
       aria-label={caption || t("zoomPhoto")}
       style={{ flexGrow: ratio, aspectRatio: `${size.width} / ${size.height}`, ["--ratio" as string]: ratio }}
     >
-      <Image src={src} alt={caption ?? ""} fill sizes="(max-width: 639px) 70vw, 400px" style={{ objectFit: "cover" }} />
+      <Image src={src} alt={caption ?? ""} fill sizes="(max-width: 767px) 85vw, 400px" style={{ objectFit: "cover" }} />
     </a>
   );
 }

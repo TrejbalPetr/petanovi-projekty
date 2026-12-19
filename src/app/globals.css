@@ -448,19 +448,49 @@ a:active {
   font-size: 0.75rem;
   letter-spacing: 0.1em;
 }
-/* Na mobilu by fotky byly moc malé — pás se posouvá do strany */
-@media (max-width: 639px) {
+/* Focus ring jako vrstva nad fotkou — vnější obrys by se v posuvném pásu
+   ořízl a vnitřní by překryl obrázek */
+.gallery-item:focus-visible {
+  outline: none;
+}
+.gallery-item:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid #FBBF24;
+  pointer-events: none;
+}
+/* Mobil: karusel — fotka zabírá ~85 % šířky, další vykukuje vpravo,
+   posouvání prstem se zachytává na střed fotky */
+@media (max-width: 767px) {
   .gallery-strip {
+    gap: 12px;
+    padding: 0 7.5%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 7.5%;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border: none;
+    background-color: transparent;
+  }
+  .gallery-strip::-webkit-scrollbar {
+    display: none;
   }
   .gallery-item {
-    flex: 0 0 auto !important;
-    height: 260px;
-    width: calc(260px * var(--ratio, 1));
-    aspect-ratio: auto !important;
-    scroll-snap-align: start;
+    /* Pás má po stranách 7,5 % padding → 100 % obsahu = 85 % šířky pásu */
+    flex: 0 0 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    border: 1px solid #1E3A5F;
+    background-color: #0d2540;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .gallery-strip {
+    scroll-behavior: smooth;
   }
 }
 
