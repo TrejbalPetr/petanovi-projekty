@@ -10,6 +10,7 @@ excerpt: >-
 metaDescription: >-
   Zwift Click jako řazení v MyWhoosh bez Zwiftu: jak funguje protokol ovladače,
   instalace na macOS a Windows a aplikace clickshift ke stažení zdarma.
+coverImage: /images/posts/2-0-diy-clickshift-zwift-click-v-mywhoosh/coverImage.png
 lang: cs
 downloads: []
 ---
@@ -26,15 +27,14 @@ downloads: []
 | Jazyk rozhraní       | čeština, angličtina                                           |
 | Licence              | GPL-3.0-or-later (open source)                                |
 | Verze                | 3.7                                                           |
-| Cena                 | zdarma                                                        |
 
 \[OBRÁZEK: hlavní okno – vložit v editoru]
 
 ## 2. Proč to vzniklo
 
-Mám Wahoo Kickr Core se Zwift Cogem a ovladačem Zwift Click. Cog je jeden pastorek místo kazety a převody „řadí“ trenažér změnou odporu. Jezdím ale v MyWhoosh, kde se řadí klávesami I a K. Click tam bez další aplikace nefunguje.
+Mám Wahoo Kickr Core 2 se Zwift Cogem a ovladačem Zwift Click. Cog je jeden pastorek místo kazety a převody „řadí“ trenažér změnou odporu. Jezdím ale v MyWhoosh, kde se řadí klávesami I a K. Click tam bez další aplikace nefunguje.
 
-Hotové řešení existuje: BikeControl. Ovladač se ale pořád musel probouzet a zdarma má limit 120 kliknutí denně. Na jednu intervalovou jednotku to stačí, na dlouhou jízdu ne. Tak jsem si napsal vlastní.
+Hotové řešení existuje: BikeControl. Free verze má limit jen 120 kliknutí denně a další měsíční předplatné se mi platit nechtělo. Tak jsem si napsal aplikaci vlastní 😁.
 
 ## 3. Návrh
 
@@ -47,7 +47,7 @@ Hotové řešení existuje: BikeControl. Ovladač se ale pořád musel probouzet
 
 ## 4. Jak funguje Zwift Click
 
-Protokol rozluštila komunita (projekty v sekci Poděkování), já jsem to ověřil a doměřil na vlastním kusu. Zwift může chování změnit aktualizací firmwaru.
+Protokol rozluštila komunita (projekty v sekci Poděkování), já jsem to ověřil a doměřil na vlastním kusu. Zwift může chování změnit aktualizací firmwaru, ale doufám, že to neudělá 🤫.
 
 **Dvě zařízení, ne jedno.** Bluetooth vidí každý pod samostatně. Rozliší se podle prvního bajtu výrobcových dat:
 
@@ -66,33 +66,35 @@ Protokol rozluštila komunita (projekty v sekci Poděkování), já jsem to ově
 | spojení drží, tlačítka nereagují | zámek levého podu |
 | spojení spadne a znovu se hledá  | spánek            |
 
-**Zprávy o tlačítkách.** Typ `0x23`, uvnitř protobuf varint s bitovou mapou. Stisknuté tlačítko má bit **vynulovaný**, ne nastavený, takže aplikace si při připojení uloží klidový stav a sleduje odchylky. Každý pod čísluje tlačítka od nuly, stejný bit tedy na levém a pravém podu znamená něco jiného.
+**Zprávy o tlačítkách.** Při každé změně pošle pod zprávu typu `0x23`. Je v ní číslo, ve kterém každý bit patří jednomu tlačítku. Pozor, logika je obrácená: puštěné tlačítko má bit 1, zmáčknuté 0. Aplikace si proto při připojení zapamatuje stav „nic není zmáčknuté“ a hlídá, který bit se změní.
+
+Každý pod si navíc čísluje tlačítka sám. Bit 0 tedy na levém podu znamená jiné tlačítko než na pravém. Aplikace proto u každé zprávy kontroluje, ze kterého podu přišla.
 
 ## 5. Co potřebuješ
 
 | Položka                        | Poznámka                                 |
 | ------------------------------ | ---------------------------------------- |
 | Zwift Click v2 nebo Zwift Play | dodává se se Zwift Cogem                 |
-| Trenažér s virtuálním řazením  | u mě Wahoo Kickr Core                    |
+| Trenažér s virtuálním řazením  | u mě Wahoo Kickr Core 2                  |
 | Počítač s Bluetooth            | macOS nebo Windows                       |
 | MyWhoosh                       | nebo jiná aplikace, která řadí klávesami |
 | Python 3.10+                   | jen při spuštění ze zdrojového kódu      |
 
 ### Spuštění ze zdrojového kódu
 
-macOS (Terminál, ve složce se souborem):
+**macOS** (Terminál, ve složce se souborem):
 
-python3 -m venv .venv
+`python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install bleak pyobjc
-python clickshift.py
+python clickshift.py`
 
-Windows (PowerShell):
+**Windows** (PowerShell):
 
-py -m pip install --upgrade pip
+`py -m pip install --upgrade pip
 py -m pip install bleak
-py clickshift.py
+py clickshift.py`
 
 `pip install --upgrade pip` dělej jako první. Starší pip nestáhne hotové balíčky pyobjc a instalace spadne na kompilaci.
 
@@ -107,21 +109,20 @@ Buildy nejsou podepsané (certifikát je placený), systém je proto při první
 
 ## 6. Postup
 
-1. Probuď ovladač libovolným tlačítkem. Spící pod nevysílá.
-2. Spusť clickshift a projdi průvodce: jazyk, připojení podů, dvě tlačítka pro řazení.
-3. Řazení dej na pravý pod (nabízí se + a B). Průvodce upozorní, když trefíš levý.
-4. Na macOS povol přístup: *Soukromí a zabezpečení → Bluetooth* a *Zpřístupnění*. Při spuštění ze zdrojáku povoluješ Terminál, ne clickshift. Bez Zpřístupnění se klávesy tiše zahazují.
-5. Ověř: podrž tlačítko, jeho řádek zezelená. Tlačítkem *Test klávesy* zkus psát do textového editoru.
-6. Spusť MyWhoosh a jeď. clickshift nech běžet na pozadí, MyWhoosh musí být aktivní okno.
+1. Spusť clickshift a projdi průvodce: jazyk, připojení podů, dvě tlačítka pro řazení.
+2. Řazení dej na pravý pod (nabízí se + a B). Průvodce upozorní, když trefíš levý.
+3. Na macOS povol přístup: *Soukromí a zabezpečení → Bluetooth* a *Zpřístupnění*. Při spuštění ze zdrojáku povoluješ Terminál, ne clickshift. Bez Zpřístupnění se klávesy tiše zahazují.
+4. Ověř: podrž tlačítko, jeho řádek zezelená. Tlačítkem *Test klávesy* zkus psát do textového editoru.
+5. Spusť MyWhoosh a jeď. clickshift nech běžet na pozadí, MyWhoosh musí být aktivní okno.
 
-| Klávesa v MyWhoosh | Funkce                            |
-| ------------------ | --------------------------------- |
-| K                  | řazení nahoru                     |
-| I                  | řazení dolů                       |
-| U                  | otočení                           |
-| mezerník           | power-up                          |
-| Tab                | kamera                            |
-| 1–7                | gesta (jen ve skupinových akcích) |
+| Klávesa v MyWhoosh | Funkce                                                |
+| ------------------ | ----------------------------------------------------- |
+| K                  | řazení nahoru                                         |
+| I                  | řazení dolů                                           |
+| U                  | otočení                                               |
+| mezerník           | power-up                                              |
+| Tab                | kamera                                                |
+| 1–7                | gesta (jen ve skupinových akcích; zatím neotestováno) |
 
 ## 7. Co bych udělal jinak
 
@@ -131,7 +132,9 @@ Buildy nejsou podepsané (certifikát je placený), systém je proto při první
 
 ## 8. Co dál
 
-Podepsané buildy, pokud bude zájem, profily kláves pro MyWhoosh, Zwift a Rouvy a možná vlastní ovladač s víc tlačítky (DPS, BLE modul, tištěná krabička).
+* Podepsané buildy, pokud bude zájem,&#x20;
+* profily kláves pro MyWhoosh, Zwift a Rouvy
+* a možná vlastní ovladač s víc tlačítky (DPS, BLE modul, tištěná krabička).
 
 ## 9. Licence a poděkování
 
