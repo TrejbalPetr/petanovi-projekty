@@ -1,0 +1,149 @@
+---
+title: '2.0 | DIY — clickshift: Zwift Click v MyWhoosh bez Zwiftu'
+status: Koncept
+date: 2026-12-21
+category: DIY
+excerpt: >-
+  Aplikace, která z ovladače Zwift Click udělá řazení pro MyWhoosh. Bez Zwiftu,
+  bez účtu a bez limitu kliknutí. Jeden soubor v Pythonu pro macOS i Windows,
+  zdarma a open source.
+metaDescription: >-
+  Zwift Click jako řazení v MyWhoosh bez Zwiftu: jak funguje protokol ovladače,
+  instalace na macOS a Windows a aplikace clickshift ke stažení zdarma.
+lang: cs
+downloads: []
+---
+## 1. Parametry
+
+| Parametr             | Hodnota                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| Co to je             | aplikace, která převádí tlačítka Zwift Click na stisky kláves |
+| K čemu               | virtuální řazení v MyWhoosh bez spuštěného Zwiftu             |
+| Podporovaný hardware | Zwift Click v2, Zwift Play                                    |
+| Platforma            | macOS, Windows                                                |
+| Technologie          | Python 3.10+, bleak (Bluetooth LE), na macOS pyobjc           |
+| Velikost             | jeden soubor .py, 151 kB včetně obrázků                       |
+| Jazyk rozhraní       | čeština, angličtina                                           |
+| Licence              | GPL-3.0-or-later (open source)                                |
+| Verze                | 3.7                                                           |
+| Cena                 | zdarma                                                        |
+
+\[OBRÁZEK: hlavní okno – vložit v editoru]
+
+## 2. Proč to vzniklo
+
+Mám Wahoo Kickr Core se Zwift Cogem a ovladačem Zwift Click. Cog je jeden pastorek místo kazety a převody „řadí“ trenažér změnou odporu. Jezdím ale v MyWhoosh, kde se řadí klávesami I a K. Click tam bez další aplikace nefunguje.
+
+Hotové řešení existuje: BikeControl. Ovladač se ale pořád musel probouzet a zdarma má limit 120 kliknutí denně. Na jednu intervalovou jednotku to stačí, na dlouhou jízdu ne. Tak jsem si napsal vlastní.
+
+## 3. Návrh
+
+* **Jeden soubor, žádná instalace:** celý program je jedno .py, obrázky jsou v něm zakódované.
+* **Přímo přes Bluetooth:** žádný účet, žádný limit, žádná další aplikace mezi tím.
+* **Klávesy, ne protokol trenažéru:** funguje s čímkoli, co se ovládá klávesnicí (MyWhoosh, Zwift, Rouvy), a neváže se na konkrétní trenažér.
+* **Tlačítka se učí:** vybereš řádek, zmáčkneš tlačítko, hotovo. Funguje i na tlačítkách, která nikdo nezdokumentoval.
+* **Každý pod zvlášť:** vlastní připojení, stav baterie a keepalive. Pád jednoho neshodí druhý.
+* **Průvodce při prvním spuštění** v češtině nebo angličtině.
+
+## 4. Jak funguje Zwift Click
+
+Protokol rozluštila komunita (projekty v sekci Poděkování), já jsem to ověřil a doměřil na vlastním kusu. Zwift může chování změnit aktualizací firmwaru.
+
+**Dvě zařízení, ne jedno.** Bluetooth vidí každý pod samostatně. Rozliší se podle prvního bajtu výrobcových dat:
+
+| Bajt | Zařízení  | Chování                                      |
+| ---- | --------- | -------------------------------------------- |
+| 0x0B | levý pod  | hlásí svoje tlačítka i tlačítka pravého podu |
+| 0x0A | pravý pod | hlásí jen svoje                              |
+| 0x09 | Click v1  | jedno zařízení, starší generace              |
+
+**Zámek levého podu.** Bez spuštěného Zwiftu zhruba za posledních 24 h levý pod asi minutu po připojení přestane posílat tlačítka a místo nich posílá výzvu začínající `ff 03`. Pravý pod zamčený není nikdy a jeho zprávy nejsou šifrované. Řazení proto patří na pravý pod.
+
+**Spánek.** Pravý pod po minutě nečinnosti usne a shodí spojení. Řeší to keepalive (handshake každé 3 s). Připojený levý pod navíc drží pravý stabilnější, i když je sám zamčený.
+
+| Příznak                          | Příčina           |
+| -------------------------------- | ----------------- |
+| spojení drží, tlačítka nereagují | zámek levého podu |
+| spojení spadne a znovu se hledá  | spánek            |
+
+**Zprávy o tlačítkách.** Typ `0x23`, uvnitř protobuf varint s bitovou mapou. Stisknuté tlačítko má bit **vynulovaný**, ne nastavený, takže aplikace si při připojení uloží klidový stav a sleduje odchylky. Každý pod čísluje tlačítka od nuly, stejný bit tedy na levém a pravém podu znamená něco jiného.
+
+## 5. Co potřebuješ
+
+| Položka                        | Poznámka                                 |
+| ------------------------------ | ---------------------------------------- |
+| Zwift Click v2 nebo Zwift Play | dodává se se Zwift Cogem                 |
+| Trenažér s virtuálním řazením  | u mě Wahoo Kickr Core                    |
+| Počítač s Bluetooth            | macOS nebo Windows                       |
+| MyWhoosh                       | nebo jiná aplikace, která řadí klávesami |
+| Python 3.10+                   | jen při spuštění ze zdrojového kódu      |
+
+### Spuštění ze zdrojového kódu
+
+macOS (Terminál, ve složce se souborem):
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install bleak pyobjc
+python clickshift.py
+
+Windows (PowerShell):
+
+py -m pip install --upgrade pip
+py -m pip install bleak
+py clickshift.py
+
+`pip install --upgrade pip` dělej jako první. Starší pip nestáhne hotové balíčky pyobjc a instalace spadne na kompilaci.
+
+### Hotová aplikace
+
+Buildy nejsou podepsané (certifikát je placený), systém je proto při prvním spuštění zablokuje:
+
+* **macOS 15 a novější:** spusť aplikaci, zavři hlášku, pak *Nastavení systému → Soukromí a zabezpečení → Přesto otevřít* a potvrď heslem. Pravé tlačítko → Otevřít už nefunguje.
+* **Windows:** v modrém okně SmartScreenu *Další informace → Přesto spustit*.
+
+\[OBRÁZEK: hlášky macOS a Windows – vložit v editoru]
+
+## 6. Postup
+
+1. Probuď ovladač libovolným tlačítkem. Spící pod nevysílá.
+2. Spusť clickshift a projdi průvodce: jazyk, připojení podů, dvě tlačítka pro řazení.
+3. Řazení dej na pravý pod (nabízí se + a B). Průvodce upozorní, když trefíš levý.
+4. Na macOS povol přístup: *Soukromí a zabezpečení → Bluetooth* a *Zpřístupnění*. Při spuštění ze zdrojáku povoluješ Terminál, ne clickshift. Bez Zpřístupnění se klávesy tiše zahazují.
+5. Ověř: podrž tlačítko, jeho řádek zezelená. Tlačítkem *Test klávesy* zkus psát do textového editoru.
+6. Spusť MyWhoosh a jeď. clickshift nech běžet na pozadí, MyWhoosh musí být aktivní okno.
+
+| Klávesa v MyWhoosh | Funkce                            |
+| ------------------ | --------------------------------- |
+| K                  | řazení nahoru                     |
+| I                  | řazení dolů                       |
+| U                  | otočení                           |
+| mezerník           | power-up                          |
+| Tab                | kamera                            |
+| 1–7                | gesta (jen ve skupinových akcích) |
+
+## 7. Co bych udělal jinak
+
+* **Hledal bych hotová řešení dřív.** Až po dvou večerech reverzování jsem našel projekty, které levý a pravý pod rozlišují.
+* **Rozlišoval bych příznaky.** „Tlačítka nereagují“ a „spojení spadlo“ jsou dvě různé závady. Dlouho jsem je hledal jako jednu.
+* **Nezahazoval bych neznámé zprávy.** Bajt `0xFF` jsem bral jako šum, a přesně jím začíná výzva zamčeného podu.
+
+## 8. Co dál
+
+Podepsané buildy, pokud bude zájem, profily kláves pro MyWhoosh, Zwift a Rouvy a možná vlastní ovladač s víc tlačítky (DPS, BLE modul, tištěná krabička).
+
+## 9. Licence a poděkování
+
+Clickshift je napsaný od nuly a vychází pod licencí GPL-3.0-or-later: používej, upravuj a šiř, ale upravené verze musí zůstat otevřené pod stejnou licencí. Z cizích projektů jsem nepřevzal kód, jen fakta o protokolu (UUID služeb, handshake, formát zpráv). Ta autorské právo nechrání.
+
+Bez komunity bych rozdíl mezi levým a pravým podem hledal mnohem déle. Díky projektům:
+
+* **TrainerHUD:** virtuální řazení bez Zwiftu na macOS
+* **vshift:** virtuální řazení pro Linux
+* **Torqa:** popis Clicku v2 na úrovni protokolu
+* **qdomyos-zwift:** keepalive a chování ve spánku
+* **smart-trainer (issue 91):** použití samotného pravého podu
+* **BikeControl:** popis 24hodinového odemykání
+
+Řešíš podobný projekt? [Napiš mi](https://petrtrejbal.com/cs#kontakt).
