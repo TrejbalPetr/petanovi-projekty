@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
@@ -19,6 +19,34 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
   const t = useTranslations("hero");
   const tCat = useTranslations("categories");
   const [active, setActive] = useState(false);
+  const excerptBoxRef = useRef<HTMLDivElement>(null);
+  const excerptRef = useRef<HTMLParagraphElement>(null);
+
+  // Na počítači perex zkrátíme na tolik řádků, kolik se vejde vedle obrázku
+  // (výšku karty určuje obrázek 3:2), a zakončíme ho "…"
+  useEffect(() => {
+    const box = excerptBoxRef.current;
+    const el = excerptRef.current;
+    if (!box || !el) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const fit = () => {
+      if (!desktop.matches) {
+        el.style.webkitLineClamp = "";
+        return;
+      }
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
+      const lines = Math.max(1, Math.floor(box.clientHeight / lineHeight));
+      el.style.webkitLineClamp = String(lines);
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    desktop.addEventListener("change", fit);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", fit);
+    };
+  }, []);
 
   const lineBase: React.CSSProperties = {
     position: "absolute", top: 0, left: 0, height: "5px", pointerEvents: "none",
@@ -66,7 +94,7 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
             </div>
 
             {/* Text */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", padding: "clamp(1.25rem, 3vw, 2rem)" }}>
+            <div className="hero-card-text" style={{ display: "flex", flexDirection: "column", gap: "1rem", padding: "clamp(1.25rem, 3vw, 2rem)" }}>
               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.6rem" }}>
                 <span className="font-mono" style={{ backgroundColor: colors.yellow, color: colors.bg, fontSize: mono.sm, fontWeight: 700, letterSpacing: "0.12em", padding: "3px 8px", textTransform: "uppercase" }}>
                   {t("latestPost")}
@@ -80,13 +108,15 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
                 {formatDate(post.date)}
               </div>
 
-              <h2 style={{ fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)", fontWeight: 700, color: colors.textPrimary, letterSpacing: "-0.03em", lineHeight: 1.15, margin: 0 }}>
+              <h2 style={{ fontSize: "clamp(1.35rem, 2vw, 1.65rem)", fontWeight: 700, color: colors.textPrimary, letterSpacing: "-0.03em", lineHeight: 1.15, margin: 0 }}>
                 {post.title}
               </h2>
 
-              <p style={{ color: colors.textSecondary, fontSize: sans.base, lineHeight: 1.7, margin: 0 }}>
-                {post.excerpt}
-              </p>
+              <div ref={excerptBoxRef} className="hero-card-excerpt">
+                <p ref={excerptRef} style={{ color: colors.textSecondary, fontSize: sans.base, lineHeight: 1.7, margin: 0 }}>
+                  {post.excerpt}
+                </p>
+              </div>
 
               <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: "0.85rem", borderTop: `1px solid ${colors.borderSubtle}`, marginTop: "auto" }}>
                 <span className="font-mono" style={{ color: colors.yellow, fontSize: mono.lg, letterSpacing: "0.1em", opacity: active ? 1 : 0.8, transition: "opacity 0.2s ease" }}>

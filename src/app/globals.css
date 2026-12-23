@@ -832,6 +832,22 @@ a:active {
     border-bottom: none;
     border-right: 1px solid #1E3A5F;
   }
+  /* Text neurčuje výšku karty — tu dává obrázek 3:2. Perex vyplní zbylé
+     místo a HeroSection ho zkrátí na celé řádky s "…" */
+  .hero-card-text {
+    contain: size;
+    min-height: 0;
+  }
+  .hero-card-excerpt {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .hero-card-excerpt > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 /* O mně — fotka v technickém rámečku */
