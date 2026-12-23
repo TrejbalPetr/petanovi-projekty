@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { getAllPosts, getHomepageSettings, getPageContent } from "@/lib/posts";
 import { colors, mono, sans } from "@/lib/typography";
 import HeroSection from "@/components/HeroSection";
+import BlueprintGrid from "@/components/BlueprintGrid";
+import SectionLabel from "@/components/SectionLabel";
 import ArticleCard from "@/components/ArticleCard";
 import AboutSection from "@/components/AboutSection";
 import ContactForm from "@/components/ContactForm";
@@ -45,6 +47,7 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   const t = await getTranslations("blog");
+  const tContact = await getTranslations("contact");
   const posts = getAllPosts(locale);
   const latestPost = posts[0];
   const otherPosts = posts.slice(1, 1 + MORE_POSTS_LIMIT);
@@ -77,12 +80,10 @@ export default async function HomePage({
       )}
 
       {otherPosts.length > 0 && (
-        <section className="px-4 sm:px-8" style={{ paddingTop: "3rem", paddingBottom: "4rem", borderTop: `1px solid ${colors.borderMedium}` }}>
+        <section className="px-4 sm:px-8" style={{ paddingTop: "3rem", paddingBottom: "4rem" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
             <div className="flex items-center justify-between" style={{ marginBottom: "2rem" }}>
-              <h2 className="font-mono" style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.15em", textTransform: "uppercase" }}>
-                {t("moreArticles")}
-              </h2>
+              <SectionLabel text={t("moreArticles")} />
               <Link href="/blog" className="font-mono" style={{ color: colors.yellow, textDecoration: "none", fontSize: mono.xs, letterSpacing: "0.1em" }}>
                 {t("allArticles")} —&gt;
               </Link>
@@ -98,8 +99,10 @@ export default async function HomePage({
 
       <AboutSection settings={settings} />
 
-      <section id="kontakt" className="px-4 sm:px-8" style={{ paddingTop: "4rem", paddingBottom: "5rem", borderTop: `1px solid ${colors.borderMedium}`, scrollMarginTop: "5rem" }}>
-        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+      <section id="kontakt" className="px-4 sm:px-8" style={{ position: "relative", paddingTop: "4rem", paddingBottom: "5rem", borderTop: `1px solid ${colors.borderMedium}`, scrollMarginTop: "5rem" }}>
+        <BlueprintGrid className="blueprint-grid--spot" />
+        <div style={{ position: "relative", zIndex: 1, maxWidth: "1000px", margin: "0 auto" }}>
+          <SectionLabel as="p" text={tContact("sectionHeader")} style={{ marginBottom: "2rem" }} />
           <div className="grid md:grid-cols-2" style={{ gap: "3rem", alignItems: "start" }}>
             <div>
               <h2 style={{ fontSize: sans.h1, fontWeight: 700, color: colors.textPrimary, letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "2rem" }}>

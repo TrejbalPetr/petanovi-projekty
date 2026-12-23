@@ -303,6 +303,18 @@ a:active {
 }
 
 /* Blueprint mřížka jen v hlavičce stránky, plynule mizí dolů (za textem by rušila) */
+/* Homepage hero: mřížka plynule vybledne do další sekce */
+.blueprint-grid--fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+/* Slabý akcent mřížky (kontakt) — vyblednutá skvrna vlevo, mimo formulář */
+.blueprint-grid--spot {
+  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 20% 50%, #000 0%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 60% 85% at 20% 50%, #000 0%, #000 30%, transparent 80%);
+}
+
 .blueprint-grid--fade {
   height: 640px;
   bottom: auto;

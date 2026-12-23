@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { colors, mono, sans } from "@/lib/typography";
 import { AUTHOR_NAME } from "@/lib/site";
 import type { HomepageSettings } from "@/lib/posts";
+import SectionLabel from "@/components/SectionLabel";
 
 export default async function AboutSection({ settings }: { settings: HomepageSettings }) {
   const t = await getTranslations("about");
@@ -14,9 +15,7 @@ export default async function AboutSection({ settings }: { settings: HomepageSet
       style={{ paddingTop: "4rem", paddingBottom: "4rem", borderTop: `1px solid ${colors.borderMedium}`, scrollMarginTop: "5rem" }}
     >
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-        <h2 className="font-mono" style={{ color: colors.textSecondary, fontSize: mono.xs, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "2rem" }}>
-          {t("sectionHeader")}
-        </h2>
+        <SectionLabel text={t("sectionHeader")} style={{ marginBottom: "2rem" }} />
 
         <div className="grid md:grid-cols-[minmax(0,300px)_1fr]" style={{ gap: "clamp(2rem, 5vw, 3.5rem)", alignItems: "start" }}>
           <figure className="about-figure" style={{ maxWidth: "340px", width: "100%" }}>

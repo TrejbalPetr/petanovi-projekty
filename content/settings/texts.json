@@ -384,6 +384,10 @@
     }
   },
   "contact": {
+    "sectionHeader": {
+      "cs": "— KONTAKT",
+      "en": "— CONTACT"
+    },
     "nameLabel": {
       "cs": "Jméno / přezdívka",
       "en": "Name / nickname"

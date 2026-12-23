@@ -55,7 +55,7 @@ export default function HeroSection({ post, tagline }: { post: Post; tagline: st
 
   return (
     <section className="hero-section" style={{ paddingTop: "clamp(2rem, 5vw, 3.5rem)", paddingBottom: "clamp(2.5rem, 5vw, 4rem)" }}>
-      <BlueprintGrid />
+      <BlueprintGrid className="blueprint-grid--fade-bottom" />
 
       <div className="px-4 sm:px-8" style={{ position: "relative", zIndex: 1 }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
